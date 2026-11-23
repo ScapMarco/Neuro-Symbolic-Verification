@@ -1,0 +1,182 @@
+{
+  "binary": "CWE78_OS_Command_Injection__char_console_execl_02",
+  "query_name": "cwe_78",
+  "cpg_load_ms": 1815,
+  "query_logic_ms": 178,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-78",
+  "checker_description": "Improper Neutralization of Special Elements used in an OS Command (OS Command Injection)",
+  "detection_method": "backward taint walk from command-string/argv-array argument(s) to argv/argc or known input sources",
+  "sinks_searched": "system, popen, execl, execlp, execv, execvp",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_78/index.html",
+    "https://cwe.mitre.org/data/definitions/78.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-78",
+      "sink_type": "execl",
+      "sink_ordinal": 1,
+      "sink_code": "execl(/bin/sh, /bin/sh)",
+      "sink_id": 30064771569,
+      "sink_address": null,
+      "sink_method_full_name": "execl",
+      "in_function": "CWE78_OS_Command_Injection__char_console_execl_02_bad",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 2,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "CWE78_OS_Command_Injection__char_console_execl_02_bad",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313316,
+                "label": "LITERAL",
+                "code": "/bin/sh",
+                "function": "CWE78_OS_Command_Injection__char_console_execl_02_bad",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "CWE78_OS_Command_Injection__char_console_execl_02_bad"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-78",
+      "sink_type": "execl",
+      "sink_ordinal": 1,
+      "sink_code": "execl(path, arg)",
+      "sink_id": 30064771104,
+      "sink_address": null,
+      "sink_method_full_name": "execl",
+      "in_function": "function_11d0",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 2,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "function_11d0",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149712,
+                "label": "PARAM",
+                "code": "arg",
+                "function": "function_11d0",
+                "is_external": false
+              },
+              {
+                "id": 68719476776,
+                "label": "IDENTIFIER",
+                "code": "arg",
+                "function": "function_11d0",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_11d0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-78",
+      "sink_type": "execl",
+      "sink_ordinal": 1,
+      "sink_code": "execl(/bin/sh, /bin/sh)",
+      "sink_id": 30064771599,
+      "sink_address": null,
+      "sink_method_full_name": "execl",
+      "in_function": "goodG2B1",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 2,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "goodG2B1",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313323,
+                "label": "LITERAL",
+                "code": "/bin/sh",
+                "function": "goodG2B1",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "goodG2B1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-78",
+      "sink_type": "execl",
+      "sink_ordinal": 1,
+      "sink_code": "execl(/bin/sh, /bin/sh)",
+      "sink_id": 30064771629,
+      "sink_address": null,
+      "sink_method_full_name": "execl",
+      "in_function": "goodG2B2",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 2,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "goodG2B2",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313330,
+                "label": "LITERAL",
+                "code": "/bin/sh",
+                "function": "goodG2B2",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "goodG2B2"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 26985.531,
+    "cpg_load_ms": 1815,
+    "query_logic_ms": 178,
+    "docker_jvm_overhead_ms": 24992.531
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "binary": "harness2",
+  "query_name": "cwe_377",
+  "cpg_load_ms": 1050,
+  "query_logic_ms": 3,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-377",
+  "checker_description": "Insecure Temporary File",
+  "detection_method": "Pure symbol presence check against famously insecure libc temporary file APIs (mktemp, tmpnam, tempnam). Detection mechanism is independent of taint-flow or argument analysis.",
+  "sinks_searched": "mktemp, tmpnam, tempnam",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/377.html"
+  ],
+  "findings": [],
+  "timing": {
+    "docker_total_ms": 6124.357,
+    "cpg_load_ms": 1050,
+    "query_logic_ms": 3,
+    "docker_jvm_overhead_ms": 5071.357
+  }
+}

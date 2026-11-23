@@ -1,0 +1,17 @@
+rm -r build
+mkdir -p build/testcasesupport/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcasesupport/io.c  -o build/testcasesupport/io.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_07.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_07.o
+gcc -I src/testcasesupport -DINCLUDEMAIN build/testcasesupport/io.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_07.o  -o build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_07
+--- Binary built: /work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_07 ---
+/work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_07: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=ba70cd2b9db0138e4bcd9ebb1f75c53ec24573b7, for GNU/Linux 3.2.0, not stripped
+2026-07-11 21:09:57,239: [23] m.n.manticore:[34mINFO:[0m Loading program /work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_07
+2026-07-11 21:09:57,618: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb2866:	66 0f c6 c3 02	shufpd	xmm0, xmm3, 2
+2026-07-11 21:09:57,796: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb31a4:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 21:09:57,836: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 21:09:58,203: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb661e:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 21:09:58,373: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 21:10:13,901: [23] m.c.manticore:[34mINFO:[0m Generated testcase No. 0 - Invalid memory access (mode:r) <0>
+2026-07-11 21:10:13,979: [23] m.c.manticore:[34mINFO:[0m Results in /results/mcore_tm3jvgmw
+2026-07-11 21:10:13,979: [23] m.c.manticore:[34mINFO:[0m Total time: 16.64707088470459

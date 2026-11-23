@@ -1,0 +1,104 @@
+CMD RUN: docker run --rm -v /home/marcos/Projects/Results/Compiled_Binaries/CWEs/243544-v2.0.0:/data/input:ro --entrypoint analyzeHeadless bai /tmp tmp -deleteProject -overwrite -import /data/input/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63a -postScript BinAbsInspector.java @@-all -json -timeout 600000
+SYS RETURN CODE: 0
+
+INFO  Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /root/.ghidra/.ghidra_10.4_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /root/.ghidra/.ghidra_10.4_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (1203 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (SSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (ApplicationTrustManagerFactory)  
+INFO  HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-agent-frida/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Python/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Extensions/BinAbsInspector/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-agent-dbgmodel-traceloader/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating temporary project: /tmp/tmp (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/tmp (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /tmp/tmp (HeadlessAnalyzer)  
+INFO  IMPORTING: /data/input/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63a (HeadlessAnalyzer)  
+INFO  Starting cache cleanup: /tmp/root-Ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Using Loader: Executable and Linking Format (ELF) (AutoImporter)  
+INFO  Using Language/Compiler: x86:LE:64:default:gcc (AutoImporter)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: /data/input/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63a (HeadlessAnalyzer)  
+INFO  DWARF external debug information found: ExternalDebugInfo [filename=null, crc=0, hash=2a1cfead53539fda00637bd96d25b028fbdb273a] (ExternalDebugFilesService)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
+INFO  Packed database cache: /tmp/root-Ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib_64 (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.377 secs
+    Apply Data Archives                        0.190 secs
+    Call Convention ID                         0.025 secs
+    Call-Fixup Installer                       0.005 secs
+    Create Address Tables                      0.005 secs
+    Create Function                            0.012 secs
+    DWARF                                      0.006 secs
+    Data Reference                             0.011 secs
+    Decompiler Switch Analysis                 0.025 secs
+    Decompiler Switch Analysis - One Time      0.081 secs
+    Demangler GNU                              0.013 secs
+    Disassemble Entry Points                   0.103 secs
+    ELF Scalar Operand References              0.012 secs
+    Embedded Media                             0.015 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.037 secs
+    Function Start Search                      0.026 secs
+    Function Start Search After Code           0.003 secs
+    Function Start Search After Data           0.001 secs
+    GCC Exception Handlers                     0.159 secs
+    Non-Returning Functions - Discovered       0.006 secs
+    Non-Returning Functions - Known            0.003 secs
+    Reference                                  0.013 secs
+    Shared Return Calls                        0.007 secs
+    Stack                                      0.101 secs
+    Subroutine References                      0.007 secs
+    Subroutine References - One Time           0.000 secs
+    x86 Constant Reference Analyzer            0.102 secs
+-----------------------------------------------------
+     Total Time   1 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: /data/input/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63a (HeadlessAnalyzer)  
+INFO  SCRIPT: /opt/ghidra/Ghidra/Extensions/BinAbsInspector/ghidra_scripts/BinAbsInspector.java (HeadlessAnalyzer)  
+Loaded config: Config{z3TimeOut=1000, isDebug=false, isOutputJson=true, K=50, callStringK=3, checkers=[CWE467, CWE426, CWE134, CWE190, CWE367, CWE676, CWE78], entryAddress='null', timeout=600000, isEnableZ3=true, z3Tactics=[], externalMapPath=null}
+{"timestamp":"2026-07-08T12:38:18","level":"WARN","logger":"CWE","message":"CWE787: Heap Out-of-Bound Write for chunk allocated at 00101e65, when access @ 00101e83 [ 00101c81 (goodB2G), 00101cb4 (CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63_good), 00101cf4 (main) ]"}
+{"timestamp":"2026-07-08T12:38:18","level":"WARN","logger":"CWE","message":"CWE787: Heap Out-of-Bound Write for chunk allocated at 00101e65, when access @ 00101e89 [ 00101c81 (goodB2G), 00101cb4 (CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63_good), 00101cf4 (main) ]"}
+{"timestamp":"2026-07-08T12:38:18","level":"WARN","logger":"CWE","message":"CWE119: Heap Out-of-Bound when Call to puts for chunk allocated at 00101e65, when access @ 00101407 [ 00101e96 (CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63b_goodB2GSink), 00101c81 (goodB2G), 00101cb4 (CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63_good) ]"}
+{"timestamp":"2026-07-08T12:38:18","level":"WARN","logger":"CWE","message":"CWE119: Heap Out-of-Bound when Call to free for chunk allocated at 00101e65, when access @ 00101ea2 [ 00101c81 (goodB2G), 00101cb4 (CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63_good), 00101cf4 (main) ]"}
+{"timestamp":"2026-07-08T12:38:18","level":"WARN","logger":"CWE","message":"CWE787: Heap Out-of-Bound Write for chunk allocated at 00101d60, when access @ 00101d7e [ 00101b0d (CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63_bad), 00101d1c (main) ]"}
+{"timestamp":"2026-07-08T12:38:18","level":"WARN","logger":"CWE","message":"CWE787: Heap Out-of-Bound Write for chunk allocated at 00101d60, when access @ 00101d84 [ 00101b0d (CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63_bad), 00101d1c (main) ]"}
+{"timestamp":"2026-07-08T12:38:18","level":"WARN","logger":"CWE","message":"CWE119: Heap Out-of-Bound when Call to puts for chunk allocated at 00101d60, when access @ 00101407 [ 00101d91 (CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63b_badSink), 00101b0d (CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63_bad), 00101d1c (main) ]"}
+{"timestamp":"2026-07-08T12:38:18","level":"WARN","logger":"CWE","message":"CWE119: Heap Out-of-Bound when Call to free for chunk allocated at 00101d60, when access @ 00101d9d [ 00101b0d (CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63_bad), 00101d1c (main) ]"}
+INFO  ANALYZING changes made by post scripts: /data/input/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63a (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: /data/input/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63a (HeadlessAnalyzer)  
+INFO  REPORT: Save succeeded for: /CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63a (tmp:/CWE789_Uncontrolled_Mem_Alloc__malloc_char_connect_socket_63a) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+
+--- CONTAINER STDERR ---
+openjdk version "17.0.19" 2026-04-21
+OpenJDK Runtime Environment Temurin-17.0.19+10 (build 17.0.19+10)
+OpenJDK 64-Bit Server VM Temurin-17.0.19+10 (build 17.0.19+10, mixed mode)

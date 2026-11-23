@@ -1,0 +1,21 @@
+{
+  "binary": "harness2",
+  "query_name": "cwe_400",
+  "cpg_load_ms": 1065,
+  "query_logic_ms": 27,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-400",
+  "checker_description": "Uncontrolled Resource Consumption",
+  "detection_method": "same-function backward taint walk from external input sources to the size/count argument(s) of memory allocation sinks (malloc/calloc/realloc). A finding is emitted when an allocation size argument's backward reaching-def chain, within the same function only, includes an externally-tainted node.",
+  "sinks_searched": "malloc, calloc, realloc",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/400.html"
+  ],
+  "findings": [],
+  "timing": {
+    "docker_total_ms": 5831.61,
+    "cpg_load_ms": 1065,
+    "query_logic_ms": 27,
+    "docker_jvm_overhead_ms": 4739.61
+  }
+}

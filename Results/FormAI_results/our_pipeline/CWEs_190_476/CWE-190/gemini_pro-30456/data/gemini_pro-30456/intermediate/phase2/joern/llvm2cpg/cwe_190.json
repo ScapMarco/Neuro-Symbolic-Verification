@@ -1,0 +1,221 @@
+{
+  "binary": "gemini_pro-30456",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1130,
+  "query_logic_ms": 607,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(size)",
+      "sink_id": 30064771090,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "function_1100",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "function_1100",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149703,
+                "label": "PARAM",
+                "code": "size",
+                "function": "function_1100",
+                "is_external": false
+              },
+              {
+                "id": 68719476753,
+                "label": "IDENTIFIER",
+                "code": "size",
+                "function": "function_1100",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_1100"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp9)",
+      "sink_id": 30064771463,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "main",
+      "pattern_match": true,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": true,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771459,
+              "operator_code": "tmp6 * tmp7",
+              "operands_tainted": true
+            }
+          ],
+          "entry_function": "main",
+          "entry_kind": "argv",
+          "external_entry": "tmp6",
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 68719477125,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477126,
+                "label": "IDENTIFIER",
+                "code": "tmp7",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771459,
+                "label": "CALL",
+                "code": "tmp6 * tmp7",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477124,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477128,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771461,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477127,
+                "label": "IDENTIFIER",
+                "code": "tmp9",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477130,
+                "label": "IDENTIFIER",
+                "code": "tmp9",
+                "function": "main",
+                "is_external": true
+              }
+            ],
+            [
+              {
+                "id": 68719477126,
+                "label": "IDENTIFIER",
+                "code": "tmp7",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477125,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771459,
+                "label": "CALL",
+                "code": "tmp6 * tmp7",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477124,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477128,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771461,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477127,
+                "label": "IDENTIFIER",
+                "code": "tmp9",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477130,
+                "label": "IDENTIFIER",
+                "code": "tmp9",
+                "function": "main",
+                "is_external": true
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 14497.367,
+    "cpg_load_ms": 1130,
+    "query_logic_ms": 607,
+    "docker_jvm_overhead_ms": 12760.367
+  }
+}

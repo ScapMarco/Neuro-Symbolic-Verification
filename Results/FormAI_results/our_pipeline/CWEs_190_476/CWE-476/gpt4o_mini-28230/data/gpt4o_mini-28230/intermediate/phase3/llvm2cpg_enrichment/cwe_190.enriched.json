@@ -1,0 +1,337 @@
+{
+  "binary": "gpt4o_mini-28230",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1104,
+  "query_logic_ms": 182,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp3)",
+      "sink_id": 30064771194,
+      "sink_method_full_name": "malloc",
+      "in_function": "levenshtein_distance",
+      "pattern_match": true,
+      "assembly_function_address": "0x125c",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x129e",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771190,
+              "operator_code": "tmp * 8",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "levenshtein_distance",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 68719477102,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-232",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477112,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-232",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477145,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-232",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 111669149719,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 30064771185,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 30064771184,
+                "label": "CALL",
+                "code": "strlen((i8*)arg1)",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 30064771190,
+                "label": "CALL",
+                "code": "tmp * 8",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476863,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476866,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 30064771192,
+                "label": "CALL",
+                "code": "tmp2 + 8",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "levenshtein_distance",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main",
+              "levenshtein_distance"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(tmp8)",
+      "sink_id": 30064771213,
+      "sink_method_full_name": "malloc",
+      "in_function": "levenshtein_distance",
+      "pattern_match": true,
+      "assembly_function_address": "0x125c",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x12d5",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771200,
+              "operator_code": "tmp1 * 4",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "levenshtein_distance",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 68719477125,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477133,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477146,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 111669149720,
+                "label": "PARAM",
+                "code": "arg2",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476862,
+                "label": "IDENTIFIER",
+                "code": "arg2",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 30064771188,
+                "label": "CALL",
+                "code": "(i8*)arg2",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 30064771187,
+                "label": "CALL",
+                "code": "strlen((i8*)arg2)",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476861,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476874,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 30064771200,
+                "label": "CALL",
+                "code": "tmp1 * 4",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476873,
+                "label": "IDENTIFIER",
+                "code": "tmp7",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476876,
+                "label": "IDENTIFIER",
+                "code": "tmp7",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 30064771202,
+                "label": "CALL",
+                "code": "tmp7 + 4",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476875,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "levenshtein_distance",
+                "is_external": false
+              },
+              {
+                "id": 68719476886,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "levenshtein_distance",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main",
+              "levenshtein_distance"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 13757.015,
+    "cpg_load_ms": 1104,
+    "query_logic_ms": 182,
+    "docker_jvm_overhead_ms": 12471.015
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10b0",
+    "free@plt": "0x10c0",
+    "strlen@plt": "0x10d0",
+    "__stack_chk_fail@plt": "0x10e0",
+    "printf@plt": "0x10f0",
+    "strcspn@plt": "0x1100",
+    "fgets@plt": "0x1110",
+    "malloc@plt": "0x1120",
+    "fwrite@plt": "0x1130",
+    "_start": "0x1140",
+    "deregister_tm_clones": "0x1170",
+    "register_tm_clones": "0x11a0",
+    "__do_global_dtors_aux": "0x11e0",
+    "frame_dummy": "0x1220",
+    "min": "0x1229",
+    "levenshtein_distance": "0x125c",
+    "main": "0x14d9",
+    "_fini": "0x1650"
+  }
+}

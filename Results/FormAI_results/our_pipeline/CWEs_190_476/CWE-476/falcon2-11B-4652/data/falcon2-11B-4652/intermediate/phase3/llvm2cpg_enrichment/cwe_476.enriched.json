@@ -1,0 +1,61 @@
+{
+  "binary": "falcon2-11B-4652",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 743,
+  "query_logic_ms": 12,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771129,
+      "in_function": "createHotel",
+      "callee_name": "malloc",
+      "assigned_var": "tmp1",
+      "deref_type": "deref",
+      "deref_code": "*(i32*)tmp1",
+      "code": "malloc(16)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(16)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1189",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x119d"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 10050.674,
+    "cpg_load_ms": 743,
+    "query_logic_ms": 12,
+    "docker_jvm_overhead_ms": 9295.674
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1060",
+    "puts@plt": "0x1070",
+    "printf@plt": "0x1080",
+    "malloc@plt": "0x1090",
+    "_start": "0x10a0",
+    "deregister_tm_clones": "0x10d0",
+    "register_tm_clones": "0x1100",
+    "__do_global_dtors_aux": "0x1140",
+    "frame_dummy": "0x1180",
+    "createHotel": "0x1189",
+    "addRoom": "0x11db",
+    "checkRoomAvailability": "0x1270",
+    "bookRoom": "0x12b5",
+    "checkOut": "0x1313",
+    "calculateBill": "0x1371",
+    "main": "0x142c",
+    "_fini": "0x1524"
+  }
+}

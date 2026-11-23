@@ -1,0 +1,64 @@
+{
+  "binary": "CWE-250_00625",
+  "query_name": "cwe_250",
+  "cpg_load_ms": 871,
+  "query_logic_ms": 2,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-250",
+  "checker_description": "Execution with Unnecessary Privileges",
+  "detection_method": "Pure symbol presence check against privilege management APIs (setuid, setgid, chroot, etc.).",
+  "sinks_searched": "setresuid, setegid, chroot, setgid, setuid, setresgid, seteuid",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/250.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid(0)",
+      "sink_id": 30064771127,
+      "sink_ordinal": 1,
+      "in_function": "function_bad",
+      "pattern_only": true,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x117d"
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid((i32)&0)",
+      "sink_id": 30064771143,
+      "sink_ordinal": 1,
+      "in_function": "function_good",
+      "pattern_only": true,
+      "assembly_function_address": "0x11a2",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11b6"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16005.911,
+    "cpg_load_ms": 871,
+    "query_logic_ms": 2,
+    "docker_jvm_overhead_ms": 15132.911
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1050",
+    "atoi@plt": "0x1060",
+    "seteuid@plt": "0x1070",
+    "_start": "0x1080",
+    "deregister_tm_clones": "0x10b0",
+    "register_tm_clones": "0x10e0",
+    "__do_global_dtors_aux": "0x1120",
+    "frame_dummy": "0x1160",
+    "function_bad": "0x1169",
+    "function_good": "0x11a2",
+    "main": "0x11db",
+    "_fini": "0x122c"
+  }
+}

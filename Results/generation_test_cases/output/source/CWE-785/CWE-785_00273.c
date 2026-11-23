@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <string.h>
+#include <limits.h>
+
+void function_bad(char *input) {
+    char buffer[10];
+    strcpy(buffer, input);
+    char *result = getwd(buffer);
+    if (result != NULL) {
+        printf("Current directory: %s\n", result);
+    }
+}
+
+void function_good(char *input) {
+    char buffer[PATH_MAX];
+    strcpy(buffer, input);
+    char *result = getwd(buffer);
+    if (result != NULL) {
+        printf("Current directory: %s\n", result);
+    }
+}
+
+int main(int argc, char *argv[]) {
+    if (argc < 2) {
+        return 1;
+    }
+    function_bad(argv[1]);
+    function_good("test");
+    return 0;
+}

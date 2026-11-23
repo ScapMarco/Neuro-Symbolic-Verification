@@ -1,0 +1,992 @@
+{
+    "0": {
+        "binary": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 0,
+        "sink_name": "memcpy",
+        "sink_group": "B",
+        "in_function": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_bad",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-120",
+            "CWE-121",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-119",
+                    "CWE-120",
+                    "CWE-121",
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-119",
+                    "CWE-120",
+                    "CWE-121",
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            },
+            {
+                "arg_index": 3,
+                "role": "size",
+                "cwe_tags": []
+            }
+        ],
+        "symexec_time_seconds": 1.1913,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_bad"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "source_fns": null,
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_bad"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "size",
+                "register": "rdx",
+                "influenced_by": [],
+                "concrete_hex": "0x190",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_bad"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE",
+                "joern_call_chain": [
+                    "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_bad"
+                ],
+                "symbolic_execution_call_chain": [
+                    "_start",
+                    "__libc_start_main",
+                    "main",
+                    "time",
+                    "main",
+                    "srand",
+                    "main",
+                    "printLine",
+                    "puts",
+                    "printLine",
+                    "main",
+                    "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_good",
+                    "goodG2B1",
+                    "memcpy",
+                    "goodG2B1",
+                    "printIntLine",
+                    "printf",
+                    "printIntLine",
+                    "goodG2B1",
+                    "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_good",
+                    "goodG2B2",
+                    "memcpy",
+                    "goodG2B2",
+                    "printIntLine",
+                    "printf",
+                    "printIntLine",
+                    "goodG2B2",
+                    "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_good",
+                    "main",
+                    "printLine",
+                    "puts",
+                    "printLine",
+                    "main",
+                    "printLine",
+                    "puts",
+                    "printLine",
+                    "main",
+                    "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_bad"
+                ],
+                "sink_addr": "0x401a2d",
+                "witness": {
+                    "binary": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03",
+                    "memcpy_call": {
+                        "fn": "memcpy",
+                        "buf": "0x7fffffffffefc80",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'memcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffefc80 against size=400.",
+                        "size": 400
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "syscall_read",
+                        "source_fns": null
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "approaches": {
+                        "sub_rsp_imm_vs_reg": {
+                            "fired": true,
+                            "classification": "alloca",
+                            "insn": "sub rsp, rdx",
+                            "alloc_ip": "0x401931",
+                            "evidence_quality": "SOUND",
+                            "insns0_fallback": false
+                        },
+                        "rdi_rsp_derivation": {
+                            "fired": true,
+                            "classification": "alloca",
+                            "buf_size": 208,
+                            "insn": "mov rdi, rax",
+                            "insn_addr": "0x401a2a",
+                            "via_ledger_fallback": true,
+                            "evidence_quality": "HEURISTIC",
+                            "operation_len": 400,
+                            "operation_len_approach": "rdx_register",
+                            "verdict": "OVERFLOW_TRIGGERED",
+                            "overflow_margin": 192
+                        },
+                        "lea_rdi_encoding": {
+                            "fired": false,
+                            "reason": "no lea rdi,[rbp-N] found in search window",
+                            "leas_found": [
+                                {
+                                    "rbp_offset": 416,
+                                    "address": "0x401a14",
+                                    "insn": "lea rcx, [rbp - 0x1a0]"
+                                }
+                            ]
+                        },
+                        "frame_slot_adjacency": {
+                            "fired": false,
+                            "reason": "no_lea_matches_target_offset"
+                        },
+                        "frame_slot_adjacency_src": {
+                            "fired": true,
+                            "buf_size": 416,
+                            "verdict": "OVERFLOW_READ_NOT_TRIGGERED",
+                            "overflow_margin": -16,
+                            "buf_rbp_offset": 416,
+                            "evidence_quality": "HEURISTIC",
+                            "assumption": "slot_boundary_only__not_declared_size",
+                            "operation_len": 400,
+                            "operation_len_approach": "rdx_register"
+                        },
+                        "retaddr_frame_boundary": {
+                            "fired": false,
+                            "reason": "demoted: alloca \u2014 retaddr_frame_boundary not valid for buf_size"
+                        },
+                        "frame_prologue_sub": {
+                            "fired": false,
+                            "reason": "demoted: alloca \u2014 frame_prologue_sub not valid for buf_size"
+                        },
+                        "padding_threshold": {
+                            "fired": true,
+                            "classification": "alloca",
+                            "buf_size": 208,
+                            "padding": 0,
+                            "threshold": 16,
+                            "evidence_quality": "HEURISTIC",
+                            "operation_len": 400,
+                            "operation_len_approach": "rdx_register",
+                            "verdict": "OVERFLOW_TRIGGERED",
+                            "overflow_margin": 192
+                        },
+                        "canary_check": {
+                            "fired": true,
+                            "canary_changed": false,
+                            "canary_reachable": false,
+                            "canary_before": "0x5f43414e41525900",
+                            "canary_after": "0x5f43414e41525900",
+                            "verdict": "OVERFLOW_UNDETECTED",
+                            "evidence_quality": "HEURISTIC",
+                            "canary_verdict_consistent": false,
+                            "canary_verdict_conflict": "canary=UNDETECTED but others=TRIGGERED \u2014 canary not reachable"
+                        }
+                    },
+                    "diagnostics": {
+                        "heuristic_buf_size_spread": null,
+                        "heuristic_spread_detail": {
+                            "padding_threshold": 208
+                        },
+                        "ledger_interval_width": 208,
+                        "canary_distance": 248
+                    },
+                    "operation_len": 400,
+                    "operation_len_approach": "rdx_register",
+                    "registers": {
+                        "rdi": 576460752303357056,
+                        "rsi": 576460752303357296,
+                        "rdx": 400,
+                        "rbp": 576460752303357712
+                    },
+                    "overflow_witness": {
+                        "binary": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03",
+                        "memcpy_call": {
+                            "fn": "memcpy",
+                            "buf": "0x7fffffffffefc80",
+                            "status": "SUCCESS (source-is-sink)",
+                            "note": "'memcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffefc80 against size=400.",
+                            "size": 400
+                        }
+                    },
+                    "call_chain": [
+                        "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_bad"
+                    ],
+                    "aggregated_verdict": {
+                        "final_verdict": "OVERFLOW_TRIGGERED",
+                        "verdict_tier": 2,
+                        "verdict_tier_label": "SOUND_UNDER_ASSUMPTION \u2014 buf_size from register trace; assumption stated in verdict_assumption",
+                        "verdict_source": "rdi_rsp_derivation",
+                        "verdict_assumption": "rdi_unmodified_after_write & alloca_confirmed_by_sub_rsp_reg",
+                        "verdict_conflict": null,
+                        "heuristic_advisory": null,
+                        "canary_undetected": true
+                    }
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "1": {
+        "binary": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 1,
+        "sink_name": "memcpy",
+        "sink_group": "B",
+        "in_function": "goodG2B1",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-120",
+            "CWE-121",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-119",
+                    "CWE-120",
+                    "CWE-121",
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-119",
+                    "CWE-120",
+                    "CWE-121",
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            },
+            {
+                "arg_index": 3,
+                "role": "size",
+                "cwe_tags": []
+            }
+        ],
+        "symexec_time_seconds": 0.4813,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "goodG2B1"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "source_fns": null,
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "goodG2B1"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "size",
+                "register": "rdx",
+                "influenced_by": [],
+                "concrete_hex": "0x190",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "goodG2B1"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE",
+                "joern_call_chain": [
+                    "goodG2B1"
+                ],
+                "symbolic_execution_call_chain": [
+                    "_start",
+                    "__libc_start_main",
+                    "main",
+                    "time",
+                    "main",
+                    "srand",
+                    "main",
+                    "printLine",
+                    "puts",
+                    "printLine",
+                    "main",
+                    "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_good",
+                    "goodG2B1"
+                ],
+                "sink_addr": "0x401bc3",
+                "witness": {
+                    "binary": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03",
+                    "memcpy_call": {
+                        "fn": "memcpy",
+                        "buf": "0x7fffffffffefad0",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'memcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffefad0 against size=400.",
+                        "size": 400
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "syscall_read",
+                        "source_fns": null
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "approaches": {
+                        "sub_rsp_imm_vs_reg": {
+                            "fired": true,
+                            "classification": "alloca",
+                            "insn": "sub rsp, rdx",
+                            "alloc_ip": "0x401b4e",
+                            "evidence_quality": "SOUND",
+                            "insns0_fallback": false
+                        },
+                        "rdi_rsp_derivation": {
+                            "fired": true,
+                            "classification": "alloca",
+                            "buf_size": 416,
+                            "insn": "mov rdi, rax",
+                            "insn_addr": "0x401bc0",
+                            "via_ledger_fallback": true,
+                            "evidence_quality": "HEURISTIC",
+                            "operation_len": 400,
+                            "operation_len_approach": "rdx_register",
+                            "verdict": "OVERFLOW_NOT_TRIGGERED",
+                            "overflow_margin": -16
+                        },
+                        "lea_rdi_encoding": {
+                            "fired": false,
+                            "reason": "no lea rdi,[rbp-N] found in search window",
+                            "leas_found": [
+                                {
+                                    "rbp_offset": 416,
+                                    "address": "0x401baa",
+                                    "insn": "lea rcx, [rbp - 0x1a0]"
+                                }
+                            ]
+                        },
+                        "frame_slot_adjacency": {
+                            "fired": false,
+                            "reason": "no_lea_matches_target_offset"
+                        },
+                        "frame_slot_adjacency_src": {
+                            "fired": true,
+                            "buf_size": 416,
+                            "verdict": "OVERFLOW_READ_NOT_TRIGGERED",
+                            "overflow_margin": -16,
+                            "buf_rbp_offset": 416,
+                            "evidence_quality": "HEURISTIC",
+                            "assumption": "slot_boundary_only__not_declared_size",
+                            "operation_len": 400,
+                            "operation_len_approach": "rdx_register"
+                        },
+                        "retaddr_frame_boundary": {
+                            "fired": false,
+                            "reason": "demoted: alloca \u2014 retaddr_frame_boundary not valid for buf_size"
+                        },
+                        "frame_prologue_sub": {
+                            "fired": false,
+                            "reason": "demoted: alloca \u2014 frame_prologue_sub not valid for buf_size"
+                        },
+                        "padding_threshold": {
+                            "fired": true,
+                            "classification": "alloca",
+                            "buf_size": 416,
+                            "padding": 0,
+                            "threshold": 16,
+                            "evidence_quality": "HEURISTIC",
+                            "operation_len": 400,
+                            "operation_len_approach": "rdx_register",
+                            "verdict": "OVERFLOW_NOT_TRIGGERED",
+                            "overflow_margin": -16
+                        },
+                        "canary_check": {
+                            "fired": true,
+                            "canary_changed": false,
+                            "canary_reachable": false,
+                            "canary_before": "0x5f43414e41525900",
+                            "canary_after": "0x5f43414e41525900",
+                            "verdict": "OVERFLOW_UNDETECTED",
+                            "evidence_quality": "HEURISTIC",
+                            "canary_verdict_consistent": true,
+                            "canary_verdict_conflict": null
+                        }
+                    },
+                    "diagnostics": {
+                        "heuristic_buf_size_spread": null,
+                        "heuristic_spread_detail": {
+                            "padding_threshold": 416
+                        },
+                        "ledger_interval_width": 416,
+                        "canary_distance": 664
+                    },
+                    "operation_len": 400,
+                    "operation_len_approach": "rdx_register",
+                    "registers": {
+                        "rdi": 576460752303356624,
+                        "rsi": 576460752303357280,
+                        "rdx": 400,
+                        "rbp": 576460752303357696
+                    },
+                    "overflow_witness": {
+                        "binary": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03",
+                        "memcpy_call": {
+                            "fn": "memcpy",
+                            "buf": "0x7fffffffffefad0",
+                            "status": "SUCCESS (source-is-sink)",
+                            "note": "'memcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffefad0 against size=400.",
+                            "size": 400
+                        }
+                    },
+                    "call_chain": [
+                        "goodG2B1"
+                    ],
+                    "aggregated_verdict": {
+                        "final_verdict": "OVERFLOW_NOT_TRIGGERED",
+                        "verdict_tier": 2,
+                        "verdict_tier_label": "SOUND_UNDER_ASSUMPTION \u2014 buf_size from register trace; assumption stated in verdict_assumption",
+                        "verdict_source": "rdi_rsp_derivation",
+                        "verdict_assumption": "rdi_unmodified_after_write & alloca_confirmed_by_sub_rsp_reg",
+                        "verdict_conflict": null,
+                        "heuristic_advisory": null,
+                        "canary_undetected": true
+                    }
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "2": {
+        "binary": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 2,
+        "sink_name": "memcpy",
+        "sink_group": "B",
+        "in_function": "goodG2B2",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-120",
+            "CWE-121",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-119",
+                    "CWE-120",
+                    "CWE-121",
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-119",
+                    "CWE-120",
+                    "CWE-121",
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            },
+            {
+                "arg_index": 3,
+                "role": "size",
+                "cwe_tags": []
+            }
+        ],
+        "symexec_time_seconds": 0.7596,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "goodG2B2"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "source_fns": null,
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "goodG2B2"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "size",
+                "register": "rdx",
+                "influenced_by": [],
+                "concrete_hex": "0x190",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "goodG2B2"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE",
+                "joern_call_chain": [
+                    "goodG2B2"
+                ],
+                "symbolic_execution_call_chain": [
+                    "_start",
+                    "__libc_start_main",
+                    "main",
+                    "time",
+                    "main",
+                    "srand",
+                    "main",
+                    "printLine",
+                    "puts",
+                    "printLine",
+                    "main",
+                    "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_good",
+                    "goodG2B1",
+                    "memcpy",
+                    "goodG2B1",
+                    "printIntLine",
+                    "printf",
+                    "printIntLine",
+                    "goodG2B1",
+                    "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_good",
+                    "goodG2B2"
+                ],
+                "sink_addr": "0x401d59",
+                "witness": {
+                    "binary": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03",
+                    "memcpy_call": {
+                        "fn": "memcpy",
+                        "buf": "0x7fffffffffefad0",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'memcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffefad0 against size=400.",
+                        "size": 400
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "syscall_read",
+                        "source_fns": null
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "approaches": {
+                        "sub_rsp_imm_vs_reg": {
+                            "fired": true,
+                            "classification": "alloca",
+                            "insn": "sub rsp, rdx",
+                            "alloc_ip": "0x401ce4",
+                            "evidence_quality": "SOUND",
+                            "insns0_fallback": false
+                        },
+                        "rdi_rsp_derivation": {
+                            "fired": true,
+                            "classification": "alloca",
+                            "buf_size": 416,
+                            "insn": "mov rdi, rax",
+                            "insn_addr": "0x401d56",
+                            "via_ledger_fallback": true,
+                            "evidence_quality": "HEURISTIC",
+                            "operation_len": 400,
+                            "operation_len_approach": "rdx_register",
+                            "verdict": "OVERFLOW_NOT_TRIGGERED",
+                            "overflow_margin": -16
+                        },
+                        "lea_rdi_encoding": {
+                            "fired": false,
+                            "reason": "no lea rdi,[rbp-N] found in search window",
+                            "leas_found": [
+                                {
+                                    "rbp_offset": 416,
+                                    "address": "0x401d40",
+                                    "insn": "lea rcx, [rbp - 0x1a0]"
+                                }
+                            ]
+                        },
+                        "frame_slot_adjacency": {
+                            "fired": false,
+                            "reason": "no_lea_matches_target_offset"
+                        },
+                        "frame_slot_adjacency_src": {
+                            "fired": true,
+                            "buf_size": 416,
+                            "verdict": "OVERFLOW_READ_NOT_TRIGGERED",
+                            "overflow_margin": -16,
+                            "buf_rbp_offset": 416,
+                            "evidence_quality": "HEURISTIC",
+                            "assumption": "slot_boundary_only__not_declared_size",
+                            "operation_len": 400,
+                            "operation_len_approach": "rdx_register"
+                        },
+                        "retaddr_frame_boundary": {
+                            "fired": false,
+                            "reason": "demoted: alloca \u2014 retaddr_frame_boundary not valid for buf_size"
+                        },
+                        "frame_prologue_sub": {
+                            "fired": false,
+                            "reason": "demoted: alloca \u2014 frame_prologue_sub not valid for buf_size"
+                        },
+                        "padding_threshold": {
+                            "fired": true,
+                            "classification": "alloca",
+                            "buf_size": 416,
+                            "padding": 0,
+                            "threshold": 16,
+                            "evidence_quality": "HEURISTIC",
+                            "operation_len": 400,
+                            "operation_len_approach": "rdx_register",
+                            "verdict": "OVERFLOW_NOT_TRIGGERED",
+                            "overflow_margin": -16
+                        },
+                        "canary_check": {
+                            "fired": true,
+                            "canary_changed": false,
+                            "canary_reachable": false,
+                            "canary_before": "0x5f43414e41525900",
+                            "canary_after": "0x5f43414e41525900",
+                            "verdict": "OVERFLOW_UNDETECTED",
+                            "evidence_quality": "HEURISTIC",
+                            "canary_verdict_consistent": true,
+                            "canary_verdict_conflict": null
+                        }
+                    },
+                    "diagnostics": {
+                        "heuristic_buf_size_spread": null,
+                        "heuristic_spread_detail": {
+                            "padding_threshold": 416
+                        },
+                        "ledger_interval_width": 416,
+                        "canary_distance": 664
+                    },
+                    "operation_len": 400,
+                    "operation_len_approach": "rdx_register",
+                    "registers": {
+                        "rdi": 576460752303356624,
+                        "rsi": 576460752303357280,
+                        "rdx": 400,
+                        "rbp": 576460752303357696
+                    },
+                    "overflow_witness": {
+                        "binary": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03",
+                        "memcpy_call": {
+                            "fn": "memcpy",
+                            "buf": "0x7fffffffffefad0",
+                            "status": "SUCCESS (source-is-sink)",
+                            "note": "'memcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffefad0 against size=400.",
+                            "size": 400
+                        }
+                    },
+                    "call_chain": [
+                        "goodG2B2"
+                    ],
+                    "aggregated_verdict": {
+                        "final_verdict": "OVERFLOW_NOT_TRIGGERED",
+                        "verdict_tier": 2,
+                        "verdict_tier_label": "SOUND_UNDER_ASSUMPTION \u2014 buf_size from register trace; assumption stated in verdict_assumption",
+                        "verdict_source": "rdi_rsp_derivation",
+                        "verdict_assumption": "rdi_unmodified_after_write & alloca_confirmed_by_sub_rsp_reg",
+                        "verdict_conflict": null,
+                        "heuristic_advisory": null,
+                        "canary_undetected": true
+                    }
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "final_aggregation_verdict": {
+        "0": {
+            "sink_name": "memcpy",
+            "sink_group": "B",
+            "in_function": "CWE121_Stack_Based_Buffer_Overflow__CWE805_int_alloca_memcpy_03_bad",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-120",
+                "CWE-121",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-119",
+                        "CWE-120",
+                        "CWE-121",
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-119",
+                        "CWE-120",
+                        "CWE-121",
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                },
+                {
+                    "arg_index": 3,
+                    "role": "size",
+                    "cwe_tags": []
+                }
+            ],
+            "symexec_time_seconds": 1.1913,
+            "verdicts": {
+                "final_verdict": "OVERFLOW_TRIGGERED",
+                "verdict_tier": 2,
+                "verdict_tier_label": "SOUND_UNDER_ASSUMPTION \u2014 buf_size from register trace; assumption stated in verdict_assumption",
+                "verdict_source": "rdi_rsp_derivation",
+                "verdict_assumption": "rdi_unmodified_after_write & alloca_confirmed_by_sub_rsp_reg",
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": true,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": 400,
+                "buf_size": 208,
+                "overflow_margin": 192
+            }
+        },
+        "1": {
+            "sink_name": "memcpy",
+            "sink_group": "B",
+            "in_function": "goodG2B1",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-120",
+                "CWE-121",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-119",
+                        "CWE-120",
+                        "CWE-121",
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-119",
+                        "CWE-120",
+                        "CWE-121",
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                },
+                {
+                    "arg_index": 3,
+                    "role": "size",
+                    "cwe_tags": []
+                }
+            ],
+            "symexec_time_seconds": 0.4813,
+            "verdicts": {
+                "final_verdict": "OVERFLOW_NOT_TRIGGERED",
+                "verdict_tier": 2,
+                "verdict_tier_label": "SOUND_UNDER_ASSUMPTION \u2014 buf_size from register trace; assumption stated in verdict_assumption",
+                "verdict_source": "rdi_rsp_derivation",
+                "verdict_assumption": "rdi_unmodified_after_write & alloca_confirmed_by_sub_rsp_reg",
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": true,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": 400,
+                "buf_size": 416,
+                "overflow_margin": -16
+            }
+        },
+        "2": {
+            "sink_name": "memcpy",
+            "sink_group": "B",
+            "in_function": "goodG2B2",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-120",
+                "CWE-121",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-119",
+                        "CWE-120",
+                        "CWE-121",
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-119",
+                        "CWE-120",
+                        "CWE-121",
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                },
+                {
+                    "arg_index": 3,
+                    "role": "size",
+                    "cwe_tags": []
+                }
+            ],
+            "symexec_time_seconds": 0.7596,
+            "verdicts": {
+                "final_verdict": "OVERFLOW_NOT_TRIGGERED",
+                "verdict_tier": 2,
+                "verdict_tier_label": "SOUND_UNDER_ASSUMPTION \u2014 buf_size from register trace; assumption stated in verdict_assumption",
+                "verdict_source": "rdi_rsp_derivation",
+                "verdict_assumption": "rdi_unmodified_after_write & alloca_confirmed_by_sub_rsp_reg",
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": true,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": 400,
+                "buf_size": 416,
+                "overflow_margin": -16
+            }
+        }
+    },
+    "joern_execution_time_ms": 0,
+    "query_name": "cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json",
+    "initial_count_findings": 3,
+    "status": "completed"
+}

@@ -1,0 +1,57 @@
+{
+  "binary": "gemma7b-12521",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 831,
+  "query_logic_ms": 16,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771131,
+      "in_function": "generateMaze",
+      "callee_name": "malloc",
+      "assigned_var": "tmp1",
+      "deref_type": "deref",
+      "deref_code": "*(i32*)tmp1",
+      "code": "malloc(40)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(40)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x11a9",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11c7"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 10557.269,
+    "cpg_load_ms": 831,
+    "query_logic_ms": 16,
+    "docker_jvm_overhead_ms": 9710.269
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1070",
+    "srand@plt": "0x1080",
+    "time@plt": "0x1090",
+    "malloc@plt": "0x10a0",
+    "rand@plt": "0x10b0",
+    "_start": "0x10c0",
+    "deregister_tm_clones": "0x10f0",
+    "register_tm_clones": "0x1120",
+    "__do_global_dtors_aux": "0x1160",
+    "frame_dummy": "0x11a0",
+    "generateMaze": "0x11a9",
+    "main": "0x13bf",
+    "_fini": "0x13e8"
+  }
+}

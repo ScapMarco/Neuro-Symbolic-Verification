@@ -1,0 +1,32 @@
+rm -r build
+mkdir -p build/testcasesupport/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcasesupport/io.c  -o build/testcasesupport/io.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53c.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53c.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53a.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53a.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53b.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53b.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53d.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53d.o
+gcc -I src/testcasesupport -DINCLUDEMAIN build/testcasesupport/io.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53c.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53a.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53b.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s09/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53d.o  -o build/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53a
+--- Binary built: /work/build/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53a ---
+/work/build/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53a: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=a7f5c6ed739ef453d530db6c95b81e47ac5bd0c5, for GNU/Linux 3.2.0, not stripped
+2026-07-11 23:28:11,501: [35] m.n.manticore:[34mINFO:[0m Loading program /work/build/CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cpy_53a
+2026-07-11 23:28:11,785: [35] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb2866:	66 0f c6 c3 02	shufpd	xmm0, xmm3, 2
+2026-07-11 23:28:11,922: [35] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb31a4:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 23:28:11,953: [35] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 23:28:12,230: [35] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb661e:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 23:28:12,355: [35] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 23:28:24,805: [35] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488353648
+2026-07-11 23:28:24,811: [35] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488353488
+2026-07-11 23:28:24,812: [35] m.p.linux:[33mWARNING:[0m Unimplemented system call: sys_tgkill
+2026-07-11 23:28:24,813: [35] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488353360
+2026-07-11 23:28:24,829: [35] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal handler for signal 6
+2026-07-11 23:28:24,832: [35] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488353488
+2026-07-11 23:28:24,833: [35] m.p.linux:[33mWARNING:[0m Unimplemented system call: sys_tgkill
+2026-07-11 23:28:24,834: [35] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488353360
+2026-07-11 23:28:24,835: [35] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007fffffddb941:	f4	hlt	
+2026-07-11 23:28:24,862: [35] m.c.manticore:[34mINFO:[0m Generated testcase No. 0 - Program finished with exit status: 127
+2026-07-11 23:28:24,925: [35] m.c.manticore:[34mINFO:[0m Results in /results/mcore_et3pj5_c
+2026-07-11 23:28:24,925: [35] m.c.manticore:[34mINFO:[0m Total time: 13.346673965454102

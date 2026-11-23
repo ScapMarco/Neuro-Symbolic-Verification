@@ -1,0 +1,138 @@
+{
+  "binary": "gpt35-76590",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1130,
+  "query_logic_ms": 155,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(256)",
+      "sink_id": 30064771150,
+      "sink_method_full_name": "malloc",
+      "in_function": "load_dictionary",
+      "pattern_match": false,
+      "assembly_function_address": "0x1369",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x137f",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "load_dictionary",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313232,
+                "label": "LITERAL",
+                "code": "256",
+                "function": "load_dictionary",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "load_dictionary"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(256)",
+      "sink_id": 30064771323,
+      "sink_method_full_name": "malloc",
+      "in_function": "spell_check_file",
+      "pattern_match": false,
+      "assembly_function_address": "0x1550",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1574",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "spell_check_file",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313275,
+                "label": "LITERAL",
+                "code": "256",
+                "function": "spell_check_file",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "spell_check_file"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 13695.809,
+    "cpg_load_ms": 1130,
+    "query_logic_ms": 155,
+    "docker_jvm_overhead_ms": 12410.809
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1150",
+    "__isoc99_fscanf@plt": "0x1160",
+    "strlen@plt": "0x1170",
+    "__stack_chk_fail@plt": "0x1180",
+    "printf@plt": "0x1190",
+    "pthread_mutex_destroy@plt": "0x11a0",
+    "fgets@plt": "0x11b0",
+    "strcmp@plt": "0x11c0",
+    "tolower@plt": "0x11d0",
+    "pthread_mutex_unlock@plt": "0x11e0",
+    "malloc@plt": "0x11f0",
+    "pthread_create@plt": "0x1200",
+    "fopen@plt": "0x1210",
+    "perror@plt": "0x1220",
+    "exit@plt": "0x1230",
+    "pthread_join@plt": "0x1240",
+    "strdup@plt": "0x1250",
+    "pthread_mutex_init@plt": "0x1260",
+    "pthread_mutex_lock@plt": "0x1270",
+    "_start": "0x1280",
+    "deregister_tm_clones": "0x12b0",
+    "register_tm_clones": "0x12e0",
+    "__do_global_dtors_aux": "0x1320",
+    "frame_dummy": "0x1360",
+    "load_dictionary": "0x1369",
+    "spell_check": "0x1451",
+    "spell_check_file": "0x1550",
+    "main": "0x1642",
+    "_fini": "0x16f4"
+  }
+}

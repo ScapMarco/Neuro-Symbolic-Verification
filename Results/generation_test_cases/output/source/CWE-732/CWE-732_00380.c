@@ -1,0 +1,31 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <fcntl.h>
+#include <unistd.h>
+
+int function_bad(const char* filename) {
+    int fd = creat(filename, 0777);
+    if (fd != -1) {
+        close(fd);
+    }
+    return fd;
+}
+
+int function_good(const char* filename) {
+    int fd = creat(filename, 0600);
+    if (fd != -1) {
+        close(fd);
+    }
+    return fd;
+}
+
+int main(int argc, char* argv[]) {
+    if (argc != 2) {
+        return 1;
+    }
+    
+    function_bad(argv[1]);
+    function_good(argv[1]);
+    
+    return 0;
+}

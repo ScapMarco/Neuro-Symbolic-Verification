@@ -1,0 +1,124 @@
+CMD RUN: docker run --rm -v /home/marcos/Projects/Results/raw_data_FormAI/binaries:/data/input:ro --entrypoint analyzeHeadless bai /tmp tmp -deleteProject -overwrite -import /data/input/gpt35-27940 -postScript BinAbsInspector.java @@-all -json -timeout 600000
+SYS RETURN CODE: 0
+
+INFO  Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /root/.ghidra/.ghidra_10.4_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /root/.ghidra/.ghidra_10.4_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (530 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (SSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (ApplicationTrustManagerFactory)  
+INFO  HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-agent-frida/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Python/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Extensions/BinAbsInspector/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-agent-dbgmodel-traceloader/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating temporary project: /tmp/tmp (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/tmp (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /tmp/tmp (HeadlessAnalyzer)  
+INFO  IMPORTING: /data/input/gpt35-27940 (HeadlessAnalyzer)  
+INFO  Starting cache cleanup: /tmp/root-Ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Using Loader: Executable and Linking Format (ELF) (AutoImporter)  
+INFO  Using Language/Compiler: x86:LE:64:default:gcc (AutoImporter)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: /data/input/gpt35-27940 (HeadlessAnalyzer)  
+INFO  DWARF external debug information found: ExternalDebugInfo [filename=null, crc=0, hash=7e7827d86f8af2d54d4a5f355d8862d31b45cdfc] (ExternalDebugFilesService)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
+INFO  Packed database cache: /tmp/root-Ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib_64 (ApplyDataArchiveAnalyzer)  
+INFO  REPORT: Analysis succeeded for file: /data/input/gpt35-27940 (HeadlessAnalyzer)  
+INFO  SCRIPT: /opt/ghidra/Ghidra/Extensions/BinAbsInspector/ghidra_scripts/BinAbsInspector.java (HeadlessAnalyzer)  
+Loaded config: Config{z3TimeOut=1000, isDebug=false, isOutputJson=true, K=50, callStringK=3, checkers=[CWE78, CWE676, CWE367, CWE190, CWE134, CWE426, CWE467], entryAddress='null', timeout=600000, isEnableZ3=true, z3Tactics=[], externalMapPath=null}
+{"timestamp":"2026-08-04T20:16:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(main[0, 0, 0]) at inside of \"playMemoryGame()\" @ 00101419"}
+{"timestamp":"2026-08-04T20:16:19","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(main[0, 0, 0]) at inside of \"playMemoryGame()\" @ 00101437"}
+{"timestamp":"2026-08-04T20:16:19","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(main[0, 0, 0]) at inside of \"playMemoryGame()\" @ 0010146b"}
+{"timestamp":"2026-08-04T20:16:19","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(main[0, 0, 0]) at inside of \"playMemoryGame()\" @ 00101471"}
+{"timestamp":"2026-08-04T20:16:19","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(main[0, 0, 0]) at inside of \"playMemoryGame()\" @ 00101484"}
+{"timestamp":"2026-08-04T20:16:19","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(main[0, 0, 0]) at inside of \"playMemoryGame()\" @ 0010148d"}
+{"timestamp":"2026-08-04T20:16:19","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(main[0, 0, 0]) at inside of \"playMemoryGame()\" @ 00101499"}
+{"timestamp":"2026-08-04T20:16:22","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of rand(shuffle[0, 1019e2, 10150b]) at inside of \"shuffle()\" @ 0010128b"}
+{"timestamp":"2026-08-04T20:16:22","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of rand(shuffle[0, 1019e2, 10150b]) at inside of \"shuffle()\" @ 001012af"}
+{"timestamp":"2026-08-04T20:16:22","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of rand(shuffle[0, 1019e2, 10150b]) at inside of \"shuffle()\" @ 001012bb"}
+{"timestamp":"2026-08-04T20:16:22","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of rand(shuffle[0, 1019e2, 10150b]) at inside of \"shuffle()\" @ 001012dc"}
+{"timestamp":"2026-08-04T20:16:22","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of rand(shuffle[0, 1019e2, 10150b]) at inside of \"shuffle()\" @ 001012e8"}
+{"timestamp":"2026-08-04T20:16:25","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(main[0, 0, 0]) at inside of \"playMemoryGame()\" @ 001018b5"}
+{"timestamp":"2026-08-04T20:16:31","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(main[0, 0, 0]) at inside of \"printBoard()\" @ 0010134b"}
+{"timestamp":"2026-08-04T20:16:31","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(main[0, 0, 0]) at inside of \"printBoard()\" @ 00101354"}
+{"timestamp":"2026-08-04T20:16:31","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(main[0, 0, 0]) at inside of \"printBoard()\" @ 00101358"}
+{"timestamp":"2026-08-04T20:16:31","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(main[0, 0, 0]) at inside of \"printBoard()\" @ 00101364"}
+{"timestamp":"2026-08-04T20:16:44","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101657"}
+{"timestamp":"2026-08-04T20:16:44","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101660"}
+{"timestamp":"2026-08-04T20:16:44","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101664"}
+{"timestamp":"2026-08-04T20:16:44","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101670"}
+{"timestamp":"2026-08-04T20:16:48","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101690"}
+{"timestamp":"2026-08-04T20:16:48","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101699"}
+{"timestamp":"2026-08-04T20:16:48","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 0010169d"}
+{"timestamp":"2026-08-04T20:16:48","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 001016a9"}
+{"timestamp":"2026-08-04T20:16:59","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 0010176c"}
+{"timestamp":"2026-08-04T20:16:59","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101775"}
+{"timestamp":"2026-08-04T20:16:59","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101779"}
+{"timestamp":"2026-08-04T20:16:59","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101785"}
+{"timestamp":"2026-08-04T20:17:05","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 001017ce"}
+{"timestamp":"2026-08-04T20:17:05","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 001017d7"}
+{"timestamp":"2026-08-04T20:17:05","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 001017db"}
+{"timestamp":"2026-08-04T20:17:05","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 001017e7"}
+{"timestamp":"2026-08-04T20:17:05","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 001017f9"}
+{"timestamp":"2026-08-04T20:17:05","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101805"}
+{"timestamp":"2026-08-04T20:17:05","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101811"}
+{"timestamp":"2026-08-04T20:17:05","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101815"}
+{"timestamp":"2026-08-04T20:17:05","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 0010181f"}
+{"timestamp":"2026-08-04T20:17:05","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 0010182b"}
+{"timestamp":"2026-08-04T20:17:05","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101837"}
+{"timestamp":"2026-08-04T20:17:05","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 0010183b"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101856"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 0010185f"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101863"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 0010186f"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 0010187b"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101884"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101888"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101894"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 001017a0"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 001017a9"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 001017ad"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 001017b9"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 0010173e"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101747"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 0010174b"}
+{"timestamp":"2026-08-04T20:17:18","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_scanf(playMemoryGame[0, 0, 1019e2]) at inside of \"playMemoryGame()\" @ 00101757"}
+{"timestamp":"2026-08-04T20:17:19","level":"WARN","logger":"CWE","message":"CWE415: Double Free @ 001018fe [ 001019e2 (main) ]"}
+{"timestamp":"2026-08-04T20:17:19","level":"WARN","logger":"CWE","message":"CWE190: (Integer Overflow or Wraparound) Potential overflow due to multiplication before call to malloc @ 00101420"}
+{"timestamp":"2026-08-04T20:17:19","level":"WARN","logger":"CWE","message":"CWE190: (Integer Overflow or Wraparound) Potential overflow due to multiplication before call to malloc @ 00101478"}
+{"timestamp":"2026-08-04T20:17:19","level":"WARN","logger":"CWE","message":"CWE190: (Integer Overflow or Wraparound) Potential overflow due to multiplication before call to malloc @ 00101454"}
+INFO  ANALYZING changes made by post scripts: /data/input/gpt35-27940 (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: /data/input/gpt35-27940 (HeadlessAnalyzer)  
+INFO  REPORT: Save succeeded for: /gpt35-27940 (tmp:/gpt35-27940) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+
+--- CONTAINER STDERR ---
+openjdk version "17.0.19" 2026-04-21
+OpenJDK Runtime Environment Temurin-17.0.19+10 (build 17.0.19+10)
+OpenJDK 64-Bit Server VM Temurin-17.0.19+10 (build 17.0.19+10, mixed mode)

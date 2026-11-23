@@ -1,0 +1,24 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int function_bad(char *input) {
+    char command[256];
+    snprintf(command, sizeof(command), "ls -l %s", input);
+    return system(command);
+}
+
+int function_good(char *input) {
+    char command[256];
+    snprintf(command, sizeof(command), "ls -l /safe/path/%s", input);
+    return system(command);
+}
+
+int main(int argc, char *argv[]) {
+    if (argc < 2) {
+        return 1;
+    }
+    function_bad(argv[1]);
+    function_good("testfile");
+    return 0;
+}

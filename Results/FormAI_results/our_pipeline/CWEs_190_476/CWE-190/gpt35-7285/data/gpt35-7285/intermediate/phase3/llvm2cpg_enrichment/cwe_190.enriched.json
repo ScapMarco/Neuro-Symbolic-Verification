@@ -1,0 +1,196 @@
+{
+  "binary": "gpt35-7285",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 800,
+  "query_logic_ms": 184,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp6)",
+      "sink_id": 30064771186,
+      "sink_method_full_name": "malloc",
+      "in_function": "recover_data",
+      "pattern_match": false,
+      "assembly_function_address": "0x1377",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1409",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "recover_data",
+          "entry_kind": "argv",
+          "external_entry": "stack_var_-280",
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 68719476803,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476805,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 111669149723,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 68719476822,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 30064771170,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 30064771169,
+                "label": "CALL",
+                "code": "fopen((i8*)arg1, r)",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 68719476821,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 68719476824,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 68719476830,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 68719476832,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 30064771181,
+                "label": "CALL",
+                "code": "ftell(tmp)",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 68719476831,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 68719476835,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 30064771184,
+                "label": "CALL",
+                "code": "tmp5 + 1",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 68719476834,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "recover_data",
+                "is_external": false
+              },
+              {
+                "id": 68719476837,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "recover_data",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main",
+              "recover_data"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 12851.416,
+    "cpg_load_ms": 800,
+    "query_logic_ms": 184,
+    "docker_jvm_overhead_ms": 11867.416
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1100",
+    "free@plt": "0x1110",
+    "puts@plt": "0x1120",
+    "fread@plt": "0x1130",
+    "fclose@plt": "0x1140",
+    "__stack_chk_fail@plt": "0x1150",
+    "printf@plt": "0x1160",
+    "rewind@plt": "0x1170",
+    "ftell@plt": "0x1180",
+    "malloc@plt": "0x1190",
+    "fseek@plt": "0x11a0",
+    "fopen@plt": "0x11b0",
+    "__isoc99_scanf@plt": "0x11c0",
+    "exit@plt": "0x11d0",
+    "_start": "0x11e0",
+    "deregister_tm_clones": "0x1210",
+    "register_tm_clones": "0x1240",
+    "__do_global_dtors_aux": "0x1280",
+    "frame_dummy": "0x12c0",
+    "main": "0x12c9",
+    "recover_data": "0x1377",
+    "_fini": "0x14b0"
+  }
+}

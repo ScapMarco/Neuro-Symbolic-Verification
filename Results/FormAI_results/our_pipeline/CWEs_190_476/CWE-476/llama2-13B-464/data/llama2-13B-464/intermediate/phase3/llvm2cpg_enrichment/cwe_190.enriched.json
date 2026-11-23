@@ -1,0 +1,180 @@
+{
+  "binary": "llama2-13B-464",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 680,
+  "query_logic_ms": 114,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "calloc",
+      "sink_ordinal": 1,
+      "sink_code": "calloc(1, 16)",
+      "sink_id": 30064771175,
+      "sink_method_full_name": "calloc",
+      "in_function": "main",
+      "pattern_match": false,
+      "assembly_function_address": "0x12f7",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x135e",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "main",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313248,
+                "label": "LITERAL",
+                "code": "1",
+                "function": "main",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        },
+        {
+          "arg_index": 2,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "main",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313249,
+                "label": "LITERAL",
+                "code": "16",
+                "function": "main",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "calloc",
+      "sink_ordinal": 2,
+      "sink_code": "calloc(1, 4096)",
+      "sink_id": 30064771182,
+      "sink_method_full_name": "calloc",
+      "in_function": "main",
+      "pattern_match": false,
+      "assembly_function_address": "0x12f7",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x137a",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "main",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313250,
+                "label": "LITERAL",
+                "code": "1",
+                "function": "main",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        },
+        {
+          "arg_index": 2,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "main",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313251,
+                "label": "LITERAL",
+                "code": "4096",
+                "function": "main",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 13419.032,
+    "cpg_load_ms": 680,
+    "query_logic_ms": 114,
+    "docker_jvm_overhead_ms": 12625.032
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10d0",
+    "write@plt": "0x10e0",
+    "__stack_chk_fail@plt": "0x10f0",
+    "read@plt": "0x1100",
+    "calloc@plt": "0x1110",
+    "pthread_create@plt": "0x1120",
+    "open@plt": "0x1130",
+    "perror@plt": "0x1140",
+    "exit@plt": "0x1150",
+    "pthread_join@plt": "0x1160",
+    "sleep@plt": "0x1170",
+    "_start": "0x1180",
+    "deregister_tm_clones": "0x11b0",
+    "register_tm_clones": "0x11e0",
+    "__do_global_dtors_aux": "0x1220",
+    "frame_dummy": "0x1260",
+    "audio_thread": "0x1269",
+    "main": "0x12f7",
+    "_fini": "0x13e0"
+  }
+}

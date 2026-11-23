@@ -1,0 +1,88 @@
+{
+  "binary": "CWE-250_00576",
+  "query_name": "cwe_250",
+  "cpg_load_ms": 1168,
+  "query_logic_ms": 2,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-250",
+  "checker_description": "Execution with Unnecessary Privileges",
+  "detection_method": "Pure symbol presence check against privilege management APIs (setuid, setgid, chroot, etc.).",
+  "sinks_searched": "setresuid, setegid, chroot, setgid, setuid, setresgid, seteuid",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/250.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid(uid)",
+      "sink_id": 30064771088,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_1090",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid(0)",
+      "sink_id": 30064771129,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_bad",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid(0)",
+      "sink_id": 30064771137,
+      "sink_ordinal": 2,
+      "sink_address": null,
+      "in_function": "function_bad",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid(0)",
+      "sink_id": 30064771148,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid((i32)&0)",
+      "sink_id": 30064771154,
+      "sink_ordinal": 2,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid((i32)&0)",
+      "sink_id": 30064771160,
+      "sink_ordinal": 3,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16076.635,
+    "cpg_load_ms": 1168,
+    "query_logic_ms": 2,
+    "docker_jvm_overhead_ms": 14906.635
+  }
+}

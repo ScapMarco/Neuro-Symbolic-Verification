@@ -1,0 +1,124 @@
+{
+  "binary": "gemma7b-3725",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1041,
+  "query_logic_ms": 69,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(160)",
+      "sink_id": 30064771379,
+      "sink_method_full_name": "malloc",
+      "in_function": "main",
+      "pattern_match": false,
+      "assembly_function_address": "0x13bc",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x13ce",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "main",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313282,
+                "label": "LITERAL",
+                "code": "160",
+                "function": "main",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(80)",
+      "sink_id": 30064771391,
+      "sink_method_full_name": "malloc",
+      "in_function": "main",
+      "pattern_match": false,
+      "assembly_function_address": "0x13bc",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x13fa",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "main",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313285,
+                "label": "LITERAL",
+                "code": "80",
+                "function": "main",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 13943.682,
+    "cpg_load_ms": 1041,
+    "query_logic_ms": 69,
+    "docker_jvm_overhead_ms": 12833.682
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1090",
+    "putchar@plt": "0x10a0",
+    "printf@plt": "0x10b0",
+    "srand@plt": "0x10c0",
+    "time@plt": "0x10d0",
+    "malloc@plt": "0x10e0",
+    "rand@plt": "0x10f0",
+    "_start": "0x1100",
+    "deregister_tm_clones": "0x1130",
+    "register_tm_clones": "0x1160",
+    "__do_global_dtors_aux": "0x11a0",
+    "frame_dummy": "0x11e0",
+    "generate_maze": "0x11e9",
+    "main": "0x13bc",
+    "_fini": "0x1430"
+  }
+}

@@ -1,0 +1,19 @@
+column,dtype,n_missing,n_unique,example
+sample_id,object,0,550,CWE-121_00001
+cwe,object,0,1,CWE-121
+sink,object,0,5,strncpy
+status,object,0,2,discarded
+discard_reason,object,100,6,good_not_actually_safe
+structural_retries,int64,0,4,0
+compile_repair_attempts,int64,0,1,0
+compiler_warnings,float64,550,0,
+bad_sink_confirmed,object,351,1,True
+bad_input_tainted,object,351,1,True
+bad_cwe_confirmed,object,351,1,True
+bad_reachable,object,351,1,True
+good_sink_confirmed,object,351,2,True
+good_is_safe,object,351,2,False
+verifier_notes,object,351,41,"In function_bad, the buffer is overflowed because the input length (20) exceeds the buffer size (16). The strncpy function does not provide a bounds check. In function_good, while the buffer size is correct, the null terminator is missing after the strncpy call, which could lead to undefined behavior if the input string is longer than 15 characters."
+source_path,object,450,100,
+binary_path,object,450,100,
+timestamp,float64,0,550,1794736724.2981906

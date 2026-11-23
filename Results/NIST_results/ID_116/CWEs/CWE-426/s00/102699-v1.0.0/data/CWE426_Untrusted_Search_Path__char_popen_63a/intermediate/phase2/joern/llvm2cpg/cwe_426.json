@@ -1,0 +1,60 @@
+{
+  "binary": "CWE426_Untrusted_Search_Path__char_popen_63a",
+  "query_name": "cwe_426",
+  "cpg_load_ms": 2028,
+  "query_logic_ms": 158,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-426",
+  "checker_description": "Untrusted Search Path",
+  "detection_method": "THREE independent strategies. (1) privilege_escalation_reachability: cross-function call-graph reachability from a privilege-dropping call to a reachable exec-like call. (2) relative_path_exec_literal: same-function-scoped backward walk resolving a system()/popen() call's first argument to a plain string LITERAL node; flagged if it does not start with '/'. (3) relative_path_exec_packed_bytes [ADDED 2026-07]: fallback when (2) dead-ends at a non-literal store - identifies the base stack-buffer identifier feeding the sink's first argument, collects every constant-integer store into that base within the same function, decodes each store's RHS as little-endian bytes per its inferred pointer width, orders by offset, concatenates, truncates at the first NUL byte, then applies the same relative-path check. Added because GCC/retdec constant-folds short string writes into packed-integer stores rather than LITERAL nodes, which strategy 2 alone cannot see.",
+  "sinks_searched": "system, popen",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/426.html",
+    "https://github.com/fkie-cad/cwe_checker (CWE426 config, privilege-dropping symbols)",
+    "BinAbsInspector CWE426.java (call-graph reachability strategy, and second string-resolution strategy which strategies 2/2b here approximate)"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-426",
+      "finding_type": "relative_path_exec_literal",
+      "sink_type": "popen",
+      "sink_code": "popen((i8*)arg1, wb)",
+      "sink_id": 30064771596,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "CWE426_Untrusted_Search_Path__char_popen_63b_badSink",
+      "priv_drop_type": null,
+      "priv_drop_code": null,
+      "priv_drop_id": null,
+      "priv_drop_ordinal": null,
+      "priv_drop_function": null,
+      "resolved_path_literal": "wb",
+      "decoded_from_store_ids": null,
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-426",
+      "finding_type": "relative_path_exec_literal",
+      "sink_type": "popen",
+      "sink_code": "popen((i8*)arg1, wb)",
+      "sink_id": 30064771612,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "CWE426_Untrusted_Search_Path__char_popen_63b_goodG2BSink",
+      "priv_drop_type": null,
+      "priv_drop_code": null,
+      "priv_drop_id": null,
+      "priv_drop_ordinal": null,
+      "priv_drop_function": null,
+      "resolved_path_literal": "wb",
+      "decoded_from_store_ids": null,
+      "pattern_only": true
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 25058.187,
+    "cpg_load_ms": 2028,
+    "query_logic_ms": 158,
+    "docker_jvm_overhead_ms": 22872.187
+  }
+}

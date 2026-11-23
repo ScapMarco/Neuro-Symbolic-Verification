@@ -1,0 +1,67 @@
+{
+  "binary": "CWE-676_01357",
+  "query_name": "cwe_676",
+  "cpg_load_ms": 1290,
+  "query_logic_ms": 11,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-676",
+  "checker_description": "Use of Potentially Dangerous Function",
+  "detection_method": "name-match enumeration, no taint tracking",
+  "functions_searched": "strcpy, strncpy, stpcpy, stpncpy, wcscpy, wcsncpy, wcpcpy, wcpncpy, strcat, strncat, wcscat, wcsncat, sprintf, vsprintf, snprintf, vsnprintf, swprintf, vswprintf, scanf, sscanf, fscanf, vscanf, vsscanf, vfscanf, wscanf, swscanf, gets, memcpy, memmove, memset, memcmp, alloca, _alloca, wmemcpy, wmemmove, wmemset, wmemcmp, strlen, strtok, strtok_r, wcslen, wcstok, realpath, getwd, gethostbyname, gethostbyaddr, wctomb, wcrtomb, wcstombs, wcsrtombs, wcsnrtombs, __strcpy_chk, __strncpy_chk, __strcat_chk, __strncat_chk, __sprintf_chk, __vsprintf_chk, __snprintf_chk, __vsnprintf_chk, __memcpy_chk, __memmove_chk, __memset_chk, __gets_chk",
+  "sources": [
+    "https://github.com/intel/safestringlib/wiki/SDL-List-of-Banned-Functions",
+    "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)",
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_676/index.html",
+    "https://cwe.mitre.org/data/definitions/676.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771088,
+      "in_function": "function_10c0",
+      "callee_name": "swprintf",
+      "category": "printf",
+      "note": "Wide char: No bounds checking on output buffer",
+      "code": "swprintf(s, n, format)",
+      "address": null,
+      "sink_type": "swprintf",
+      "sink_code": "swprintf(s, n, format)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771133,
+      "in_function": "function_bad",
+      "callee_name": "swprintf",
+      "category": "printf",
+      "note": "Wide char: No bounds checking on output buffer",
+      "code": "swprintf((i32*)stack_var_-424, (i32)&37, tmp1)",
+      "address": null,
+      "sink_type": "swprintf",
+      "sink_code": "swprintf((i32*)stack_var_-424, (i32)&37, tmp1)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771155,
+      "in_function": "function_good",
+      "callee_name": "swprintf",
+      "category": "printf",
+      "note": "Wide char: No bounds checking on output buffer",
+      "code": "swprintf((i32*)stack_var_-424, (i32)&37, tmp1)",
+      "address": null,
+      "sink_type": "swprintf",
+      "sink_code": "swprintf((i32*)stack_var_-424, (i32)&37, tmp1)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 17686.127,
+    "cpg_load_ms": 1290,
+    "query_logic_ms": 11,
+    "docker_jvm_overhead_ms": 16385.127
+  }
+}

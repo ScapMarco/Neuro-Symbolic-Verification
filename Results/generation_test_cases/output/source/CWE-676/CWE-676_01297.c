@@ -1,0 +1,45 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <wchar.h>
+#include <string.h>
+
+void function_bad(wchar_t* input) {
+    char buffer[100];
+    const wchar_t* src = input;
+    size_t result = wcsrtombs(buffer, &src, sizeof(buffer), NULL);
+    if (result == (size_t)-1) {
+        fprintf(stderr, "Conversion error\n");
+    } else {
+        printf("Converted string: %s\n", buffer);
+    }
+}
+
+void function_good(wchar_t* input) {
+    char buffer[100];
+    const wchar_t* src = input;
+    size_t result = wcsrtombs(buffer, &src, sizeof(buffer), NULL);
+    if (result == (size_t)-1) {
+        fprintf(stderr, "Conversion error\n");
+    } else {
+        buffer[result] = '\0';
+        printf("Converted string: %s\n", buffer);
+    }
+}
+
+int main(int argc, char** argv) {
+    if (argc != 2) {
+        return 1;
+    }
+    
+    wchar_t* wide_input = malloc(1000 * sizeof(wchar_t));
+    if (wide_input == NULL) {
+        return 1;
+    }
+    
+    mbstowcs(wide_input, argv[1], 1000);
+    function_bad(wide_input);
+    function_good(wide_input);
+    
+    free(wide_input);
+    return 0;
+}

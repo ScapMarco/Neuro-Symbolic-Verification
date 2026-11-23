@@ -1,0 +1,48 @@
+{
+  "binary": "CWE-338_03010",
+  "query_name": "cwe_338",
+  "cpg_load_ms": 1188,
+  "query_logic_ms": 9,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-338",
+  "checker_description": "Use of a Cryptographically Weak Pseudo-Random Number Generator",
+  "detection_method": "symbol/call-name presence check: flags any call to a known non-cryptographic PRNG function (rand, random, drand48, lrand48, mrand48, rand_r), independent of seed quality. Also records, per finding, whether the containing function also calls a srand-family seeding function (informational only, not a precondition for the finding).",
+  "sinks_searched": "random, mrand48, lrand48, rand_r, rand, drand48",
+  "function_addresses": {},
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/338.html",
+    "CWE-338 relationship note: rand()-family functions are not cryptographically strong regardless of seed quality; related to but distinct from CWE-337 (Predictable Seed)"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-338",
+      "finding_type": "weak_prng",
+      "sink_type": "rand",
+      "sink_code": "rand()",
+      "sink_id": 30064771093,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_10f0",
+      "seed_call_in_function": false,
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-338",
+      "finding_type": "weak_prng",
+      "sink_type": "rand",
+      "sink_code": "rand()",
+      "sink_id": 30064771134,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "my_drand48",
+      "seed_call_in_function": false,
+      "pattern_only": true
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 17720.623,
+    "cpg_load_ms": 1188,
+    "query_logic_ms": 9,
+    "docker_jvm_overhead_ms": 16523.623
+  }
+}

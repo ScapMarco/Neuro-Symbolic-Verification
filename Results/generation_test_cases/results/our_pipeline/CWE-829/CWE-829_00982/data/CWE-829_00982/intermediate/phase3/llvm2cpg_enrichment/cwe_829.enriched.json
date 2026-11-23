@@ -1,0 +1,68 @@
+{
+  "binary": "CWE-829_00982",
+  "query_name": "cwe_829",
+  "cpg_load_ms": 1287,
+  "query_logic_ms": 2,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-829",
+  "checker_description": "Inclusion of Functionality from Untrusted Sphere",
+  "detection_method": "Pure symbol presence check against dynamic code inclusion APIs (dlopen, system, popen).",
+  "sinks_searched": "dlopen, system, popen",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/829.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-829",
+      "finding_type": "inclusion_of_untrusted_functionality",
+      "sink_type": "popen",
+      "sink_code": "popen((i8*)stack_var_-1304, r)",
+      "sink_id": 30064771139,
+      "sink_ordinal": 1,
+      "in_function": "function_bad",
+      "pattern_only": true,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x124c"
+    },
+    {
+      "cwe": "CWE-829",
+      "finding_type": "inclusion_of_untrusted_functionality",
+      "sink_type": "popen",
+      "sink_code": "popen((i8*)stack_var_-1304, r)",
+      "sink_id": 30064771184,
+      "sink_ordinal": 1,
+      "in_function": "function_good",
+      "pattern_only": true,
+      "assembly_function_address": "0x12c8",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x132b"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16631.752,
+    "cpg_load_ms": 1287,
+    "query_logic_ms": 2,
+    "docker_jvm_overhead_ms": 15342.752
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1090",
+    "__stack_chk_fail@plt": "0x10a0",
+    "printf@plt": "0x10b0",
+    "pclose@plt": "0x10c0",
+    "snprintf@plt": "0x10d0",
+    "fgets@plt": "0x10e0",
+    "popen@plt": "0x10f0",
+    "_start": "0x1100",
+    "deregister_tm_clones": "0x1130",
+    "register_tm_clones": "0x1160",
+    "__do_global_dtors_aux": "0x11a0",
+    "frame_dummy": "0x11e0",
+    "function_bad": "0x11e9",
+    "function_good": "0x12c8",
+    "main": "0x13a7",
+    "_fini": "0x13f0"
+  }
+}

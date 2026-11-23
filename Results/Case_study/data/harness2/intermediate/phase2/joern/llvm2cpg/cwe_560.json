@@ -1,0 +1,56 @@
+{
+  "binary": "harness2",
+  "query_name": "cwe_560",
+  "cpg_load_ms": 1081,
+  "query_logic_ms": 2,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-560",
+  "checker_description": "Use of umask() with chmod-style Argument",
+  "detection_method": "per-call literal-argument value match against a fixed list of common chmod-style permission idioms; no taint tracking, no CFG traversal, non-literal arguments are not evaluated",
+  "sinks_searched": "umask",
+  "chmod_style_idioms_reference": [
+    {
+      "decimal": 256,
+      "octal": "0400"
+    },
+    {
+      "decimal": 292,
+      "octal": "0444"
+    },
+    {
+      "decimal": 365,
+      "octal": "0555"
+    },
+    {
+      "decimal": 384,
+      "octal": "0600"
+    },
+    {
+      "decimal": 420,
+      "octal": "0644"
+    },
+    {
+      "decimal": 438,
+      "octal": "0666"
+    },
+    {
+      "decimal": 493,
+      "octal": "0755"
+    },
+    {
+      "decimal": 511,
+      "octal": "0777"
+    }
+  ],
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/560.html",
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_560/index.html"
+  ],
+  "findings": [],
+  "timing": {
+    "docker_total_ms": 6098.113,
+    "cpg_load_ms": 1081,
+    "query_logic_ms": 2,
+    "docker_jvm_overhead_ms": 5015.113
+  }
+}

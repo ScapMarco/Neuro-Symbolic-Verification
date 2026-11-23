@@ -1,0 +1,79 @@
+{
+  "binary": "CWE-250_00812",
+  "query_name": "cwe_250",
+  "cpg_load_ms": 995,
+  "query_logic_ms": 3,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-250",
+  "checker_description": "Execution with Unnecessary Privileges",
+  "detection_method": "Pure symbol presence check against privilege management APIs (setuid, setgid, chroot, etc.).",
+  "sinks_searched": "setresuid, setegid, chroot, setgid, setuid, setresgid, seteuid",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/250.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setgid",
+      "sink_code": "setgid(tmp)",
+      "sink_id": 30064771131,
+      "sink_ordinal": 1,
+      "in_function": "function_bad",
+      "pattern_only": true,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11bd"
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setgid",
+      "sink_code": "setgid(tmp)",
+      "sink_id": 30064771139,
+      "sink_ordinal": 1,
+      "in_function": "function_good",
+      "pattern_only": true,
+      "assembly_function_address": "0x11d4",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11e8"
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setgid",
+      "sink_code": "setgid(tmp2)",
+      "sink_id": 30064771143,
+      "sink_ordinal": 2,
+      "in_function": "function_good",
+      "pattern_only": true,
+      "assembly_function_address": "0x11d4",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11f4"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16040.555,
+    "cpg_load_ms": 995,
+    "query_logic_ms": 3,
+    "docker_jvm_overhead_ms": 15042.555
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1070",
+    "puts@plt": "0x1080",
+    "getgid@plt": "0x1090",
+    "setgid@plt": "0x10a0",
+    "atoi@plt": "0x10b0",
+    "_start": "0x10c0",
+    "deregister_tm_clones": "0x10f0",
+    "register_tm_clones": "0x1120",
+    "__do_global_dtors_aux": "0x1160",
+    "frame_dummy": "0x11a0",
+    "function_bad": "0x11a9",
+    "function_good": "0x11d4",
+    "main": "0x120f",
+    "_fini": "0x1260"
+  }
+}

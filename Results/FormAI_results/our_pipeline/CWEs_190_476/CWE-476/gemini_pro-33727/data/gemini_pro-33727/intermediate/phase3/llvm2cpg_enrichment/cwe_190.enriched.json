@@ -1,0 +1,550 @@
+{
+  "binary": "gemini_pro-33727",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 968,
+  "query_logic_ms": 185,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "realloc",
+      "sink_ordinal": 1,
+      "sink_code": "realloc(tmp6, tmp5)",
+      "sink_id": 30064771233,
+      "sink_method_full_name": "realloc",
+      "in_function": "add_expense",
+      "pattern_match": true,
+      "assembly_function_address": "0x127b",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x12c3",
+      "args": [
+        {
+          "arg_index": 2,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771229,
+              "operator_code": "tmp4 * 16",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "add_expense",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 30064771364,
+                "label": "CALL",
+                "code": "create_expense_manager()",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719476997,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477000,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477003,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 111669149710,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476862,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771220,
+                "label": "CALL",
+                "code": "arg1 + 8",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476861,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771222,
+                "label": "CALL",
+                "code": "(i32*)tmp2",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476863,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476866,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771224,
+                "label": "CALL",
+                "code": "*tmp3",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771225,
+                "label": "CALL",
+                "code": "*tmp3 + 1",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476867,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476870,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771229,
+                "label": "CALL",
+                "code": "tmp4 * 16",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476869,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476875,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "add_expense",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 30064771364,
+                "label": "CALL",
+                "code": "create_expense_manager()",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719476997,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477000,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477003,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477006,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 111669149710,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476862,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771220,
+                "label": "CALL",
+                "code": "arg1 + 8",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476861,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771222,
+                "label": "CALL",
+                "code": "(i32*)tmp2",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476863,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476866,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771224,
+                "label": "CALL",
+                "code": "*tmp3",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771225,
+                "label": "CALL",
+                "code": "*tmp3 + 1",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476867,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476870,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771229,
+                "label": "CALL",
+                "code": "tmp4 * 16",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476869,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476875,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "add_expense",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 30064771364,
+                "label": "CALL",
+                "code": "create_expense_manager()",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719476997,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477000,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 111669149710,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476862,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771220,
+                "label": "CALL",
+                "code": "arg1 + 8",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476861,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771222,
+                "label": "CALL",
+                "code": "(i32*)tmp2",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476863,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476866,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771224,
+                "label": "CALL",
+                "code": "*tmp3",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771225,
+                "label": "CALL",
+                "code": "*tmp3 + 1",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476867,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476870,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 30064771229,
+                "label": "CALL",
+                "code": "tmp4 * 16",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476869,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "add_expense",
+                "is_external": false
+              },
+              {
+                "id": 68719476875,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "add_expense",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main",
+              "add_expense"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(16)",
+      "sink_id": 30064771132,
+      "sink_method_full_name": "malloc",
+      "in_function": "create_expense_manager",
+      "pattern_match": false,
+      "assembly_function_address": "0x11c9",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11da",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "create_expense_manager",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313232,
+                "label": "LITERAL",
+                "code": "16",
+                "function": "create_expense_manager",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "create_expense_manager"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 14460.737,
+    "cpg_load_ms": 968,
+    "query_logic_ms": 185,
+    "docker_jvm_overhead_ms": 13307.737
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1080",
+    "free@plt": "0x1090",
+    "printf@plt": "0x10a0",
+    "malloc@plt": "0x10b0",
+    "realloc@plt": "0x10c0",
+    "strdup@plt": "0x10d0",
+    "_start": "0x10e0",
+    "deregister_tm_clones": "0x1110",
+    "register_tm_clones": "0x1140",
+    "__do_global_dtors_aux": "0x1180",
+    "frame_dummy": "0x11c0",
+    "create_expense_manager": "0x11c9",
+    "destroy_expense_manager": "0x1215",
+    "add_expense": "0x127b",
+    "print_expenses": "0x133d",
+    "main": "0x13c3",
+    "_fini": "0x148c"
+  }
+}

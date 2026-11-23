@@ -1,0 +1,129 @@
+{
+  "binary": "gemini_pro-19378",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1094,
+  "query_logic_ms": 184,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp6)",
+      "sink_id": 30064771357,
+      "sink_method_full_name": "malloc",
+      "in_function": "optimize_boot_cmdline",
+      "pattern_match": false,
+      "assembly_function_address": "0x1587",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x15ec",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "optimize_boot_cmdline",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-52",
+                "function": "optimize_boot_cmdline",
+                "is_external": false
+              },
+              {
+                "id": 68719476995,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-52",
+                "function": "optimize_boot_cmdline",
+                "is_external": false
+              },
+              {
+                "id": 30064771354,
+                "label": "CALL",
+                "code": "*stack_var_-52",
+                "function": "optimize_boot_cmdline",
+                "is_external": false
+              },
+              {
+                "id": 30064771355,
+                "label": "CALL",
+                "code": "*stack_var_-52 + 1",
+                "function": "optimize_boot_cmdline",
+                "is_external": false
+              },
+              {
+                "id": 68719476994,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "optimize_boot_cmdline",
+                "is_external": false
+              },
+              {
+                "id": 68719476997,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "optimize_boot_cmdline",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "optimize_boot_cmdline"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 14052.542,
+    "cpg_load_ms": 1094,
+    "query_logic_ms": 184,
+    "docker_jvm_overhead_ms": 12774.542
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "strcmp@plt": "0x1100",
+    "__cxa_finalize@plt": "0x1110",
+    "strcpy@plt": "0x1120",
+    "qsort@plt": "0x1130",
+    "readlink@plt": "0x1140",
+    "fclose@plt": "0x1150",
+    "__stack_chk_fail@plt": "0x1160",
+    "fputs@plt": "0x1170",
+    "fprintf@plt": "0x1180",
+    "malloc@plt": "0x1190",
+    "memmove@plt": "0x11a0",
+    "fopen@plt": "0x11b0",
+    "perror@plt": "0x11c0",
+    "getline@plt": "0x11d0",
+    "fwrite@plt": "0x11e0",
+    "_start": "0x11f0",
+    "deregister_tm_clones": "0x1220",
+    "register_tm_clones": "0x1250",
+    "__do_global_dtors_aux": "0x1290",
+    "frame_dummy": "0x12d0",
+    "readline": "0x12d9",
+    "parse_boot_config": "0x1373",
+    "optimize_boot_cmdline": "0x1587",
+    "update_boot_cmdline": "0x175b",
+    "main": "0x185d",
+    "_fini": "0x18e8"
+  }
+}

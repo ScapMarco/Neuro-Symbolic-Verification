@@ -1,0 +1,22 @@
+{
+  "binary": "CWE416_Use_After_Free__return_freed_ptr_06",
+  "query_name": "cwe_416",
+  "cpg_load_ms": 1893,
+  "query_logic_ms": 135,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-416",
+  "checker_description": "Use After Free",
+  "detection_method": "same-function-scoped backward-walk origin correlation: for each deallocation call, resolve the freed argument's origin (first PARAM/LOCAL node reached via reachingDefIn walk, or the return value of a non-operator call if reached first, not following into caller). For each later NON-DEALLOC call (by node id) in the same function, resolve its argument origins the same way. A match on origin node id after a free call flags use_after_free. Reuse candidates that are themselves a dealloc-sink call are excluded entirely - that pattern is CWE-415 (double free), handled by a separate dedicated query.",
+  "sinks_searched": "free, realloc, reallocarray",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/416.html",
+    "https://github.com/fkie-cad/cwe_checker (CWE416 config, deallocation_symbols)"
+  ],
+  "findings": [],
+  "timing": {
+    "docker_total_ms": 24207.12,
+    "cpg_load_ms": 1893,
+    "query_logic_ms": 135,
+    "docker_jvm_overhead_ms": 22179.12
+  }
+}

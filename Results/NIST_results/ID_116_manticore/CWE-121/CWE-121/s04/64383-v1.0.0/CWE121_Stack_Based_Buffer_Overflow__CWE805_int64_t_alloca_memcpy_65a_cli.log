@@ -1,0 +1,28 @@
+rm -r build
+mkdir -p build/testcasesupport/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcasesupport/io.c  -o build/testcasesupport/io.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_65a.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_65a.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_65b.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_65b.o
+gcc -I src/testcasesupport -DINCLUDEMAIN build/testcasesupport/io.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_65a.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_65b.o  -o build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_65a
+--- Binary built: /work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_65a ---
+/work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_65a: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=7089404b20a634fc9cfb1538a670d9fe777e5ec7, for GNU/Linux 3.2.0, not stripped
+2026-07-11 20:07:17,247: [27] m.n.manticore:[34mINFO:[0m Loading program /work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_65a
+2026-07-11 20:07:17,649: [27] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb2866:	66 0f c6 c3 02	shufpd	xmm0, xmm3, 2
+2026-07-11 20:07:17,807: [27] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb31a4:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 20:07:17,841: [27] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 20:07:18,168: [27] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb661e:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 20:07:18,315: [27] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 20:07:33,429: [27] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488352640
+2026-07-11 20:07:33,435: [27] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488352480
+2026-07-11 20:07:33,437: [27] m.p.linux:[33mWARNING:[0m Unimplemented system call: sys_tgkill
+2026-07-11 20:07:33,438: [27] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488352352
+2026-07-11 20:07:33,457: [27] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal handler for signal 6
+2026-07-11 20:07:33,461: [27] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488352480
+2026-07-11 20:07:33,461: [27] m.p.linux:[33mWARNING:[0m Unimplemented system call: sys_tgkill
+2026-07-11 20:07:33,462: [27] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488352352
+2026-07-11 20:07:33,463: [27] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007fffffddb941:	f4	hlt	
+2026-07-11 20:07:33,499: [27] m.c.manticore:[34mINFO:[0m Generated testcase No. 0 - Program finished with exit status: 127
+2026-07-11 20:07:33,574: [27] m.c.manticore:[34mINFO:[0m Results in /results/mcore_7s59sqoa
+2026-07-11 20:07:33,574: [27] m.c.manticore:[34mINFO:[0m Total time: 16.217416048049927

@@ -1,0 +1,40 @@
+{
+  "binary": "CWE415_Double_Free__malloc_free_char_14",
+  "query_name": "cwe_415",
+  "cpg_load_ms": 2314,
+  "query_logic_ms": 89,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-415",
+  "checker_description": "Double Free",
+  "detection_method": "two passes: (1) same-function-scoped backward-walk origin correlation between dealloc call nodes in the same function; (2) cross-function correlation for single-dealloc wrapper functions called twice from the same caller with arguments resolving to the same origin in the caller's scope.",
+  "sinks_searched": "free, realloc, reallocarray",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/415.html",
+    "https://github.com/fkie-cad/cwe_checker (CWE416 config, deallocation_symbols)"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-415",
+      "finding_type": "double_free",
+      "detection_pass": "same_function",
+      "sink_type": "free",
+      "sink_code": "free(*stack_var_-16.0.reg2mem)",
+      "sink_id": 30064771549,
+      "sink_ordinal": 2,
+      "sink_address": null,
+      "in_function": "CWE415_Double_Free__malloc_free_char_14_bad",
+      "free_type": "free",
+      "free_code": "free(tmp2)",
+      "free_id": 30064771534,
+      "free_ordinal": 1,
+      "origin_id": 30064771527,
+      "pattern_only": true
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 24432.796,
+    "cpg_load_ms": 2314,
+    "query_logic_ms": 89,
+    "docker_jvm_overhead_ms": 22029.796
+  }
+}

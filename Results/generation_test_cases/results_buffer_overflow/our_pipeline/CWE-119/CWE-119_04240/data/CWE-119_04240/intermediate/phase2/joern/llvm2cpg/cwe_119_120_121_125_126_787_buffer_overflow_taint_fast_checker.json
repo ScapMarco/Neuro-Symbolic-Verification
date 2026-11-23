@@ -1,0 +1,204 @@
+{
+  "binary": "CWE-119_04240",
+  "query_name": "cwe_119_120_121_125_126_787_buffer_overflow_taint_fast_checker",
+  "cpg_load_ms": 427,
+  "query_logic_ms": 27,
+  "cpg_kind": "llvm2cpg",
+  "argc_min_check": null,
+  "sinks_searched": "strcpy, strcat, fgets, gets, scanf, memcpy, strncpy, strncat, read, recv",
+  "function_addresses": {},
+  "findings": [
+    {
+      "sink_type": "read",
+      "sink_group": "B",
+      "sink_ordinal": 1,
+      "sink_code": "read(stack_var_-18, 15)",
+      "sink_id": 30064771131,
+      "sink_address": null,
+      "sink_method_full_name": "read",
+      "in_function": "function_bad",
+      "vulnerable": false,
+      "cwe_tags": [
+        "CWE-119",
+        "CWE-787"
+      ],
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 68719476777,
+          "role": "unknown",
+          "cwe_tags": [],
+          "dst_kind": "n/a",
+          "heap_alloc_size": null,
+          "is_inter_proc": false,
+          "is_tainted": false,
+          "entry_function": "function_bad",
+          "external_entry": null,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313234,
+                "label": "LITERAL",
+                "code": "4050765991979987505",
+                "function": "function_bad",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 30064771129,
+                "label": "CALL",
+                "code": "*stack_var_-18",
+                "function": "function_bad",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 68719476777,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-18",
+                "function": "function_bad",
+                "param_order": -1,
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_bad"
+            ]
+          ]
+        },
+        {
+          "arg_index": 2,
+          "arg_id": 90194313235,
+          "role": "dst",
+          "cwe_tags": [
+            "CWE-787"
+          ],
+          "dst_kind": "unknown",
+          "heap_alloc_size": null,
+          "is_inter_proc": false,
+          "is_tainted": false,
+          "entry_function": "function_bad",
+          "external_entry": null,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313235,
+                "label": "LITERAL",
+                "code": "15",
+                "function": "function_bad",
+                "param_order": -1,
+                "is_external": true
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_bad"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sink_type": "read",
+      "sink_group": "B",
+      "sink_ordinal": 1,
+      "sink_code": "read(stack_var_-18, 10)",
+      "sink_id": 30064771135,
+      "sink_address": null,
+      "sink_method_full_name": "read",
+      "in_function": "function_good",
+      "vulnerable": false,
+      "cwe_tags": [
+        "CWE-119",
+        "CWE-787"
+      ],
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 68719476781,
+          "role": "unknown",
+          "cwe_tags": [],
+          "dst_kind": "n/a",
+          "heap_alloc_size": null,
+          "is_inter_proc": false,
+          "is_tainted": false,
+          "entry_function": "function_good",
+          "external_entry": null,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313236,
+                "label": "LITERAL",
+                "code": "4050765991979987505",
+                "function": "function_good",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 30064771133,
+                "label": "CALL",
+                "code": "*stack_var_-18",
+                "function": "function_good",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 68719476781,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-18",
+                "function": "function_good",
+                "param_order": -1,
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_good"
+            ]
+          ]
+        },
+        {
+          "arg_index": 2,
+          "arg_id": 90194313237,
+          "role": "dst",
+          "cwe_tags": [
+            "CWE-787"
+          ],
+          "dst_kind": "unknown",
+          "heap_alloc_size": null,
+          "is_inter_proc": false,
+          "is_tainted": false,
+          "entry_function": "function_good",
+          "external_entry": null,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313237,
+                "label": "LITERAL",
+                "code": "10",
+                "function": "function_good",
+                "param_order": -1,
+                "is_external": true
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_good"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 6515.23,
+    "cpg_load_ms": 427,
+    "query_logic_ms": 27,
+    "docker_jvm_overhead_ms": 6061.23
+  }
+}

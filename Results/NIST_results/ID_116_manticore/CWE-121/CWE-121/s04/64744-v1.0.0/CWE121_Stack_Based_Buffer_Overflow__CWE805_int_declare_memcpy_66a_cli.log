@@ -1,0 +1,19 @@
+rm -r build
+mkdir -p build/testcasesupport/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcasesupport/io.c  -o build/testcasesupport/io.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_66a.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_66a.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_66b.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_66b.o
+gcc -I src/testcasesupport -DINCLUDEMAIN build/testcasesupport/io.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_66a.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_66b.o  -o build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_66a
+--- Binary built: /work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_66a ---
+/work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_66a: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=d54ad22970dfc4757efeefc18010adbcb16a93fa, for GNU/Linux 3.2.0, not stripped
+2026-07-11 23:54:34,138: [27] m.n.manticore:[34mINFO:[0m Loading program /work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memcpy_66a
+2026-07-11 23:54:34,427: [27] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb2866:	66 0f c6 c3 02	shufpd	xmm0, xmm3, 2
+2026-07-11 23:54:34,566: [27] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb31a4:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 23:54:34,598: [27] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 23:54:34,884: [27] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb661e:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 23:54:35,011: [27] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 23:54:47,894: [27] m.c.manticore:[34mINFO:[0m Generated testcase No. 0 - Program finished with exit status: 0
+2026-07-11 23:54:47,955: [27] m.c.manticore:[34mINFO:[0m Results in /results/mcore_gd5v2rxs
+2026-07-11 23:54:47,955: [27] m.c.manticore:[34mINFO:[0m Total time: 13.744713068008423

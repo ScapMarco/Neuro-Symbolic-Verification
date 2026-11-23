@@ -1,0 +1,118 @@
+{
+  "binary": "CWE-243_01509",
+  "query_name": "cwe_243",
+  "cpg_load_ms": 1131,
+  "query_logic_ms": 13,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-243",
+  "checker_description": "Creation of chroot Jail Without Changing Working Directory",
+  "detection_method": "per-function call-id-sort subsequence match against known-valid chdir/chroot/priv-drop orderings; no taint tracking, no CFG traversal",
+  "sinks_searched": "chdir, chroot, seteuid, setresuid, setreuid, setuid",
+  "valid_pairs_reference": [
+    [
+      "chroot",
+      "chdir"
+    ],
+    [
+      "chdir",
+      "chroot",
+      "setresuid"
+    ],
+    [
+      "chdir",
+      "chroot",
+      "seteuid"
+    ],
+    [
+      "chdir",
+      "chroot",
+      "setreuid"
+    ],
+    [
+      "chdir",
+      "chroot",
+      "setuid"
+    ]
+  ],
+  "sources": [
+    "http://www.unixwiz.net/techtips/chroot-practices.html",
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_243/index.html",
+    "https://cwe.mitre.org/data/definitions/243.html"
+  ],
+  "findings": [
+    {
+      "finding_type": "chroot_ordering_violation",
+      "in_function": "function_10a0",
+      "sink_type": "chroot",
+      "sink_code": "chroot(path)",
+      "sink_id": 30064771084,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "call_sequence": [
+        "chroot"
+      ],
+      "matched_pair": null,
+      "cwe_tags": [
+        "CWE-243"
+      ],
+      "note": "chroot() present but no valid chdir/chroot/priv-drop ordering found in this function; CWD may remain outside the new root, allowing potential jail escape"
+    },
+    {
+      "finding_type": "chroot_no_privilege_drop",
+      "in_function": "function_10a0",
+      "sink_type": "chroot",
+      "sink_code": "chroot(path)",
+      "sink_id": 30064771084,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "call_sequence": [
+        "chroot"
+      ],
+      "matched_pair": null,
+      "cwe_tags": [
+        "CWE-243"
+      ],
+      "note": "chroot() present but no privilege-dropping call (setuid/seteuid/setreuid/setresuid) found in this function; process may continue running as root inside the jail"
+    },
+    {
+      "finding_type": "chroot_ordering_violation",
+      "in_function": "function_bad",
+      "sink_type": "chroot",
+      "sink_code": "chroot(tmp)",
+      "sink_id": 30064771135,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "call_sequence": [
+        "chroot"
+      ],
+      "matched_pair": null,
+      "cwe_tags": [
+        "CWE-243"
+      ],
+      "note": "chroot() present but no valid chdir/chroot/priv-drop ordering found in this function; CWD may remain outside the new root, allowing potential jail escape"
+    },
+    {
+      "finding_type": "chroot_no_privilege_drop",
+      "in_function": "function_bad",
+      "sink_type": "chroot",
+      "sink_code": "chroot(tmp)",
+      "sink_id": 30064771135,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "call_sequence": [
+        "chroot"
+      ],
+      "matched_pair": null,
+      "cwe_tags": [
+        "CWE-243"
+      ],
+      "note": "chroot() present but no privilege-dropping call (setuid/seteuid/setreuid/setresuid) found in this function; process may continue running as root inside the jail"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 17569.228,
+    "cpg_load_ms": 1131,
+    "query_logic_ms": 13,
+    "docker_jvm_overhead_ms": 16425.228
+  }
+}

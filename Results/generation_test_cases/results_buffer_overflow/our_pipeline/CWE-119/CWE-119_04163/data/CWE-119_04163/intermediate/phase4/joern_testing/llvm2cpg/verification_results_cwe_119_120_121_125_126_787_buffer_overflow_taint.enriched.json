@@ -1,0 +1,710 @@
+{
+    "0": {
+        "binary": "CWE-119_04163",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 0,
+        "sink_name": "read",
+        "sink_group": "B",
+        "in_function": "function_bad",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "unknown",
+                "cwe_tags": []
+            },
+            {
+                "arg_index": 2,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.3586,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rsi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "unknown",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "function_bad"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "size",
+                "register": "rdx",
+                "influenced_by": [],
+                "concrete_hex": "0x7fffffffffeffa0",
+                "joern_metadata": {}
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE",
+                "joern_call_chain": [
+                    "function_bad"
+                ],
+                "symbolic_execution_call_chain": [
+                    "_start",
+                    "__libc_start_main",
+                    "main",
+                    "function_bad"
+                ],
+                "sink_addr": "0x401215",
+                "witness": {
+                    "binary": "CWE-119_04163",
+                    "read_call": {
+                        "fn": "read",
+                        "buf": "0xf",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'read' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0xf against size=576460752303357856.",
+                        "size": 576460752303357856,
+                        "fd": 576460752303357766
+                    }
+                },
+                "sink_tracked_arg": null,
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "approaches": {
+                        "sub_rsp_imm_vs_reg": {
+                            "fired": true,
+                            "classification": "declare",
+                            "insn": "sub rsp, 0x10",
+                            "alloc_ip": "0x4011f1",
+                            "evidence_quality": "SOUND",
+                            "insns0_fallback": false
+                        },
+                        "rdi_rsp_derivation": {
+                            "fired": false,
+                            "reason": "ledger_fallback demoted: matched interval has immediate sub rsp operand"
+                        },
+                        "lea_rdi_encoding": {
+                            "fired": false,
+                            "reason": "no lea rdi,[rbp-N] found in search window",
+                            "leas_found": [
+                                {
+                                    "rbp_offset": 10,
+                                    "address": "0x401209",
+                                    "insn": "lea rax, [rbp - 0xa]"
+                                }
+                            ]
+                        },
+                        "frame_slot_adjacency": {
+                            "fired": false,
+                            "reason": "slot_size_uncomputable"
+                        },
+                        "frame_slot_adjacency_src": {
+                            "fired": false,
+                            "reason": "check_src_bounds_disabled_or_no_leas"
+                        },
+                        "retaddr_frame_boundary": {
+                            "fired": true,
+                            "buf_size_estimate": 18,
+                            "retaddr_val": "0x401263",
+                            "rbp": "0x7fffffffffeff50",
+                            "rdi": "0x7fffffffffeff46",
+                            "evidence_quality": "HEURISTIC",
+                            "operation_len": 576460752303357856,
+                            "operation_len_approach": "rdx_register",
+                            "verdict": "OVERFLOW_TRIGGERED",
+                            "overflow_margin": 576460752303357838
+                        },
+                        "frame_prologue_sub": {
+                            "fired": true,
+                            "buf_size_estimate": 16,
+                            "fn_addr": "0x4011e9",
+                            "evidence_quality": "HEURISTIC",
+                            "operation_len": 576460752303357856,
+                            "operation_len_approach": "rdx_register",
+                            "verdict": "OVERFLOW_TRIGGERED",
+                            "overflow_margin": 576460752303357840
+                        },
+                        "padding_threshold": {
+                            "fired": true,
+                            "classification": "alloca",
+                            "buf_size": 10,
+                            "padding": 6,
+                            "threshold": 16,
+                            "evidence_quality": "HEURISTIC",
+                            "contradicted_by_sub_rsp": true,
+                            "operation_len": 576460752303357856,
+                            "operation_len_approach": "rdx_register",
+                            "verdict": "OVERFLOW_TRIGGERED",
+                            "overflow_margin": 576460752303357846
+                        },
+                        "canary_check": {
+                            "fired": true,
+                            "canary_changed": false,
+                            "canary_reachable": true,
+                            "canary_before": "0x39383736353433",
+                            "canary_after": "0x39383736353433",
+                            "verdict": "OVERFLOW_UNDETECTED",
+                            "evidence_quality": "HEURISTIC",
+                            "canary_verdict_consistent": false,
+                            "canary_verdict_conflict": "canary=UNDETECTED but others=TRIGGERED \u2014 canary not reachable"
+                        }
+                    },
+                    "diagnostics": {
+                        "heuristic_buf_size_spread": 8,
+                        "heuristic_spread_detail": {
+                            "retaddr_frame_boundary": 18,
+                            "frame_prologue_sub": 16,
+                            "padding_threshold": 10
+                        },
+                        "ledger_interval_width": 16,
+                        "canary_distance": -576460752303357854
+                    },
+                    "operation_len": 576460752303357856,
+                    "operation_len_approach": "rdx_register",
+                    "registers": {
+                        "rdi": 576460752303357766,
+                        "rsi": 15,
+                        "rdx": 576460752303357856,
+                        "rbp": 576460752303357776
+                    },
+                    "overflow_witness": {
+                        "binary": "CWE-119_04163",
+                        "read_call": {
+                            "fn": "read",
+                            "buf": "0xf",
+                            "status": "SUCCESS (source-is-sink)",
+                            "note": "'read' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0xf against size=576460752303357856.",
+                            "size": 576460752303357856,
+                            "fd": 576460752303357766
+                        }
+                    },
+                    "call_chain": [
+                        "function_bad"
+                    ],
+                    "aggregated_verdict": {
+                        "final_verdict": "OVERFLOW_TRIGGERED",
+                        "verdict_tier": 2,
+                        "verdict_tier_label": "FRAME_UPPER_BOUND \u2014 operation_len exceeds rbp-rdi (max possible local size)",
+                        "verdict_source": "frame_upper_bound",
+                        "verdict_assumption": "stack_local_dst & rbp_is_frame_base",
+                        "verdict_conflict": null,
+                        "heuristic_advisory": null,
+                        "canary_undetected": true
+                    }
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "1": {
+        "binary": "CWE-119_04163",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 1,
+        "sink_name": "read",
+        "sink_group": "B",
+        "in_function": "function_good",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "unknown",
+                "cwe_tags": []
+            },
+            {
+                "arg_index": 2,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.6372,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rsi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "unknown",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "function_good"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "size",
+                "register": "rdx",
+                "influenced_by": [],
+                "concrete_hex": "0x9",
+                "joern_metadata": {}
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE",
+                "joern_call_chain": [
+                    "function_good"
+                ],
+                "symbolic_execution_call_chain": [
+                    "_start",
+                    "__libc_start_main",
+                    "main",
+                    "function_bad",
+                    "read",
+                    "printf",
+                    "read",
+                    "printf",
+                    "read",
+                    "printf",
+                    "read",
+                    "printf",
+                    "read",
+                    "printf",
+                    "read",
+                    "printf",
+                    "read",
+                    "printf",
+                    "read",
+                    "printf",
+                    "read",
+                    "printf",
+                    "read",
+                    "printf",
+                    "read",
+                    "printf",
+                    "read",
+                    "function_bad",
+                    "main",
+                    "function_good"
+                ],
+                "sink_addr": "0x401249",
+                "witness": {
+                    "binary": "CWE-119_04163",
+                    "read_call": {
+                        "fn": "read",
+                        "buf": "0xa",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'read' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0xa against size=9.",
+                        "size": 9,
+                        "fd": 576460752303357766
+                    }
+                },
+                "sink_tracked_arg": null,
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "approaches": {
+                        "sub_rsp_imm_vs_reg": {
+                            "fired": true,
+                            "classification": "declare",
+                            "insn": "sub rsp, 0x10",
+                            "alloc_ip": "0x401225",
+                            "evidence_quality": "SOUND",
+                            "insns0_fallback": false
+                        },
+                        "rdi_rsp_derivation": {
+                            "fired": false,
+                            "reason": "ledger_fallback demoted: matched interval has immediate sub rsp operand"
+                        },
+                        "lea_rdi_encoding": {
+                            "fired": false,
+                            "reason": "no lea rdi,[rbp-N] found in search window",
+                            "leas_found": [
+                                {
+                                    "rbp_offset": 10,
+                                    "address": "0x40123d",
+                                    "insn": "lea rax, [rbp - 0xa]"
+                                }
+                            ]
+                        },
+                        "frame_slot_adjacency": {
+                            "fired": false,
+                            "reason": "slot_size_uncomputable"
+                        },
+                        "frame_slot_adjacency_src": {
+                            "fired": false,
+                            "reason": "check_src_bounds_disabled_or_no_leas"
+                        },
+                        "retaddr_frame_boundary": {
+                            "fired": true,
+                            "buf_size_estimate": 18,
+                            "retaddr_val": "0x40126d",
+                            "rbp": "0x7fffffffffeff50",
+                            "rdi": "0x7fffffffffeff46",
+                            "evidence_quality": "HEURISTIC",
+                            "operation_len": 9,
+                            "operation_len_approach": "rdx_register",
+                            "verdict": "OVERFLOW_NOT_TRIGGERED",
+                            "overflow_margin": -9
+                        },
+                        "frame_prologue_sub": {
+                            "fired": true,
+                            "buf_size_estimate": 16,
+                            "fn_addr": "0x40121d",
+                            "evidence_quality": "HEURISTIC",
+                            "operation_len": 9,
+                            "operation_len_approach": "rdx_register",
+                            "verdict": "OVERFLOW_NOT_TRIGGERED",
+                            "overflow_margin": -7
+                        },
+                        "padding_threshold": {
+                            "fired": true,
+                            "classification": "alloca",
+                            "buf_size": 10,
+                            "padding": 6,
+                            "threshold": 16,
+                            "evidence_quality": "HEURISTIC",
+                            "contradicted_by_sub_rsp": true,
+                            "operation_len": 9,
+                            "operation_len_approach": "rdx_register",
+                            "verdict": "OVERFLOW_NOT_TRIGGERED",
+                            "overflow_margin": -1
+                        },
+                        "canary_check": {
+                            "fired": true,
+                            "canary_changed": false,
+                            "canary_reachable": true,
+                            "canary_before": "0x39383736353433",
+                            "canary_after": "0x39383736353433",
+                            "verdict": "OVERFLOW_UNDETECTED",
+                            "evidence_quality": "HEURISTIC",
+                            "canary_verdict_consistent": true,
+                            "canary_verdict_conflict": null
+                        }
+                    },
+                    "diagnostics": {
+                        "heuristic_buf_size_spread": 8,
+                        "heuristic_spread_detail": {
+                            "retaddr_frame_boundary": 18,
+                            "frame_prologue_sub": 16,
+                            "padding_threshold": 10
+                        },
+                        "ledger_interval_width": 16,
+                        "canary_distance": -7
+                    },
+                    "operation_len": 9,
+                    "operation_len_approach": "rdx_register",
+                    "registers": {
+                        "rdi": 576460752303357766,
+                        "rsi": 10,
+                        "rdx": 9,
+                        "rbp": 576460752303357776
+                    },
+                    "overflow_witness": {
+                        "binary": "CWE-119_04163",
+                        "read_call": {
+                            "fn": "read",
+                            "buf": "0xa",
+                            "status": "SUCCESS (source-is-sink)",
+                            "note": "'read' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0xa against size=9.",
+                            "size": 9,
+                            "fd": 576460752303357766
+                        }
+                    },
+                    "call_chain": [
+                        "function_good"
+                    ],
+                    "aggregated_verdict": {
+                        "final_verdict": "NO_VERDICT",
+                        "verdict_tier": 3,
+                        "verdict_tier_label": "HEURISTIC \u2014 no sound approach fired; see heuristic_advisory",
+                        "verdict_source": null,
+                        "verdict_assumption": null,
+                        "verdict_conflict": null,
+                        "heuristic_advisory": {
+                            "retaddr_frame_boundary": "OVERFLOW_NOT_TRIGGERED",
+                            "frame_prologue_sub": "OVERFLOW_NOT_TRIGGERED",
+                            "padding_threshold": "OVERFLOW_NOT_TRIGGERED"
+                        },
+                        "canary_undetected": true,
+                        "canary_note": "canary_check fired but canary_changed=False \u2014 write may not have reached canary",
+                        "heuristic_strategies": {
+                            "majority_vote": {
+                                "description": "Each fired heuristic casts one vote regardless of reliability. Majority wins. Tie broken conservatively to OVERFLOW_TRIGGERED.",
+                                "verdict": "OVERFLOW_NOT_TRIGGERED",
+                                "details": {
+                                    "fired_approaches": [
+                                        "retaddr_frame_boundary",
+                                        "frame_prologue_sub",
+                                        "padding_threshold"
+                                    ],
+                                    "votes_triggered": 0,
+                                    "votes_not_triggered": 3,
+                                    "tie_broken": false
+                                }
+                            },
+                            "weighted_vote": {
+                                "description": "Votes weighted by static approach reliability (frame_slot_adjacency=4, caller_frame_scan=4, retaddr_frame_boundary=3, frame_prologue_sub=2, padding_threshold=1). Weights in config. Tie broken conservatively.",
+                                "verdict": "OVERFLOW_NOT_TRIGGERED",
+                                "details": {
+                                    "fired_approaches": [
+                                        "retaddr_frame_boundary",
+                                        "frame_prologue_sub",
+                                        "padding_threshold"
+                                    ],
+                                    "weight_triggered": 0,
+                                    "weight_not_triggered": 6,
+                                    "weights_used": {
+                                        "retaddr_frame_boundary": 3,
+                                        "frame_prologue_sub": 2,
+                                        "padding_threshold": 1
+                                    },
+                                    "tie_broken": false
+                                }
+                            },
+                            "median_buf_size": {
+                                "description": "Take the median buf_size across all fired heuristics and compare directly against operation_len. Avoids vote-counting artifacts from structurally correlated heuristics (all read the same frame layout, so their agreement is not statistical independence).",
+                                "verdict": "OVERFLOW_NOT_TRIGGERED",
+                                "details": {
+                                    "fired_approaches": [
+                                        "retaddr_frame_boundary",
+                                        "frame_prologue_sub",
+                                        "padding_threshold"
+                                    ],
+                                    "buf_sizes": {
+                                        "retaddr_frame_boundary": 18,
+                                        "frame_prologue_sub": 16,
+                                        "padding_threshold": 10
+                                    },
+                                    "median_buf_size": 16,
+                                    "operation_len": 9,
+                                    "overflow_margin": -7
+                                }
+                            },
+                            "conservative_minimum": {
+                                "description": "Use the minimum buf_size across all fired heuristics. If operation_len exceeds even the smallest estimate, the overflow is highly likely. Zero false negatives if any heuristic is correct; highest false-positive rate of all strategies.",
+                                "verdict": "OVERFLOW_NOT_TRIGGERED",
+                                "details": {
+                                    "fired_approaches": [
+                                        "retaddr_frame_boundary",
+                                        "frame_prologue_sub",
+                                        "padding_threshold"
+                                    ],
+                                    "buf_sizes": {
+                                        "retaddr_frame_boundary": 18,
+                                        "frame_prologue_sub": 16,
+                                        "padding_threshold": 10
+                                    },
+                                    "min_buf_size": 10,
+                                    "min_source": "padding_threshold",
+                                    "operation_len": 9,
+                                    "overflow_margin": -1
+                                }
+                            },
+                            "spread_gated_consensus": {
+                                "description": "Route to median_buf_size when heuristic buf_size spread \u2264 HEURISTIC_SPREAD_GATE_THRESHOLD (32), indicating the frame-bound heuristics agree. Fall back to conservative_minimum when spread is large or unavailable (heuristics disagree or too few fired).",
+                                "verdict": "OVERFLOW_NOT_TRIGGERED",
+                                "details": {
+                                    "fired_approaches": [
+                                        "retaddr_frame_boundary",
+                                        "frame_prologue_sub",
+                                        "padding_threshold"
+                                    ],
+                                    "spread": 8,
+                                    "spread_gate": 32,
+                                    "gate_passed": true,
+                                    "delegated_to": "median_buf_size"
+                                }
+                            }
+                        }
+                    }
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "final_aggregation_verdict": {
+        "0": {
+            "sink_name": "read",
+            "sink_group": "B",
+            "in_function": "function_bad",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "unknown",
+                    "cwe_tags": []
+                },
+                {
+                    "arg_index": 2,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.3586,
+            "verdicts": {
+                "final_verdict": "OVERFLOW_TRIGGERED",
+                "verdict_tier": 2,
+                "verdict_tier_label": "FRAME_UPPER_BOUND \u2014 operation_len exceeds rbp-rdi (max possible local size)",
+                "verdict_source": "frame_upper_bound",
+                "verdict_assumption": "stack_local_dst & rbp_is_frame_base",
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": true,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": 576460752303357856,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "1": {
+            "sink_name": "read",
+            "sink_group": "B",
+            "in_function": "function_good",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "unknown",
+                    "cwe_tags": []
+                },
+                {
+                    "arg_index": 2,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.6372,
+            "verdicts": {
+                "final_verdict": "NO_VERDICT",
+                "verdict_tier": 3,
+                "verdict_tier_label": "HEURISTIC \u2014 no sound approach fired; see heuristic_advisory",
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": {
+                    "retaddr_frame_boundary": "OVERFLOW_NOT_TRIGGERED",
+                    "frame_prologue_sub": "OVERFLOW_NOT_TRIGGERED",
+                    "padding_threshold": "OVERFLOW_NOT_TRIGGERED"
+                },
+                "canary_undetected": true,
+                "canary_note": "canary_check fired but canary_changed=False \u2014 write may not have reached canary",
+                "heuristic_strategies": {
+                    "majority_vote": {
+                        "description": "Each fired heuristic casts one vote regardless of reliability. Majority wins. Tie broken conservatively to OVERFLOW_TRIGGERED.",
+                        "verdict": "OVERFLOW_NOT_TRIGGERED",
+                        "details": {
+                            "fired_approaches": [
+                                "retaddr_frame_boundary",
+                                "frame_prologue_sub",
+                                "padding_threshold"
+                            ],
+                            "votes_triggered": 0,
+                            "votes_not_triggered": 3,
+                            "tie_broken": false
+                        }
+                    },
+                    "weighted_vote": {
+                        "description": "Votes weighted by static approach reliability (frame_slot_adjacency=4, caller_frame_scan=4, retaddr_frame_boundary=3, frame_prologue_sub=2, padding_threshold=1). Weights in config. Tie broken conservatively.",
+                        "verdict": "OVERFLOW_NOT_TRIGGERED",
+                        "details": {
+                            "fired_approaches": [
+                                "retaddr_frame_boundary",
+                                "frame_prologue_sub",
+                                "padding_threshold"
+                            ],
+                            "weight_triggered": 0,
+                            "weight_not_triggered": 6,
+                            "weights_used": {
+                                "retaddr_frame_boundary": 3,
+                                "frame_prologue_sub": 2,
+                                "padding_threshold": 1
+                            },
+                            "tie_broken": false
+                        }
+                    },
+                    "median_buf_size": {
+                        "description": "Take the median buf_size across all fired heuristics and compare directly against operation_len. Avoids vote-counting artifacts from structurally correlated heuristics (all read the same frame layout, so their agreement is not statistical independence).",
+                        "verdict": "OVERFLOW_NOT_TRIGGERED",
+                        "details": {
+                            "fired_approaches": [
+                                "retaddr_frame_boundary",
+                                "frame_prologue_sub",
+                                "padding_threshold"
+                            ],
+                            "buf_sizes": {
+                                "retaddr_frame_boundary": 18,
+                                "frame_prologue_sub": 16,
+                                "padding_threshold": 10
+                            },
+                            "median_buf_size": 16,
+                            "operation_len": 9,
+                            "overflow_margin": -7
+                        }
+                    },
+                    "conservative_minimum": {
+                        "description": "Use the minimum buf_size across all fired heuristics. If operation_len exceeds even the smallest estimate, the overflow is highly likely. Zero false negatives if any heuristic is correct; highest false-positive rate of all strategies.",
+                        "verdict": "OVERFLOW_NOT_TRIGGERED",
+                        "details": {
+                            "fired_approaches": [
+                                "retaddr_frame_boundary",
+                                "frame_prologue_sub",
+                                "padding_threshold"
+                            ],
+                            "buf_sizes": {
+                                "retaddr_frame_boundary": 18,
+                                "frame_prologue_sub": 16,
+                                "padding_threshold": 10
+                            },
+                            "min_buf_size": 10,
+                            "min_source": "padding_threshold",
+                            "operation_len": 9,
+                            "overflow_margin": -1
+                        }
+                    },
+                    "spread_gated_consensus": {
+                        "description": "Route to median_buf_size when heuristic buf_size spread \u2264 HEURISTIC_SPREAD_GATE_THRESHOLD (32), indicating the frame-bound heuristics agree. Fall back to conservative_minimum when spread is large or unavailable (heuristics disagree or too few fired).",
+                        "verdict": "OVERFLOW_NOT_TRIGGERED",
+                        "details": {
+                            "fired_approaches": [
+                                "retaddr_frame_boundary",
+                                "frame_prologue_sub",
+                                "padding_threshold"
+                            ],
+                            "spread": 8,
+                            "spread_gate": 32,
+                            "gate_passed": true,
+                            "delegated_to": "median_buf_size"
+                        }
+                    }
+                }
+            },
+            "verdict_evidence": {
+                "operation_len": 9,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        }
+    },
+    "joern_execution_time_ms": 0,
+    "query_name": "cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json",
+    "initial_count_findings": 2,
+    "status": "completed"
+}

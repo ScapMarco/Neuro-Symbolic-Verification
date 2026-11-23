@@ -1,0 +1,172 @@
+{
+  "binary": "CWE78_OS_Command_Injection__char_console_execl_68a",
+  "query_name": "cwe_78",
+  "cpg_load_ms": 2203,
+  "query_logic_ms": 193,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-78",
+  "checker_description": "Improper Neutralization of Special Elements used in an OS Command (OS Command Injection)",
+  "detection_method": "backward taint walk from command-string/argv-array argument(s) to argv/argc or known input sources",
+  "sinks_searched": "system, popen, execl, execlp, execv, execvp",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_78/index.html",
+    "https://cwe.mitre.org/data/definitions/78.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-78",
+      "sink_type": "execl",
+      "sink_ordinal": 1,
+      "sink_code": "execl(/bin/sh, /bin/sh)",
+      "sink_id": 30064771652,
+      "sink_method_full_name": "execl",
+      "in_function": "CWE78_OS_Command_Injection__char_console_execl_68b_badSink",
+      "tainted": false,
+      "assembly_function_address": "0x1bcd",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1c14",
+      "args": [
+        {
+          "arg_index": 2,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "CWE78_OS_Command_Injection__char_console_execl_68b_badSink",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313331,
+                "label": "LITERAL",
+                "code": "/bin/sh",
+                "function": "CWE78_OS_Command_Injection__char_console_execl_68b_badSink",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "CWE78_OS_Command_Injection__char_console_execl_68b_badSink"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-78",
+      "sink_type": "execl",
+      "sink_ordinal": 1,
+      "sink_code": "execl(/bin/sh, /bin/sh)",
+      "sink_id": 30064771656,
+      "sink_method_full_name": "execl",
+      "in_function": "CWE78_OS_Command_Injection__char_console_execl_68b_goodG2BSink",
+      "tainted": false,
+      "assembly_function_address": "0x1c1c",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1c63",
+      "args": [
+        {
+          "arg_index": 2,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "CWE78_OS_Command_Injection__char_console_execl_68b_goodG2BSink",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313333,
+                "label": "LITERAL",
+                "code": "/bin/sh",
+                "function": "CWE78_OS_Command_Injection__char_console_execl_68b_goodG2BSink",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "CWE78_OS_Command_Injection__char_console_execl_68b_goodG2BSink"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 26611.299,
+    "cpg_load_ms": 2203,
+    "query_logic_ms": 193,
+    "docker_jvm_overhead_ms": 24215.299
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1110",
+    "puts@plt": "0x1120",
+    "iswxdigit@plt": "0x1130",
+    "strlen@plt": "0x1140",
+    "__stack_chk_fail@plt": "0x1150",
+    "printf@plt": "0x1160",
+    "srand@plt": "0x1170",
+    "fgets@plt": "0x1180",
+    "__isoc99_swscanf@plt": "0x1190",
+    "time@plt": "0x11a0",
+    "wprintf@plt": "0x11b0",
+    "__isoc99_sscanf@plt": "0x11c0",
+    "execl@plt": "0x11d0",
+    "rand@plt": "0x11e0",
+    "__ctype_b_loc@plt": "0x11f0",
+    "_start": "0x1200",
+    "deregister_tm_clones": "0x1230",
+    "register_tm_clones": "0x1260",
+    "__do_global_dtors_aux": "0x12a0",
+    "frame_dummy": "0x12e0",
+    "printLine": "0x12e9",
+    "printWLine": "0x130f",
+    "printIntLine": "0x1344",
+    "printShortLine": "0x136f",
+    "printFloatLine": "0x139e",
+    "printLongLine": "0x13d9",
+    "printLongLongLine": "0x1407",
+    "printSizeTLine": "0x1435",
+    "printHexCharLine": "0x1463",
+    "printWcharLine": "0x1491",
+    "printUnsignedLine": "0x14ee",
+    "printHexUnsignedCharLine": "0x1519",
+    "printDoubleLine": "0x1547",
+    "printStructLine": "0x1578",
+    "printBytesLine": "0x15ae",
+    "decodeHexChars": "0x1614",
+    "decodeHexWChars": "0x171b",
+    "globalReturnsTrue": "0x17fd",
+    "globalReturnsFalse": "0x180c",
+    "globalReturnsTrueOrFalse": "0x181b",
+    "good1": "0x183d",
+    "good2": "0x1848",
+    "good3": "0x1853",
+    "good4": "0x185e",
+    "good5": "0x1869",
+    "good6": "0x1874",
+    "good7": "0x187f",
+    "good8": "0x188a",
+    "good9": "0x1895",
+    "bad1": "0x18a0",
+    "bad2": "0x18ab",
+    "bad3": "0x18b6",
+    "bad4": "0x18c1",
+    "bad5": "0x18cc",
+    "bad6": "0x18d7",
+    "bad7": "0x18e2",
+    "bad8": "0x18ed",
+    "bad9": "0x18f8",
+    "CWE78_OS_Command_Injection__char_console_execl_68_bad": "0x1903",
+    "goodG2B": "0x1a6b",
+    "CWE78_OS_Command_Injection__char_console_execl_68_good": "0x1b3d",
+    "main": "0x1b52",
+    "CWE78_OS_Command_Injection__char_console_execl_68b_badSink": "0x1bcd",
+    "CWE78_OS_Command_Injection__char_console_execl_68b_goodG2BSink": "0x1c1c",
+    "_fini": "0x1c6c"
+  }
+}

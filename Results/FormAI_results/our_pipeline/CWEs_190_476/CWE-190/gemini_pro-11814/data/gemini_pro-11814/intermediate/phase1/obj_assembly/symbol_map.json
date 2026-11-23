@@ -1,0 +1,121 @@
+{
+    "functions": {
+        "_init": {
+            "address": "0x1000",
+            "asm": "1000:\tf3 0f 1e fa          \tendbr64\n1004:\t48 83 ec 08          \tsub    rsp,0x8\n1008:\t48 8b 05 d9 2f 00 00 \tmov    rax,QWORD PTR [rip+0x2fd9]        # 3fe8 <__gmon_start__@Base>\n100f:\t48 85 c0             \ttest   rax,rax\n1012:\t74 02                \tje     1016 <_init+0x16>\n1014:\tff d0                \tcall   rax\n1016:\t48 83 c4 08          \tadd    rsp,0x8\n101a:\tc3                   \tret\n\nDisassembly of section .plt:\n"
+        },
+        ".plt": {
+            "address": "0x1020",
+            "asm": "1020:\tff 35 4a 2f 00 00    \tpush   QWORD PTR [rip+0x2f4a]        # 3f70 <_GLOBAL_OFFSET_TABLE_+0x8>\n1026:\tff 25 4c 2f 00 00    \tjmp    QWORD PTR [rip+0x2f4c]        # 3f78 <_GLOBAL_OFFSET_TABLE_+0x10>\n102c:\t0f 1f 40 00          \tnop    DWORD PTR [rax+0x0]\n1030:\tf3 0f 1e fa          \tendbr64\n1034:\t68 00 00 00 00       \tpush   0x0\n1039:\te9 e2 ff ff ff       \tjmp    1020 <_init+0x20>\n103e:\t66 90                \txchg   ax,ax\n1040:\tf3 0f 1e fa          \tendbr64\n1044:\t68 01 00 00 00       \tpush   0x1\n1049:\te9 d2 ff ff ff       \tjmp    1020 <_init+0x20>\n104e:\t66 90                \txchg   ax,ax\n1050:\tf3 0f 1e fa          \tendbr64\n1054:\t68 02 00 00 00       \tpush   0x2\n1059:\te9 c2 ff ff ff       \tjmp    1020 <_init+0x20>\n105e:\t66 90                \txchg   ax,ax\n1060:\tf3 0f 1e fa          \tendbr64\n1064:\t68 03 00 00 00       \tpush   0x3\n1069:\te9 b2 ff ff ff       \tjmp    1020 <_init+0x20>\n106e:\t66 90                \txchg   ax,ax\n1070:\tf3 0f 1e fa          \tendbr64\n1074:\t68 04 00 00 00       \tpush   0x4\n1079:\te9 a2 ff ff ff       \tjmp    1020 <_init+0x20>\n107e:\t66 90                \txchg   ax,ax\n1080:\tf3 0f 1e fa          \tendbr64\n1084:\t68 05 00 00 00       \tpush   0x5\n1089:\te9 92 ff ff ff       \tjmp    1020 <_init+0x20>\n108e:\t66 90                \txchg   ax,ax\n1090:\tf3 0f 1e fa          \tendbr64\n1094:\t68 06 00 00 00       \tpush   0x6\n1099:\te9 82 ff ff ff       \tjmp    1020 <_init+0x20>\n109e:\t66 90                \txchg   ax,ax\n10a0:\tf3 0f 1e fa          \tendbr64\n10a4:\t68 07 00 00 00       \tpush   0x7\n10a9:\te9 72 ff ff ff       \tjmp    1020 <_init+0x20>\n10ae:\t66 90                \txchg   ax,ax\n10b0:\tf3 0f 1e fa          \tendbr64\n10b4:\t68 08 00 00 00       \tpush   0x8\n10b9:\te9 62 ff ff ff       \tjmp    1020 <_init+0x20>\n10be:\t66 90                \txchg   ax,ax\n10c0:\tf3 0f 1e fa          \tendbr64\n10c4:\t68 09 00 00 00       \tpush   0x9\n10c9:\te9 52 ff ff ff       \tjmp    1020 <_init+0x20>\n10ce:\t66 90                \txchg   ax,ax\n10d0:\tf3 0f 1e fa          \tendbr64\n10d4:\t68 0a 00 00 00       \tpush   0xa\n10d9:\te9 42 ff ff ff       \tjmp    1020 <_init+0x20>\n10de:\t66 90                \txchg   ax,ax\n\nDisassembly of section .plt.got:\n"
+        },
+        "__cxa_finalize@plt": {
+            "address": "0x10e0",
+            "asm": "10e0:\tf3 0f 1e fa          \tendbr64\n10e4:\tff 25 0e 2f 00 00    \tjmp    QWORD PTR [rip+0x2f0e]        # 3ff8 <__cxa_finalize@GLIBC_2.2.5>\n10ea:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n\nDisassembly of section .plt.sec:\n"
+        },
+        "free@plt": {
+            "address": "0x10f0",
+            "asm": "10f0:\tf3 0f 1e fa          \tendbr64\n10f4:\tff 25 86 2e 00 00    \tjmp    QWORD PTR [rip+0x2e86]        # 3f80 <free@GLIBC_2.2.5>\n10fa:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n"
+        },
+        "puts@plt": {
+            "address": "0x1100",
+            "asm": "1100:\tf3 0f 1e fa          \tendbr64\n1104:\tff 25 7e 2e 00 00    \tjmp    QWORD PTR [rip+0x2e7e]        # 3f88 <puts@GLIBC_2.2.5>\n110a:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n"
+        },
+        "clock@plt": {
+            "address": "0x1110",
+            "asm": "1110:\tf3 0f 1e fa          \tendbr64\n1114:\tff 25 76 2e 00 00    \tjmp    QWORD PTR [rip+0x2e76]        # 3f90 <clock@GLIBC_2.2.5>\n111a:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n"
+        },
+        "strlen@plt": {
+            "address": "0x1120",
+            "asm": "1120:\tf3 0f 1e fa          \tendbr64\n1124:\tff 25 6e 2e 00 00    \tjmp    QWORD PTR [rip+0x2e6e]        # 3f98 <strlen@GLIBC_2.2.5>\n112a:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n"
+        },
+        "__stack_chk_fail@plt": {
+            "address": "0x1130",
+            "asm": "1130:\tf3 0f 1e fa          \tendbr64\n1134:\tff 25 66 2e 00 00    \tjmp    QWORD PTR [rip+0x2e66]        # 3fa0 <__stack_chk_fail@GLIBC_2.4>\n113a:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n"
+        },
+        "printf@plt": {
+            "address": "0x1140",
+            "asm": "1140:\tf3 0f 1e fa          \tendbr64\n1144:\tff 25 5e 2e 00 00    \tjmp    QWORD PTR [rip+0x2e5e]        # 3fa8 <printf@GLIBC_2.2.5>\n114a:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n"
+        },
+        "srand@plt": {
+            "address": "0x1150",
+            "asm": "1150:\tf3 0f 1e fa          \tendbr64\n1154:\tff 25 56 2e 00 00    \tjmp    QWORD PTR [rip+0x2e56]        # 3fb0 <srand@GLIBC_2.2.5>\n115a:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n"
+        },
+        "time@plt": {
+            "address": "0x1160",
+            "asm": "1160:\tf3 0f 1e fa          \tendbr64\n1164:\tff 25 4e 2e 00 00    \tjmp    QWORD PTR [rip+0x2e4e]        # 3fb8 <time@GLIBC_2.2.5>\n116a:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n"
+        },
+        "malloc@plt": {
+            "address": "0x1170",
+            "asm": "1170:\tf3 0f 1e fa          \tendbr64\n1174:\tff 25 46 2e 00 00    \tjmp    QWORD PTR [rip+0x2e46]        # 3fc0 <malloc@GLIBC_2.2.5>\n117a:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n"
+        },
+        "__isoc99_scanf@plt": {
+            "address": "0x1180",
+            "asm": "1180:\tf3 0f 1e fa          \tendbr64\n1184:\tff 25 3e 2e 00 00    \tjmp    QWORD PTR [rip+0x2e3e]        # 3fc8 <__isoc99_scanf@GLIBC_2.7>\n118a:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n"
+        },
+        "rand@plt": {
+            "address": "0x1190",
+            "asm": "1190:\tf3 0f 1e fa          \tendbr64\n1194:\tff 25 36 2e 00 00    \tjmp    QWORD PTR [rip+0x2e36]        # 3fd0 <rand@GLIBC_2.2.5>\n119a:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n\nDisassembly of section .text:\n"
+        },
+        "_start": {
+            "address": "0x11a0",
+            "asm": "11a0:\tf3 0f 1e fa          \tendbr64\n11a4:\t31 ed                \txor    ebp,ebp\n11a6:\t49 89 d1             \tmov    r9,rdx\n11a9:\t5e                   \tpop    rsi\n11aa:\t48 89 e2             \tmov    rdx,rsp\n11ad:\t48 83 e4 f0          \tand    rsp,0xfffffffffffffff0\n11b1:\t50                   \tpush   rax\n11b2:\t54                   \tpush   rsp\n11b3:\t45 31 c0             \txor    r8d,r8d\n11b6:\t31 c9                \txor    ecx,ecx\n11b8:\t48 8d 3d b4 01 00 00 \tlea    rdi,[rip+0x1b4]        # 1373 <main>\n11bf:\tff 15 13 2e 00 00    \tcall   QWORD PTR [rip+0x2e13]        # 3fd8 <__libc_start_main@GLIBC_2.34>\n11c5:\tf4                   \thlt\n11c6:\t66 2e 0f 1f 84 00 00 \tcs nop WORD PTR [rax+rax*1+0x0]\n11cd:\t00 00 00\n"
+        },
+        "deregister_tm_clones": {
+            "address": "0x11d0",
+            "asm": "11d0:\t48 8d 3d 39 2e 00 00 \tlea    rdi,[rip+0x2e39]        # 4010 <__TMC_END__>\n11d7:\t48 8d 05 32 2e 00 00 \tlea    rax,[rip+0x2e32]        # 4010 <__TMC_END__>\n11de:\t48 39 f8             \tcmp    rax,rdi\n11e1:\t74 15                \tje     11f8 <deregister_tm_clones+0x28>\n11e3:\t48 8b 05 f6 2d 00 00 \tmov    rax,QWORD PTR [rip+0x2df6]        # 3fe0 <_ITM_deregisterTMCloneTable@Base>\n11ea:\t48 85 c0             \ttest   rax,rax\n11ed:\t74 09                \tje     11f8 <deregister_tm_clones+0x28>\n11ef:\tff e0                \tjmp    rax\n11f1:\t0f 1f 80 00 00 00 00 \tnop    DWORD PTR [rax+0x0]\n11f8:\tc3                   \tret\n11f9:\t0f 1f 80 00 00 00 00 \tnop    DWORD PTR [rax+0x0]\n"
+        },
+        "register_tm_clones": {
+            "address": "0x1200",
+            "asm": "1200:\t48 8d 3d 09 2e 00 00 \tlea    rdi,[rip+0x2e09]        # 4010 <__TMC_END__>\n1207:\t48 8d 35 02 2e 00 00 \tlea    rsi,[rip+0x2e02]        # 4010 <__TMC_END__>\n120e:\t48 29 fe             \tsub    rsi,rdi\n1211:\t48 89 f0             \tmov    rax,rsi\n1214:\t48 c1 ee 3f          \tshr    rsi,0x3f\n1218:\t48 c1 f8 03          \tsar    rax,0x3\n121c:\t48 01 c6             \tadd    rsi,rax\n121f:\t48 d1 fe             \tsar    rsi,1\n1222:\t74 14                \tje     1238 <register_tm_clones+0x38>\n1224:\t48 8b 05 c5 2d 00 00 \tmov    rax,QWORD PTR [rip+0x2dc5]        # 3ff0 <_ITM_registerTMCloneTable@Base>\n122b:\t48 85 c0             \ttest   rax,rax\n122e:\t74 08                \tje     1238 <register_tm_clones+0x38>\n1230:\tff e0                \tjmp    rax\n1232:\t66 0f 1f 44 00 00    \tnop    WORD PTR [rax+rax*1+0x0]\n1238:\tc3                   \tret\n1239:\t0f 1f 80 00 00 00 00 \tnop    DWORD PTR [rax+0x0]\n"
+        },
+        "__do_global_dtors_aux": {
+            "address": "0x1240",
+            "asm": "1240:\tf3 0f 1e fa          \tendbr64\n1244:\t80 3d c5 2d 00 00 00 \tcmp    BYTE PTR [rip+0x2dc5],0x0        # 4010 <__TMC_END__>\n124b:\t75 2b                \tjne    1278 <__do_global_dtors_aux+0x38>\n124d:\t55                   \tpush   rbp\n124e:\t48 83 3d a2 2d 00 00 \tcmp    QWORD PTR [rip+0x2da2],0x0        # 3ff8 <__cxa_finalize@GLIBC_2.2.5>\n1255:\t00\n1256:\t48 89 e5             \tmov    rbp,rsp\n1259:\t74 0c                \tje     1267 <__do_global_dtors_aux+0x27>\n125b:\t48 8b 3d a6 2d 00 00 \tmov    rdi,QWORD PTR [rip+0x2da6]        # 4008 <__dso_handle>\n1262:\te8 79 fe ff ff       \tcall   10e0 <__cxa_finalize@plt>\n1267:\te8 64 ff ff ff       \tcall   11d0 <deregister_tm_clones>\n126c:\tc6 05 9d 2d 00 00 01 \tmov    BYTE PTR [rip+0x2d9d],0x1        # 4010 <__TMC_END__>\n1273:\t5d                   \tpop    rbp\n1274:\tc3                   \tret\n1275:\t0f 1f 00             \tnop    DWORD PTR [rax]\n1278:\tc3                   \tret\n1279:\t0f 1f 80 00 00 00 00 \tnop    DWORD PTR [rax+0x0]\n"
+        },
+        "frame_dummy": {
+            "address": "0x1280",
+            "asm": "1280:\tf3 0f 1e fa          \tendbr64\n1284:\te9 77 ff ff ff       \tjmp    1200 <register_tm_clones>\n"
+        },
+        "generate_random_string": {
+            "address": "0x1289",
+            "asm": "1289:\tf3 0f 1e fa          \tendbr64\n128d:\t55                   \tpush   rbp\n128e:\t48 89 e5             \tmov    rbp,rsp\n1291:\t48 83 ec 30          \tsub    rsp,0x30\n1295:\t89 7d dc             \tmov    DWORD PTR [rbp-0x24],edi\n1298:\t8b 45 dc             \tmov    eax,DWORD PTR [rbp-0x24]\n129b:\t83 c0 01             \tadd    eax,0x1\n129e:\t48 98                \tcdqe\n12a0:\t48 89 c7             \tmov    rdi,rax\n12a3:\te8 c8 fe ff ff       \tcall   1170 <malloc@plt>\n12a8:\t48 89 45 f8          \tmov    QWORD PTR [rbp-0x8],rax\n12ac:\tc7 45 f0 00 00 00 00 \tmov    DWORD PTR [rbp-0x10],0x0\n12b3:\teb 4b                \tjmp    1300 <generate_random_string+0x77>\n12b5:\te8 d6 fe ff ff       \tcall   1190 <rand@plt>\n12ba:\t48 63 d0             \tmovsxd rdx,eax\n12bd:\t48 69 d2 4f ec c4 4e \timul   rdx,rdx,0x4ec4ec4f\n12c4:\t48 c1 ea 20          \tshr    rdx,0x20\n12c8:\tc1 fa 03             \tsar    edx,0x3\n12cb:\t89 c1                \tmov    ecx,eax\n12cd:\tc1 f9 1f             \tsar    ecx,0x1f\n12d0:\t29 ca                \tsub    edx,ecx\n12d2:\t89 55 f4             \tmov    DWORD PTR [rbp-0xc],edx\n12d5:\t8b 55 f4             \tmov    edx,DWORD PTR [rbp-0xc]\n12d8:\t6b d2 1a             \timul   edx,edx,0x1a\n12db:\t29 d0                \tsub    eax,edx\n12dd:\t89 45 f4             \tmov    DWORD PTR [rbp-0xc],eax\n12e0:\t8b 45 f4             \tmov    eax,DWORD PTR [rbp-0xc]\n12e3:\t83 c0 61             \tadd    eax,0x61\n12e6:\t88 45 ef             \tmov    BYTE PTR [rbp-0x11],al\n12e9:\t8b 45 f0             \tmov    eax,DWORD PTR [rbp-0x10]\n12ec:\t48 63 d0             \tmovsxd rdx,eax\n12ef:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n12f3:\t48 01 c2             \tadd    rdx,rax\n12f6:\t0f b6 45 ef          \tmovzx  eax,BYTE PTR [rbp-0x11]\n12fa:\t88 02                \tmov    BYTE PTR [rdx],al\n12fc:\t83 45 f0 01          \tadd    DWORD PTR [rbp-0x10],0x1\n1300:\t8b 45 f0             \tmov    eax,DWORD PTR [rbp-0x10]\n1303:\t3b 45 dc             \tcmp    eax,DWORD PTR [rbp-0x24]\n1306:\t7c ad                \tjl     12b5 <generate_random_string+0x2c>\n1308:\t8b 45 dc             \tmov    eax,DWORD PTR [rbp-0x24]\n130b:\t48 63 d0             \tmovsxd rdx,eax\n130e:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n1312:\t48 01 d0             \tadd    rax,rdx\n1315:\tc6 00 00             \tmov    BYTE PTR [rax],0x0\n1318:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n131c:\tc9                   \tleave\n131d:\tc3                   \tret\n"
+        },
+        "calculate_wpm": {
+            "address": "0x131e",
+            "asm": "131e:\tf3 0f 1e fa          \tendbr64\n1322:\t55                   \tpush   rbp\n1323:\t48 89 e5             \tmov    rbp,rsp\n1326:\t89 7d ec             \tmov    DWORD PTR [rbp-0x14],edi\n1329:\tf3 0f 11 45 e8       \tmovss  DWORD PTR [rbp-0x18],xmm0\n132e:\t8b 45 ec             \tmov    eax,DWORD PTR [rbp-0x14]\n1331:\t48 63 d0             \tmovsxd rdx,eax\n1334:\t48 69 d2 67 66 66 66 \timul   rdx,rdx,0x66666667\n133b:\t48 c1 ea 20          \tshr    rdx,0x20\n133f:\td1 fa                \tsar    edx,1\n1341:\tc1 f8 1f             \tsar    eax,0x1f\n1344:\t29 c2                \tsub    edx,eax\n1346:\t66 0f ef c0          \tpxor   xmm0,xmm0\n134a:\tf3 0f 2a c2          \tcvtsi2ss xmm0,edx\n134e:\tf3 0f 10 4d e8       \tmovss  xmm1,DWORD PTR [rbp-0x18]\n1353:\tf3 0f 10 15 5d 0d 00 \tmovss  xmm2,DWORD PTR [rip+0xd5d]        # 20b8 <_IO_stdin_used+0xb8>\n135a:\t00\n135b:\tf3 0f 5e ca          \tdivss  xmm1,xmm2\n135f:\tf3 0f 5e c1          \tdivss  xmm0,xmm1\n1363:\tf3 0f 11 45 fc       \tmovss  DWORD PTR [rbp-0x4],xmm0\n1368:\tf3 0f 10 45 fc       \tmovss  xmm0,DWORD PTR [rbp-0x4]\n136d:\tf3 0f 2c c0          \tcvttss2si eax,xmm0\n1371:\t5d                   \tpop    rbp\n1372:\tc3                   \tret\n"
+        },
+        "main": {
+            "address": "0x1373",
+            "asm": "1373:\tf3 0f 1e fa          \tendbr64\n1377:\t55                   \tpush   rbp\n1378:\t48 89 e5             \tmov    rbp,rsp\n137b:\t48 81 ec 40 02 00 00 \tsub    rsp,0x240\n1382:\t64 48 8b 04 25 28 00 \tmov    rax,QWORD PTR fs:0x28\n1389:\t00 00\n138b:\t48 89 45 f8          \tmov    QWORD PTR [rbp-0x8],rax\n138f:\t31 c0                \txor    eax,eax\n1391:\tbf 00 00 00 00       \tmov    edi,0x0\n1396:\te8 c5 fd ff ff       \tcall   1160 <time@plt>\n139b:\t89 c7                \tmov    edi,eax\n139d:\te8 ae fd ff ff       \tcall   1150 <srand@plt>\n13a2:\t48 8d 05 5f 0c 00 00 \tlea    rax,[rip+0xc5f]        # 2008 <_IO_stdin_used+0x8>\n13a9:\t48 89 c7             \tmov    rdi,rax\n13ac:\tb8 00 00 00 00       \tmov    eax,0x0\n13b1:\te8 8a fd ff ff       \tcall   1140 <printf@plt>\n13b6:\t48 8d 85 f0 fd ff ff \tlea    rax,[rbp-0x210]\n13bd:\t48 89 c6             \tmov    rsi,rax\n13c0:\t48 8d 05 53 0c 00 00 \tlea    rax,[rip+0xc53]        # 201a <_IO_stdin_used+0x1a>\n13c7:\t48 89 c7             \tmov    rdi,rax\n13ca:\tb8 00 00 00 00       \tmov    eax,0x0\n13cf:\te8 ac fd ff ff       \tcall   1180 <__isoc99_scanf@plt>\n13d4:\t48 8d 05 45 0c 00 00 \tlea    rax,[rip+0xc45]        # 2020 <_IO_stdin_used+0x20>\n13db:\t48 89 c7             \tmov    rdi,rax\n13de:\tb8 00 00 00 00       \tmov    eax,0x0\n13e3:\te8 58 fd ff ff       \tcall   1140 <printf@plt>\n13e8:\t48 8d 85 cc fd ff ff \tlea    rax,[rbp-0x234]\n13ef:\t48 89 c6             \tmov    rsi,rax\n13f2:\t48 8d 05 5d 0c 00 00 \tlea    rax,[rip+0xc5d]        # 2056 <_IO_stdin_used+0x56>\n13f9:\t48 89 c7             \tmov    rdi,rax\n13fc:\tb8 00 00 00 00       \tmov    eax,0x0\n1401:\te8 7a fd ff ff       \tcall   1180 <__isoc99_scanf@plt>\n1406:\t8b 85 cc fd ff ff    \tmov    eax,DWORD PTR [rbp-0x234]\n140c:\t89 c7                \tmov    edi,eax\n140e:\te8 76 fe ff ff       \tcall   1289 <generate_random_string>\n1413:\t48 89 85 d8 fd ff ff \tmov    QWORD PTR [rbp-0x228],rax\n141a:\t48 8d 05 3f 0c 00 00 \tlea    rax,[rip+0xc3f]        # 2060 <_IO_stdin_used+0x60>\n1421:\t48 89 c7             \tmov    rdi,rax\n1424:\te8 d7 fc ff ff       \tcall   1100 <puts@plt>\n1429:\t48 8b 85 d8 fd ff ff \tmov    rax,QWORD PTR [rbp-0x228]\n1430:\t48 89 c7             \tmov    rdi,rax\n1433:\te8 c8 fc ff ff       \tcall   1100 <puts@plt>\n1438:\te8 d3 fc ff ff       \tcall   1110 <clock@plt>\n143d:\t48 89 85 e0 fd ff ff \tmov    QWORD PTR [rbp-0x220],rax\n1444:\t48 8d 05 43 0c 00 00 \tlea    rax,[rip+0xc43]        # 208e <_IO_stdin_used+0x8e>\n144b:\t48 89 c7             \tmov    rdi,rax\n144e:\tb8 00 00 00 00       \tmov    eax,0x0\n1453:\te8 e8 fc ff ff       \tcall   1140 <printf@plt>\n1458:\t48 8d 85 f0 fe ff ff \tlea    rax,[rbp-0x110]\n145f:\t48 89 c6             \tmov    rsi,rax\n1462:\t48 8d 05 b1 0b 00 00 \tlea    rax,[rip+0xbb1]        # 201a <_IO_stdin_used+0x1a>\n1469:\t48 89 c7             \tmov    rdi,rax\n146c:\tb8 00 00 00 00       \tmov    eax,0x0\n1471:\te8 0a fd ff ff       \tcall   1180 <__isoc99_scanf@plt>\n1476:\te8 95 fc ff ff       \tcall   1110 <clock@plt>\n147b:\t48 89 85 e8 fd ff ff \tmov    QWORD PTR [rbp-0x218],rax\n1482:\t48 8b 85 e8 fd ff ff \tmov    rax,QWORD PTR [rbp-0x218]\n1489:\t48 2b 85 e0 fd ff ff \tsub    rax,QWORD PTR [rbp-0x220]\n1490:\t66 0f ef c0          \tpxor   xmm0,xmm0\n1494:\tf2 48 0f 2a c0       \tcvtsi2sd xmm0,rax\n1499:\tf2 0f 10 0d 1f 0c 00 \tmovsd  xmm1,QWORD PTR [rip+0xc1f]        # 20c0 <_IO_stdin_used+0xc0>\n14a0:\t00\n14a1:\tf2 0f 5e c1          \tdivsd  xmm0,xmm1\n14a5:\tf2 0f 5a c0          \tcvtsd2ss xmm0,xmm0\n14a9:\tf3 0f 11 85 d0 fd ff \tmovss  DWORD PTR [rbp-0x230],xmm0\n14b0:\tff\n14b1:\t48 8b 85 d8 fd ff ff \tmov    rax,QWORD PTR [rbp-0x228]\n14b8:\t48 89 c7             \tmov    rdi,rax\n14bb:\te8 60 fc ff ff       \tcall   1120 <strlen@plt>\n14c0:\t89 c2                \tmov    edx,eax\n14c2:\t8b 85 d0 fd ff ff    \tmov    eax,DWORD PTR [rbp-0x230]\n14c8:\t66 0f 6e c0          \tmovd   xmm0,eax\n14cc:\t89 d7                \tmov    edi,edx\n14ce:\te8 4b fe ff ff       \tcall   131e <calculate_wpm>\n14d3:\t89 85 d4 fd ff ff    \tmov    DWORD PTR [rbp-0x22c],eax\n14d9:\t8b 85 d4 fd ff ff    \tmov    eax,DWORD PTR [rbp-0x22c]\n14df:\t89 c6                \tmov    esi,eax\n14e1:\t48 8d 05 b2 0b 00 00 \tlea    rax,[rip+0xbb2]        # 209a <_IO_stdin_used+0x9a>\n14e8:\t48 89 c7             \tmov    rdi,rax\n14eb:\tb8 00 00 00 00       \tmov    eax,0x0\n14f0:\te8 4b fc ff ff       \tcall   1140 <printf@plt>\n14f5:\t48 8b 85 d8 fd ff ff \tmov    rax,QWORD PTR [rbp-0x228]\n14fc:\t48 89 c7             \tmov    rdi,rax\n14ff:\te8 ec fb ff ff       \tcall   10f0 <free@plt>\n1504:\tb8 00 00 00 00       \tmov    eax,0x0\n1509:\t48 8b 55 f8          \tmov    rdx,QWORD PTR [rbp-0x8]\n150d:\t64 48 2b 14 25 28 00 \tsub    rdx,QWORD PTR fs:0x28\n1514:\t00 00\n1516:\t74 05                \tje     151d <main+0x1aa>\n1518:\te8 13 fc ff ff       \tcall   1130 <__stack_chk_fail@plt>\n151d:\tc9                   \tleave\n151e:\tc3                   \tret\n\nDisassembly of section .fini:\n"
+        },
+        "_fini": {
+            "address": "0x1520",
+            "asm": "1520:\tf3 0f 1e fa          \tendbr64\n1524:\t48 83 ec 08          \tsub    rsp,0x8\n1528:\t48 83 c4 08          \tadd    rsp,0x8\n152c:\tc3                   \tret"
+        }
+    },
+    "address_map": {
+        "0x1000": "_init",
+        "0x1020": ".plt",
+        "0x10e0": "__cxa_finalize@plt",
+        "0x10f0": "free@plt",
+        "0x1100": "puts@plt",
+        "0x1110": "clock@plt",
+        "0x1120": "strlen@plt",
+        "0x1130": "__stack_chk_fail@plt",
+        "0x1140": "printf@plt",
+        "0x1150": "srand@plt",
+        "0x1160": "time@plt",
+        "0x1170": "malloc@plt",
+        "0x1180": "__isoc99_scanf@plt",
+        "0x1190": "rand@plt",
+        "0x11a0": "_start",
+        "0x11d0": "deregister_tm_clones",
+        "0x1200": "register_tm_clones",
+        "0x1240": "__do_global_dtors_aux",
+        "0x1280": "frame_dummy",
+        "0x1289": "generate_random_string",
+        "0x131e": "calculate_wpm",
+        "0x1373": "main",
+        "0x1520": "_fini"
+    }
+}

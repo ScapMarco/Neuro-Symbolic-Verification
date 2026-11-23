@@ -1,0 +1,609 @@
+{
+    "0": {
+        "binary": "CWE-119_04278",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 0,
+        "sink_name": "recv",
+        "sink_group": "B",
+        "in_function": "function_bad",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "unknown",
+                "cwe_tags": []
+            },
+            {
+                "arg_index": 2,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 3,
+                "role": "size",
+                "cwe_tags": []
+            },
+            {
+                "arg_index": 4,
+                "role": "unknown",
+                "cwe_tags": []
+            }
+        ],
+        "symexec_time_seconds": 0.0578,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rsi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "function_bad"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "size",
+                "register": "rdx",
+                "influenced_by": [],
+                "concrete_hex": "0xf",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "function_bad"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE",
+                "joern_call_chain": [
+                    "function_bad"
+                ],
+                "symbolic_execution_call_chain": [
+                    "_start",
+                    "__libc_start_main",
+                    "main",
+                    "function_bad"
+                ],
+                "sink_addr": "0x4011f3",
+                "witness": {
+                    "binary": "CWE-119_04278",
+                    "recv_call": {
+                        "fn": "recv",
+                        "buf": "0x7fffffffffeff42",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'recv' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffeff42 against size=15.",
+                        "size": 15,
+                        "fd": 0
+                    }
+                },
+                "sink_tracked_arg": null,
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "verdict": "OVERFLOW_UNDETECTED",
+                    "call_chain": [
+                        "function_bad"
+                    ]
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "1": {
+        "binary": "CWE-119_04278",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 1,
+        "sink_name": "recv",
+        "sink_group": "B",
+        "in_function": "function_good",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "unknown",
+                "cwe_tags": []
+            },
+            {
+                "arg_index": 2,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 3,
+                "role": "size",
+                "cwe_tags": []
+            },
+            {
+                "arg_index": 4,
+                "role": "unknown",
+                "cwe_tags": []
+            }
+        ],
+        "symexec_time_seconds": 0.0839,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rsi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "function_good"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "size",
+                "register": "rdx",
+                "influenced_by": [],
+                "concrete_hex": "0x9",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "function_good"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE",
+                "joern_call_chain": [
+                    "function_good"
+                ],
+                "symbolic_execution_call_chain": [
+                    "_start",
+                    "__libc_start_main",
+                    "main",
+                    "function_bad",
+                    "recv",
+                    "strlen",
+                    "recv",
+                    "memcpy",
+                    "recv",
+                    "function_bad",
+                    "main",
+                    "function_good"
+                ],
+                "sink_addr": "0x401221",
+                "witness": {
+                    "binary": "CWE-119_04278",
+                    "recv_call": {
+                        "fn": "recv",
+                        "buf": "0x7fffffffffeff42",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'recv' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffeff42 against size=9.",
+                        "size": 9,
+                        "fd": 0
+                    }
+                },
+                "sink_tracked_arg": null,
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "verdict": "OVERFLOW_UNDETECTED",
+                    "call_chain": [
+                        "function_good"
+                    ]
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "2": {
+        "binary": "CWE-119_04278",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 2,
+        "sink_name": "memcpy",
+        "sink_group": "B",
+        "in_function": "recv",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            },
+            {
+                "arg_index": 3,
+                "role": "size",
+                "cwe_tags": []
+            }
+        ],
+        "symexec_time_seconds": 0.1657,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": true,
+                    "call_chains": [
+                        [
+                            "function_bad",
+                            "recv"
+                        ],
+                        [
+                            "function_good",
+                            "recv"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "source_fns": null,
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "recv"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "size",
+                "register": "rdx",
+                "influenced_by": [],
+                "concrete_hex": "0xb",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "recv"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE",
+                "joern_call_chain": [
+                    "recv"
+                ],
+                "symbolic_execution_call_chain": [
+                    "_start",
+                    "__libc_start_main",
+                    "main",
+                    "function_bad",
+                    "recv",
+                    "strlen",
+                    "recv"
+                ],
+                "sink_addr": "0x4011c2",
+                "witness": {
+                    "binary": "CWE-119_04278",
+                    "memcpy_call": {
+                        "fn": "memcpy",
+                        "buf": "0x7fffffffffeff42",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'memcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffeff42 against size=11.",
+                        "size": 11
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "syscall_read",
+                        "source_fns": null
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "approaches": {
+                        "sub_rsp_imm_vs_reg": {
+                            "fired": true,
+                            "classification": "declare",
+                            "insn": "sub rsp, 0x10",
+                            "alloc_ip": "0x4011d5",
+                            "evidence_quality": "SOUND",
+                            "insns0_fallback": false
+                        },
+                        "rdi_rsp_derivation": {
+                            "fired": false,
+                            "reason": "ledger_fallback demoted: matched interval has immediate sub rsp operand"
+                        },
+                        "lea_rdi_encoding": {
+                            "fired": false,
+                            "reason": "no lea rdi,[rbp-N] found in search window",
+                            "leas_found": [
+                                {
+                                    "rbp_offset": 14,
+                                    "address": "0x4011e0",
+                                    "insn": "lea rsi, [rbp - 0xe]"
+                                }
+                            ]
+                        },
+                        "frame_slot_adjacency": {
+                            "fired": false,
+                            "reason": "no_lea_matches_target_offset"
+                        },
+                        "frame_slot_adjacency_src": {
+                            "fired": false,
+                            "reason": "no_lea_matches_target_offset"
+                        },
+                        "retaddr_frame_boundary": {
+                            "fired": false,
+                            "reason": "rdi=0x7fffffffffeff42 is above or at retaddr location=0x7fffffffffeff38 \u2014 not a stack buffer below rbp"
+                        },
+                        "frame_prologue_sub": {
+                            "fired": false,
+                            "reason": "demoted: rdi > rbp \u2014 buffer declared in caller frame"
+                        },
+                        "padding_threshold": {
+                            "fired": false,
+                            "reason": "demoted: rdi > rbp \u2014 buffer in caller frame"
+                        },
+                        "canary_check": {
+                            "fired": true,
+                            "canary_changed": false,
+                            "canary_reachable": true,
+                            "canary_before": "0x402004",
+                            "canary_after": "0x402004",
+                            "verdict": "OVERFLOW_UNDETECTED",
+                            "evidence_quality": "HEURISTIC",
+                            "canary_verdict_consistent": null
+                        },
+                        "caller_frame_scan": {
+                            "fired": false,
+                            "reason": "slot_size_uncomputable",
+                            "caller_name": "function_bad",
+                            "caller_addr": "0x4011cd"
+                        }
+                    },
+                    "diagnostics": {
+                        "heuristic_buf_size_spread": null,
+                        "heuristic_spread_detail": {},
+                        "ledger_interval_width": 16,
+                        "canary_distance": -37
+                    },
+                    "operation_len": 11,
+                    "operation_len_approach": "rdx_register",
+                    "registers": {
+                        "rdi": 576460752303357762,
+                        "rsi": 4202500,
+                        "rdx": 11,
+                        "rbp": 576460752303357744
+                    },
+                    "overflow_witness": {
+                        "binary": "CWE-119_04278",
+                        "memcpy_call": {
+                            "fn": "memcpy",
+                            "buf": "0x7fffffffffeff42",
+                            "status": "SUCCESS (source-is-sink)",
+                            "note": "'memcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffeff42 against size=11.",
+                            "size": 11
+                        }
+                    },
+                    "call_chain": [
+                        "recv"
+                    ],
+                    "aggregated_verdict": {
+                        "final_verdict": "NO_VERDICT",
+                        "verdict_tier": 3,
+                        "verdict_tier_label": "HEURISTIC \u2014 no sound approach fired; see heuristic_advisory",
+                        "verdict_source": null,
+                        "verdict_assumption": null,
+                        "verdict_conflict": null,
+                        "heuristic_advisory": null,
+                        "canary_undetected": true,
+                        "canary_note": "canary_check fired but canary_changed=False \u2014 write may not have reached canary",
+                        "heuristic_strategies": null
+                    }
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "final_aggregation_verdict": {
+        "0": {
+            "sink_name": "recv",
+            "sink_group": "B",
+            "in_function": "function_bad",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "unknown",
+                    "cwe_tags": []
+                },
+                {
+                    "arg_index": 2,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 3,
+                    "role": "size",
+                    "cwe_tags": []
+                },
+                {
+                    "arg_index": 4,
+                    "role": "unknown",
+                    "cwe_tags": []
+                }
+            ],
+            "symexec_time_seconds": 0.0578,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "1": {
+            "sink_name": "recv",
+            "sink_group": "B",
+            "in_function": "function_good",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "unknown",
+                    "cwe_tags": []
+                },
+                {
+                    "arg_index": 2,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 3,
+                    "role": "size",
+                    "cwe_tags": []
+                },
+                {
+                    "arg_index": 4,
+                    "role": "unknown",
+                    "cwe_tags": []
+                }
+            ],
+            "symexec_time_seconds": 0.0839,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "2": {
+            "sink_name": "memcpy",
+            "sink_group": "B",
+            "in_function": "recv",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                },
+                {
+                    "arg_index": 3,
+                    "role": "size",
+                    "cwe_tags": []
+                }
+            ],
+            "symexec_time_seconds": 0.1657,
+            "verdicts": {
+                "final_verdict": "NO_VERDICT",
+                "verdict_tier": 3,
+                "verdict_tier_label": "HEURISTIC \u2014 no sound approach fired; see heuristic_advisory",
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": true,
+                "canary_note": "canary_check fired but canary_changed=False \u2014 write may not have reached canary",
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": 11,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        }
+    },
+    "joern_execution_time_ms": 0,
+    "query_name": "cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json",
+    "initial_count_findings": 3,
+    "status": "completed"
+}

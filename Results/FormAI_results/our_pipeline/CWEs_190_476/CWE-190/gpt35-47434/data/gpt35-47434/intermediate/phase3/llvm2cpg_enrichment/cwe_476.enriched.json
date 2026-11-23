@@ -1,0 +1,41 @@
+{
+  "binary": "gpt35-47434",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 940,
+  "query_logic_ms": 15,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [],
+  "timing": {
+    "docker_total_ms": 10832.345,
+    "cpg_load_ms": 940,
+    "query_logic_ms": 15,
+    "docker_jvm_overhead_ms": 9877.345
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10a0",
+    "free@plt": "0x10b0",
+    "puts@plt": "0x10c0",
+    "__stack_chk_fail@plt": "0x10d0",
+    "printf@plt": "0x10e0",
+    "malloc@plt": "0x10f0",
+    "realloc@plt": "0x1100",
+    "__isoc99_scanf@plt": "0x1110",
+    "_start": "0x1120",
+    "deregister_tm_clones": "0x1150",
+    "register_tm_clones": "0x1180",
+    "__do_global_dtors_aux": "0x11c0",
+    "frame_dummy": "0x1200",
+    "main": "0x1209",
+    "_fini": "0x1464"
+  }
+}

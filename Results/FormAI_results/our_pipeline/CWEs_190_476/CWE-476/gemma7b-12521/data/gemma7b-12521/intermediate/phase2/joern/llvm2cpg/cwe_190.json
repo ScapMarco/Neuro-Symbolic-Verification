@@ -1,0 +1,264 @@
+{
+  "binary": "gemma7b-12521",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 793,
+  "query_logic_ms": 71,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(size)",
+      "sink_id": 30064771087,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "function_10a0",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "function_10a0",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149699,
+                "label": "PARAM",
+                "code": "size",
+                "function": "function_10a0",
+                "is_external": false
+              },
+              {
+                "id": 68719476747,
+                "label": "IDENTIFIER",
+                "code": "size",
+                "function": "function_10a0",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_10a0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(40)",
+      "sink_id": 30064771131,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "generateMaze",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "generateMaze",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313232,
+                "label": "LITERAL",
+                "code": "40",
+                "function": "generateMaze",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "generateMaze"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(40)",
+      "sink_id": 30064771168,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "generateMaze",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "generateMaze",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313243,
+                "label": "LITERAL",
+                "code": "40",
+                "function": "generateMaze",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "generateMaze"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 3,
+      "sink_code": "malloc(40)",
+      "sink_id": 30064771182,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "generateMaze",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "generateMaze",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313245,
+                "label": "LITERAL",
+                "code": "40",
+                "function": "generateMaze",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "generateMaze"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 4,
+      "sink_code": "malloc(40)",
+      "sink_id": 30064771198,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "generateMaze",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "generateMaze",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313248,
+                "label": "LITERAL",
+                "code": "40",
+                "function": "generateMaze",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "generateMaze"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 5,
+      "sink_code": "malloc(40)",
+      "sink_id": 30064771214,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "generateMaze",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "generateMaze",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313251,
+                "label": "LITERAL",
+                "code": "40",
+                "function": "generateMaze",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "generateMaze"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 13906.962,
+    "cpg_load_ms": 793,
+    "query_logic_ms": 71,
+    "docker_jvm_overhead_ms": 13042.962
+  }
+}

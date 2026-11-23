@@ -1,0 +1,107 @@
+{
+  "binary": "CWE252_Unchecked_Return_Value__char_snprintf_18",
+  "query_name": "cwe_252",
+  "cpg_load_ms": 2606,
+  "query_logic_ms": 121,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-252",
+  "checker_description": "Unchecked Return Value",
+  "detection_method": "forward use-set expansion (fixpoint over _reachingDefOut) from a sink's assignment target, checking whether any reached node is a comparison operator; no assignment at all = discarded entirely",
+  "sinks_searched": "malloc, calloc, realloc, posix_memalign, mmap, read, write, pread, preadv, preadv2, pwritev, pwritev2, readv, writev, recv, send, dup, pipe, pipe2, readlink, readlinkat, getline, getdelim, fgets, fgetws, fread, feof, ftell, ftello, ftruncate, fputc, lockf, ftrylockfile, mkstemp, mkstemps, mkostemp, mkostemps, setuid, seteuid, setgid, setegid, setreuid, setregid, setresuid, setresgid, setrlimit, setsid, chroot, snprintf, vsnprintf, asprintf, vasprintf, scanf, sscanf, fscanf, vscanf, vfscanf, access, faccessat, chdir, fchdir, chown, fchown, fchownat, lchown, fchmodat, link, linkat, symlink, symlinkat, truncate, stat, gets, getrandom, getentropy, arc4random_uniform, system, fork, daemon, nice, prctl, pthread_mutex_lock, pthread_mutex_trylock, pthread_spin_lock, pthread_spin_trylock, pthread_cond_wait, pthread_cond_timedwait, atoi, atol, atoll, atof, strtol, strtoul, strtoll, strtoull, strtod, strtof, strtold, getsubopt, confstr, getdomainname, sethostname, sethostid, setdomainname, getgroups, rpmatch, revoke, posix_openpt, ttyname_r, wcrtomb",
+  "risky_helper_functions": [
+    "function_1140",
+    "function_1190"
+  ],
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/252.html",
+    "https://github.com/fkie-cad/cwe_checker (CWE252 config, glibc warn_unused_result symbols)"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-252",
+      "sink_type": "snprintf",
+      "sink_category": "format",
+      "sink_note": "Chars that would've been written; unchecked misses truncation",
+      "sink_ordinal": 1,
+      "sink_code": "snprintf(s, maxlen, format)",
+      "sink_id": 30064771091,
+      "sink_address": null,
+      "sink_method_full_name": "snprintf",
+      "in_function": "function_1140",
+      "verdict": "unchecked_not_compared",
+      "assigned_to": "tmp",
+      "forward_use_set_size": 5,
+      "checked_via": null
+    },
+    {
+      "cwe": "CWE-252",
+      "sink_type": "sscanf",
+      "sink_category": "scanf",
+      "sink_note": "EOF/short count on failure",
+      "sink_ordinal": 1,
+      "sink_code": "sscanf(s, format)",
+      "sink_id": 30064771100,
+      "sink_address": null,
+      "sink_method_full_name": "sscanf",
+      "in_function": "function_1190",
+      "verdict": "unchecked_not_compared",
+      "assigned_to": "tmp",
+      "forward_use_set_size": 5,
+      "checked_via": null
+    },
+    {
+      "cwe": "CWE-252",
+      "sink_type": "sscanf",
+      "sink_category": "scanf",
+      "sink_note": "EOF/short count on failure",
+      "sink_ordinal": 1,
+      "sink_code": "sscanf(tmp14, %02x, stack_var_-28)",
+      "sink_id": 30064771325,
+      "sink_address": null,
+      "sink_method_full_name": "sscanf",
+      "in_function": "decodeHexChars",
+      "verdict": "unchecked_not_compared",
+      "assigned_to": "tmp3",
+      "forward_use_set_size": 3,
+      "checked_via": null
+    },
+    {
+      "cwe": "CWE-252",
+      "sink_type": "snprintf",
+      "sink_category": "format",
+      "sink_note": "Chars that would've been written; unchecked misses truncation",
+      "sink_ordinal": 1,
+      "sink_code": "snprintf((i8*)stack_var_-120, 93, %s\n, string)",
+      "sink_id": 30064771521,
+      "sink_address": null,
+      "sink_method_full_name": "snprintf",
+      "in_function": "CWE252_Unchecked_Return_Value__char_snprintf_18_bad",
+      "verdict": "unchecked_not_compared",
+      "assigned_to": "tmp1",
+      "forward_use_set_size": 3,
+      "checked_via": null
+    },
+    {
+      "cwe": "CWE-252",
+      "sink_type": "snprintf",
+      "sink_category": "format",
+      "sink_note": "Chars that would've been written; unchecked misses truncation",
+      "sink_ordinal": 1,
+      "sink_code": "snprintf((i8*)stack_var_-120, 93, %s\n, string)",
+      "sink_id": 30064771539,
+      "sink_address": null,
+      "sink_method_full_name": "snprintf",
+      "in_function": "good1",
+      "verdict": "checked",
+      "assigned_to": "tmp1",
+      "forward_use_set_size": 11,
+      "checked_via": "tmp2 == false"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 23927.895,
+    "cpg_load_ms": 2606,
+    "query_logic_ms": 121,
+    "docker_jvm_overhead_ms": 21200.895
+  }
+}

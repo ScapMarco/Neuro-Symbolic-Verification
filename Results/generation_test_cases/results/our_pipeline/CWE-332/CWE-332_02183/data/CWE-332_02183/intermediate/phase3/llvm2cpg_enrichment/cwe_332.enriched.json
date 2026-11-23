@@ -1,0 +1,66 @@
+{
+  "binary": "CWE-332_02183",
+  "query_name": "cwe_332",
+  "cpg_load_ms": 1088,
+  "query_logic_ms": 16,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-332",
+  "checker_description": "Insufficient Entropy in PRNG (rand() called without a preceding srand())",
+  "detection_method": "per-function call-id-sort scan: a rand() call is flagged if no srand() call at a lower node id precedes it in the same function; no taint tracking, no CFG traversal",
+  "sinks_searched": "rand, srand",
+  "valid_pairs_reference": [
+    [
+      "srand",
+      "rand"
+    ]
+  ],
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_332/index.html",
+    "https://cwe.mitre.org/data/definitions/332.html"
+  ],
+  "findings": [
+    {
+      "finding_type": "rand_without_srand",
+      "in_function": "function_bad",
+      "sink_type": "rand",
+      "sink_code": "rand()",
+      "sink_id": 30064771132,
+      "sink_ordinal": 1,
+      "call_sequence": [
+        "rand"
+      ],
+      "matched_pair": null,
+      "cwe_tags": [
+        "CWE-332"
+      ],
+      "note": "rand() called with no preceding srand() call in this function; PRNG uses a fixed default seed, producing a predictable/repeatable sequence across runs",
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11c0"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16547.231,
+    "cpg_load_ms": 1088,
+    "query_logic_ms": 16,
+    "docker_jvm_overhead_ms": 15443.231
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1060",
+    "printf@plt": "0x1070",
+    "srand@plt": "0x1080",
+    "rand@plt": "0x1090",
+    "_start": "0x10a0",
+    "deregister_tm_clones": "0x10d0",
+    "register_tm_clones": "0x1100",
+    "__do_global_dtors_aux": "0x1140",
+    "frame_dummy": "0x1180",
+    "sink_function": "0x1189",
+    "function_bad": "0x11b4",
+    "function_good": "0x11d5",
+    "main": "0x1200",
+    "_fini": "0x1224"
+  }
+}

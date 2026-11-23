@@ -1,0 +1,411 @@
+[PIPELINE] START
+
+[#] Phase 1: Binary Transformation (Lifting, IRs, and CPGs)
+
+
+[*] Stage 0: RetDec
+Running phase: Unpacking ( 0.05s )
+No matching plugins found for 'GCC 13.3.0'
+No matching plugins found for 'GCC 4.7.0'
+Running phase: Initialization ( 0.05s )
+Running phase: Providers initialization ( 0.06s )
+Running phase: Input binary to LLVM IR decoding ( 0.08s )
+Running phase: LLVM ( 0.08s )
+Running phase: x86 address spaces optimization ( 0.08s )
+Running phase: x87 fpu register analysis ( 0.08s )
+Running phase: Main function identification optimization ( 0.08s )
+Running phase: Libgcc idioms optimization ( 0.08s )
+Running phase: LLVM instruction optimization ( 0.08s )
+Running phase: Conditional branch optimization ( 0.08s )
+Running phase: Syscalls optimization ( 0.08s )
+Running phase: Stack optimization ( 0.08s )
+Running phase: Constants optimization ( 0.08s )
+Running phase: Function parameters and returns optimization ( 0.08s )
+Running phase: LLVM instruction optimization using RDA ( 0.08s )
+Running phase: LLVM instruction optimization ( 0.08s )
+Running phase: Simple types recovery optimization ( 0.08s )
+Running phase: Disassembly generation ( 0.08s )
+Running phase: Assembly mapping instruction removal ( 0.08s )
+Running phase: C++ class hierarchy optimization ( 0.08s )
+Running phase: Selected functions optimization ( 0.08s )
+Running phase: Unreachable functions optimization ( 0.08s )
+Running phase: LLVM instruction optimization ( 0.08s )
+Running phase: Make all registers local ( 0.08s )
+Running phase: Value protection optimization ( 0.08s )
+Running phase: LLVM ( 0.08s )
+Running phase: LLVM instruction optimization ( 0.09s )
+Running phase: Simple types recovery optimization ( 0.09s )
+Running phase: Stack pointer operations optimization ( 0.09s )
+Running phase: Instruction idioms optimization ( 0.09s )
+Running phase: LLVM ( 0.09s )
+Running phase: LLVM instruction optimization ( 0.09s )
+Running phase: Instruction idioms optimization ( 0.09s )
+Running phase: Phi removal ( 0.09s )
+Running phase: LLVM ( 0.09s )
+Running phase: Value protection optimization ( 0.09s )
+Running phase: Generate the current LLVM IR ( 0.09s )
+Running phase: Generate the current bitcode ( 0.09s )
+Running phase: LLVM IR -> HLL ( 0.09s )
+Running phase: initialization ( 0.09s )
+ -> loading the input config ( 0.09s )
+ -> creating the used HLL writer [c] ( 0.09s )
+ -> creating the used alias analysis [simple] ( 0.09s )
+ -> creating the used call info obtainer [optim] ( 0.09s )
+ -> creating the used evaluator of arithmetical expressions [c] ( 0.09s )
+ -> creating the used variable names generator [fruit] ( 0.09s )
+ -> creating the used variable renamer [readable] ( 0.09s )
+ -> creating the used semantics [libc,gcc-general,win-api] ( 0.09s )
+Running phase: conversion of LLVM IR into BIR ( 0.09s )
+ -> converting global variables ( 0.09s )
+ -> converting function _init ( 0.09s )
+ -> converting function function_1040 ( 0.09s )
+ -> converting function function_1050 ( 0.09s )
+ -> converting function _start ( 0.09s )
+ -> converting function deregister_tm_clones ( 0.09s )
+ -> converting function register_tm_clones ( 0.09s )
+ -> converting function __do_global_dtors_aux ( 0.09s )
+ -> converting function frame_dummy ( 0.09s )
+ -> converting function recv_function ( 0.09s )
+ -> converting function function_bad ( 0.09s )
+ -> converting function function_good ( 0.09s )
+ -> converting function main ( 0.09s )
+ -> converting function _fini ( 0.09s )
+Running phase: removing functions from standard libraries ( 0.09s )
+Running phase: removing code that is not reachable in a CFG ( 0.09s )
+Running phase: signed/unsigned types fixing ( 0.09s )
+Running phase: converting LLVM intrinsic functions to standard functions ( 0.09s )
+Running phase: obtaining debug information ( 0.09s )
+Running phase: alias analysis [simple] ( 0.09s )
+Running phase: optimizations ( 0.09s )
+ -> running GotoStmtOptimizer ( 0.09s )
+ -> running RemoveUselessCastsOptimizer ( 0.09s )
+ -> running UnusedGlobalVarOptimizer ( 0.09s )
+ -> running DeadLocalAssignOptimizer ( 0.09s )
+ -> running SimpleCopyPropagationOptimizer ( 0.09s )
+ -> running CopyPropagationOptimizer ( 0.09s )
+ -> running SimplifyArithmExprOptimizer ( 0.09s )
+ -> running IfStructureOptimizer ( 0.09s )
+ -> running LoopLastContinueOptimizer ( 0.09s )
+ -> running PreWhileTrueLoopConvOptimizer ( 0.09s )
+ -> running WhileTrueToForLoopOptimizer ( 0.09s )
+ -> running WhileTrueToWhileCondOptimizer ( 0.09s )
+ -> running IfBeforeLoopOptimizer ( 0.09s )
+ -> running LLVMIntrinsicsOptimizer ( 0.09s )
+ -> running VoidReturnOptimizer ( 0.09s )
+ -> running BreakContinueReturnOptimizer ( 0.09s )
+ -> running BitShiftOptimizer ( 0.09s )
+ -> running DerefAddressOptimizer ( 0.09s )
+ -> running EmptyArrayToStringOptimizer ( 0.09s )
+ -> running BitOpToLogOpOptimizer ( 0.09s )
+ -> running SimplifyArithmExprOptimizer ( 0.09s )
+ -> running UnusedGlobalVarOptimizer ( 0.09s )
+ -> running DeadLocalAssignOptimizer ( 0.09s )
+ -> running SimpleCopyPropagationOptimizer ( 0.09s )
+ -> running CopyPropagationOptimizer ( 0.09s )
+ -> running SelfAssignOptimizer ( 0.09s )
+ -> running VarDefForLoopOptimizer ( 0.09s )
+ -> running VarDefStmtOptimizer ( 0.09s )
+ -> running EmptyStmtOptimizer ( 0.09s )
+ -> running GotoStmtOptimizer ( 0.09s )
+ -> running SimplifyArithmExprOptimizer ( 0.09s )
+ -> running DeadCodeOptimizer ( 0.09s )
+ -> running DerefToArrayIndexOptimizer ( 0.09s )
+ -> running IfToSwitchOptimizer ( 0.09s )
+ -> running CCastOptimizer ( 0.09s )
+ -> running CArrayArgOptimizer ( 0.09s )
+Running phase: variable renaming [readable] ( 0.09s )
+Running phase: converting constants to symbolic names ( 0.09s )
+Running phase: module validation ( 0.09s )
+ -> running BreakOutsideLoopValidator ( 0.09s )
+ -> running NoGlobalVarDefValidator ( 0.09s )
+ -> running ReturnValidator ( 0.09s )
+Running phase: emission of the target code [c] ( 0.09s )
+Running phase: finalization ( 0.09s )
+Running phase: cleanup ( 0.09s )
+
+[*] Stage 1.1: CPG Generation (LLVM2CPG)
+[2026-11-12 15:12:19.234] [llvm2cpg] [info] More details: /tmp/llvm2cpg-e6feba.log
+[2026-11-12 15:12:19.234] [llvm2cpg] [info] Loading /input/CWE-119_04216.bc
+[2026-11-12 15:12:19.235] [llvm2cpg] [warning] There is no debug information. Recompile your code with '-g'.
+[2026-11-12 15:12:19.236] [llvm2cpg] [info] Start type deduplication
+[2026-11-12 15:12:19.236] [llvm2cpg] [info] Finish type deduplication
+[2026-11-12 15:12:19.236] [llvm2cpg] [info] Emitting CPG 1/1
+[2026-11-12 15:12:19.236] [llvm2cpg] [info] Serializing CPG
+[2026-11-12 15:12:19.237] [llvm2cpg] [info] Saving CPG on disk
+[2026-11-12 15:12:19.238] [llvm2cpg] [info] CPG is successfully saved on disk: /output/cpg_CWE-119_04216_llvm2cpg.bin.zip
+[2026-11-12 15:12:19.238] [llvm2cpg] [info] Shutting down
+
+[*] Stage 1.9: Assembly Extraction (objdump)
+[*] Rich symbol map created: 14 functions with assembly.
+
+[+] Phase 1 complete. Artifacts in: /home/marcos/Projects/Neuro-Symbolic-Verification/Results/generation_test_cases/results_buffer_overflow/our_pipeline/CWE-119/CWE-119_04216/data/CWE-119_04216/intermediate/phase1
+
+[#] Phase 2: Static Analysis over Phase 1 results
+
+
+[*] Stage 2.1: Running Joern queries on LLVM-based CPG
+Joern Engine | Query: cwe_119_120_121_125_126_787_buffer_overflow_taint | Target: CWE-119_04216
+Total sink sites: 2
+Target Binary   : CWE-119_04216
+Applied Query   : cwe_119_120_121_125_126_787_buffer_overflow_taint
+Joern Engine | Query: cwe_119_120_121_125_126_787_buffer_overflow_taint_fast_checker | Target: CWE-119_04216
+Total sink sites: 2
+Target Binary   : CWE-119_04216
+Applied Query   : cwe_119_120_121_125_126_787_buffer_overflow_taint_fast_checker
+
+[+] Phase 2 complete. Findings in: /home/marcos/Projects/Neuro-Symbolic-Verification/Results/generation_test_cases/results_buffer_overflow/our_pipeline/CWE-119/CWE-119_04216/data/CWE-119_04216/intermediate/phase2
+
+[#] Phase 3: Merging and Improving Results
+
+[*] Stage 3.1.1: Healing Symbols for CWE-119_04216
+[*] Stage 3.1.2: Injecting IR Context from CWE-119_04216.ll
+
+[+] Phase 3 complete. Merged data in: /home/marcos/Projects/Neuro-Symbolic-Verification/Results/generation_test_cases/results_buffer_overflow/our_pipeline/CWE-119/CWE-119_04216/data/CWE-119_04216/intermediate/phase3
+
+[#] Phase 4: Testing and Verification Execution
+
+
+[*] Stage 4.1: Testing over LLVM2CPG blueprints
+ [*] Binary loaded.
+ [*] Loader base : 0x400000
+ [*] Project loader PLT object: {'__cxa_finalize': 4198464, 'recv': 4198480}
+ [*] Entry point : 0x401060
+  [cfg] Running CFGFast for function boundary analysis...
+[33mWARNING[0m  | 2026-11-12 16:12:32,082 | [33mangr.analyses.cfg.cfg_fast[0m | [33mYou cannot enable "force_smart_scan" and "force_complete_scan" at the same time. I am disabling "force_complete_scan".[0m
+  [cfg] CFGFast complete — 27 functions loaded
+  [cfg] CFGEmulated skipped (RUN_CFG_EMULATED=false)
+  [hooks] Source hooks installed: ['recv@0x401050']
+  [hooks] Not in PLT (skipped): ['read', 'recvfrom', 'fread', 'fgets', 'gets', 'scanf', 'fscanf', 'sscanf', 'ntohl', 'ntohs']
+[*] Executing verification for query: (cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json) with 1 findings...
+
+[EXECUTOR] Binary: CWE-119_04216 | CPG: llvm2cpg | argc_min: None
+[EXECUTOR] Joern Static Analysis Time: 0 ms
+[EXECUTOR] Total findings to verify: 1
+
+[EXECUTOR] ---- Finding 0 ----
+  sink_type    : recv (group=B, ordinal=1)
+  in_function  : recv_function
+  fn_addr      : 0x1149
+  ir_sink_addr : 0x1173
+  args count   : 4
+    arg[1] role=unknown tainted=True chains=2
+      chain: ['function_good', 'recv_function']
+      chain: ['function_bad', 'recv_function']
+      PARAM: function=recv_function param_order=1 code=arg1 is_external=False
+      PARAM: function=recv_function param_order=1 code=arg1 is_external=False
+    arg[2] role=dst tainted=False chains=2
+      chain: ['function_good', 'recv_function']
+      chain: ['function_bad', 'recv_function']
+    arg[3] role=size tainted=True chains=2
+      chain: ['function_good', 'recv_function']
+      chain: ['function_bad', 'recv_function']
+      PARAM: function=recv_function param_order=3 code=arg3 is_external=False
+      PARAM: function=recv_function param_order=3 code=arg3 is_external=False
+    arg[4] role=unknown tainted=True chains=2
+      chain: ['function_good', 'recv_function']
+      chain: ['function_bad', 'recv_function']
+      PARAM: function=recv_function param_order=4 code=arg4 is_external=False
+      PARAM: function=recv_function param_order=4 code=arg4 is_external=False
+
+[FWD] ── CHAIN 1/2 ──────────────────────────
+
+[FWD] PHASE 0: BUILDING FORWARD CONTEXT (chain_index=0)
+  sink          : recv (group=B, ordinal=1)
+  in_function   : recv_function @ 0x1149
+  ir_sink_addr  : 0x1173
+  argc_min      : None
+  call chain    : ['function_good', 'recv_function']
+  entry fn      : function_good
+  [argv-map] Could not determine argv index — defaulting to argv[1]
+  payload argv  : argv[1]
+  argc_concrete : 2
+[!] Warning: Address mismatch for 'recv_function': symbol=0x401149 blueprint=0x404425
+[!] Warning: Address mismatch for 'recv': symbol=0x500008 blueprint=0x404467
+     [forensic] Sink Aliases for 'recv': ['0x500008', '0x401050']
+     [forensic] Function recv found in KB: 0x401149-0x40117a (Size: 49)
+       [+] Match! 0x401173 targets alias 0x401050
+     [forensic] Success: Selected call #1 at 0x401173 (Out of 1 options)
+  [alias] 'recv' → PLT match 'recv' @ 0x401050
+  sink PLT addr  : 0x401050
+  entry fn 'function_good' kept as first waypoint (not main)
+  [wp-resolve] function_good via symbol: 0x4011af
+  [wp-resolve] recv_function via symbol: 0x401149
+[!] Warning: Address mismatch for 'function_good': symbol=0x4011af blueprint=0x404425
+  entry_fn_addr  : 0x4011af
+  [!] source-is-sink: 'recv' is a registered source hook
+      witness will be extracted from call-site registers in Phase 3
+
+  waypoints:
+    [function_good] : 0x4011af
+    [recv_function] : 0x401149
+  sink call site : 0x401173
+
+[FWD] PHASE 1: BUILDING ENTRY STATE
+  non-argv binary — no symbolic argv slots created
+  external_entry   : tmp
+  entry_state addr : 0x401060
+  argv slots       : 1
+
+[FWD] PHASE 2: FORWARD EXPLORATION
+  waypoints      : ['0x4011af', '0x401149']
+  sink call site : 0x401173
+  sink PLT       : 0x401050
+  max_steps      : 5000
+  starting exploration...
+
+  [pre-explore] active=1
+  [SINK] At PLT 0x401050 but waypoints incomplete (visited=0b0, expected=0b11) — skipping
+  [hook:recv] FIRED — fd=0 buf=0x7fffffffffeff36 size_concrete=15 sym=<BV120 src_recv_300_120>
+  [WP] function_good @ 0x4011af (state a4d0)
+  [WP] recv_function @ 0x401149 (state aa70)
+  [SINK] HIT at PLT 0x401050 with all waypoints satisfied
+  [STEP] active=0 dead=0
+  unconstrained : 0
+
+  found     : 1
+  active    : 0
+  deadended : 0
+
+[FWD] PHASE 3: RESULT EXTRACTION
+  [probe] dst_ptr=0x0 rbp=0x7fffffffffeff20 buf_size=576460752303357720
+  recv_0 (recv) = ''
+  [flow] Analyzing sink argument flow for 'recv'
+    [dst] rsi | joern_meta={'joern_is_tainted': False, 'external_entry': None, 'dst_kind': 'stack', 'is_inter_proc': True, 'call_chains': [['function_good', 'recv_function'], ['function_bad', 'recv_function']]}
+    [size] rdx = 0xa | influenced_by: [] | joern_meta={'joern_is_tainted': True, 'external_entry': 'tmp2', 'call_chains': [['function_good', 'recv_function'], ['function_bad', 'recv_function']]}
+
+[FWD] COMPLETE — verdict: REACHABLE
+
+[FWD] PHASE B: OVERFLOW EXPLORATION
+  [sink-policy] WARNING: 'recv' not in registry — using default (check_bounds=False)
+  [phase-b] sink        : recv
+  [phase-b] dst_ptr     : 0x0
+  [phase-b] rbp         : 0x7fffffffffeff20
+  [src-case] entered _handle_symbolic_source_case
+  [src-case] has_canary  : False
+  [src-case] dst_ptr     : 0x0
+  [src-case] rbp         : 0x7fffffffffeff20
+  [src-case] canary_addr : 0x7fffffffffeff18
+  [src-case] buf_size    : 576460752303357728
+  [src-case] external_entry : tmp
+  [src-case] matched source : recv
+  [src-case] sym_bv present : True
+  [src-case] sym_bytes      : 15
+  [src-case] sym_kind : buffer
+  [src-case] check_bounds : False
+  [src-case] is_fmt       : False
+  [src-case] buf_size=576460752303357728 > sym_bytes=15 — overflow impossible
+  [normalize] case=B mode=unbounded buf_size=576460752303357728 sym_bytes=None source_fn=recv sym_kind=buffer operation_len=None verdict=OVERFLOW_NOT_TRIGGERED
+
+[FWD] PHASE B: OVERFLOW RESULT EXTRACTION
+
+  approach                       fired    classification   buf_size     margin   verdict
+  -------------------------------------------------------------------------------------
+  symbolic_satisfiability        True     -                576460752303357728 -        OVERFLOW_NOT_TRIGGERED
+  -------------------------------------------------------------------------------------
+  operation_len=None via unknown capped=None null_isolated=None
+  registers: rdi=0x0 rsi=0x7fffffffffeff36 rdx=10 rbp=0x7fffffffffeff20
+  recv_0 (recv) = ''
+[PHASE_B] symbolic_satisfiability: verdict=OVERFLOW_NOT_TRIGGERED buf_size=576460752303357728
+
+[FWD] ── CHAIN 2/2 ──────────────────────────
+
+[FWD] PHASE 0: BUILDING FORWARD CONTEXT (chain_index=1)
+  sink          : recv (group=B, ordinal=1)
+  in_function   : recv_function @ 0x1149
+  ir_sink_addr  : 0x1173
+  argc_min      : None
+  call chain    : ['function_bad', 'recv_function']
+  entry fn      : function_bad
+  [argv-map] Could not determine argv index — defaulting to argv[1]
+  payload argv  : argv[1]
+  argc_concrete : 2
+[!] Warning: Address mismatch for 'recv_function': symbol=0x401149 blueprint=0x404425
+[!] Warning: Address mismatch for 'recv': symbol=0x500008 blueprint=0x404467
+     [forensic] Sink Aliases for 'recv': ['0x500008', '0x401050']
+     [forensic] Function recv found in KB: 0x401149-0x40117a (Size: 49)
+       [+] Match! 0x401173 targets alias 0x401050
+     [forensic] Success: Selected call #1 at 0x401173 (Out of 1 options)
+  [alias] 'recv' → PLT match 'recv' @ 0x401050
+  sink PLT addr  : 0x401050
+  entry fn 'function_bad' kept as first waypoint (not main)
+  [wp-resolve] function_bad via symbol: 0x40117a
+  [wp-resolve] recv_function via symbol: 0x401149
+[!] Warning: Address mismatch for 'function_bad': symbol=0x40117a blueprint=0x404425
+  entry_fn_addr  : 0x40117a
+  [!] source-is-sink: 'recv' is a registered source hook
+      witness will be extracted from call-site registers in Phase 3
+
+  waypoints:
+    [function_bad] : 0x40117a
+    [recv_function] : 0x401149
+  sink call site : 0x401173
+
+[FWD] PHASE 1: BUILDING ENTRY STATE
+  non-argv binary — no symbolic argv slots created
+  external_entry   : tmp
+  entry_state addr : 0x401060
+  argv slots       : 1
+
+[FWD] PHASE 2: FORWARD EXPLORATION
+  waypoints      : ['0x40117a', '0x401149']
+  sink call site : 0x401173
+  sink PLT       : 0x401050
+  max_steps      : 5000
+  starting exploration...
+
+  [pre-explore] active=1
+  [WP] function_bad @ 0x40117a (state e950)
+  [WP] recv_function @ 0x401149 (state f5e0)
+  [SINK] HIT at PLT 0x401050 with all waypoints satisfied
+  [STEP] active=0 dead=0
+  unconstrained : 0
+
+  found     : 1
+  active    : 0
+  deadended : 0
+
+[FWD] PHASE 3: RESULT EXTRACTION
+  [probe] dst_ptr=0x0 rbp=0x7fffffffffeff20 buf_size=576460752303357720
+  [witness] no OFFICIAL_INPUT_SOURCES — extracting call-site registers
+  recv_call — buf=0x7fffffffffeff36 size=15 fd=0
+  [flow] Analyzing sink argument flow for 'recv'
+    [dst] rsi | joern_meta={'joern_is_tainted': False, 'external_entry': None, 'dst_kind': 'stack', 'is_inter_proc': True, 'call_chains': [['function_good', 'recv_function'], ['function_bad', 'recv_function']]}
+    [size] rdx = 0xf | influenced_by: [] | joern_meta={'joern_is_tainted': True, 'external_entry': 'tmp2', 'call_chains': [['function_good', 'recv_function'], ['function_bad', 'recv_function']]}
+
+[FWD] COMPLETE — verdict: REACHABLE
+
+[FWD] PHASE B: OVERFLOW EXPLORATION
+  [sink-policy] WARNING: 'recv' not in registry — using default (check_bounds=False)
+  [phase-b] sink        : recv
+  [phase-b] dst_ptr     : 0x0
+  [phase-b] rbp         : 0x7fffffffffeff20
+  [phase-b] dst_region  : heap
+  [phase-b] heap buffer — not yet implemented
+
+[FWD] PHASE B: OVERFLOW RESULT EXTRACTION
+  phase-b returned no result — analysis incomplete
+
+  [RESULT] Finding 0 chain 1 verdict: REACHABLE | chain: ['function_good', 'recv_function']
+  [+] VULNERABILITY REACHABLE — concrete witness found:
+      binary: CWE-119_04216
+      recv_0: {'fn': 'recv', 'ascii': '', 'hex': '000000000000000000000000000000', 'int': 0, 'status': 'SUCCESS'}
+  [PHASE_B] operation_len=None via unknown
+  [PHASE_B] symbolic_satisfiability        verdict=OVERFLOW_NOT_TRIGGERED buf_size=576460752303357728
+
+  [RESULT] Finding 0 chain 2 verdict: REACHABLE | chain: ['function_bad', 'recv_function']
+  [+] REACHABLE (source-is-sink) — call site reached:
+      fn   : recv
+      buf  : 0x7fffffffffeff36
+      size : 15
+      fd   : 0
+      note : 'recv' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffeff36 against size=15.
+  [PHASE_B] operation_len=None via None
+  [TIME] Symbolic execution for Finding 0 took 0.2294s
+Results for cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json saved to: verification_results_cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json
+
+[*] Stage 4.2: Reporting 1 presence-only checker result(s) (no angr verification)
+    [-] cwe_119_120_121_125_126_787_buffer_overflow_taint_fast_checker: 1 finding(s), passed through unverified
+
+[+] Phase 4 complete. Final Proofs in: /home/marcos/Projects/Neuro-Symbolic-Verification/Results/generation_test_cases/results_buffer_overflow/our_pipeline/CWE-119/CWE-119_04216/data/CWE-119_04216/intermediate/phase4
+[PIPELINE] END -> True
+[TIME] 13.64s

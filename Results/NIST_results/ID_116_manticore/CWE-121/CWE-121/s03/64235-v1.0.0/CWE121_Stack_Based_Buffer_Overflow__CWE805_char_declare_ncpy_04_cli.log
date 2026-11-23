@@ -1,0 +1,17 @@
+rm -r build
+mkdir -p build/testcasesupport/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcasesupport/io.c  -o build/testcasesupport/io.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s03/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncpy_04.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncpy_04.o
+gcc -I src/testcasesupport -DINCLUDEMAIN build/testcasesupport/io.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s03/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncpy_04.o  -o build/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncpy_04
+--- Binary built: /work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncpy_04 ---
+/work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncpy_04: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=01a07606e52dc7ab1c0c6a3c5514a5ab1bbdf866, for GNU/Linux 3.2.0, not stripped
+2026-07-11 21:42:02,695: [23] m.n.manticore:[34mINFO:[0m Loading program /work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncpy_04
+2026-07-11 21:42:02,994: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb2866:	66 0f c6 c3 02	shufpd	xmm0, xmm3, 2
+2026-07-11 21:42:03,141: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb31a4:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 21:42:03,174: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 21:42:03,457: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb661e:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 21:42:03,587: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 21:42:15,633: [23] m.c.manticore:[34mINFO:[0m Generated testcase No. 0 - Program finished with exit status: 0
+2026-07-11 21:42:15,701: [23] m.c.manticore:[34mINFO:[0m Results in /results/mcore_hj2nd7er
+2026-07-11 21:42:15,701: [23] m.c.manticore:[34mINFO:[0m Total time: 12.932030200958252

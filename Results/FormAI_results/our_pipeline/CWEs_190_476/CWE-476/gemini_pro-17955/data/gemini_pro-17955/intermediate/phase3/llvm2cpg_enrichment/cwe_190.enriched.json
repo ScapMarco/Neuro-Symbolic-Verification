@@ -1,0 +1,1001 @@
+{
+  "binary": "gemini_pro-17955",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 959,
+  "query_logic_ms": 279,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp30)",
+      "sink_id": 30064771316,
+      "sink_method_full_name": "malloc",
+      "in_function": "ebook_load_from_file",
+      "pattern_match": false,
+      "assembly_function_address": "0x13eb",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1585",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "ebook_load_from_file",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 68719476907,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476914,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476944,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771301,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771300,
+                "label": "CALL",
+                "code": "strlen((i8*)stack_var_-1032)",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476943,
+                "label": "IDENTIFIER",
+                "code": "tmp24",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476946,
+                "label": "IDENTIFIER",
+                "code": "tmp24",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771303,
+                "label": "CALL",
+                "code": "(i64)tmp24",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476945,
+                "label": "IDENTIFIER",
+                "code": "tmp25",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476948,
+                "label": "IDENTIFIER",
+                "code": "tmp25",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771305,
+                "label": "CALL",
+                "code": "tmp25 + 1",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp26",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476957,
+                "label": "IDENTIFIER",
+                "code": "tmp26",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771314,
+                "label": "CALL",
+                "code": "(i32)tmp26",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476956,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476959,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476999,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719477005,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476944,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771301,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771300,
+                "label": "CALL",
+                "code": "strlen((i8*)stack_var_-1032)",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476943,
+                "label": "IDENTIFIER",
+                "code": "tmp24",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476946,
+                "label": "IDENTIFIER",
+                "code": "tmp24",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771303,
+                "label": "CALL",
+                "code": "(i64)tmp24",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476945,
+                "label": "IDENTIFIER",
+                "code": "tmp25",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476948,
+                "label": "IDENTIFIER",
+                "code": "tmp25",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771305,
+                "label": "CALL",
+                "code": "tmp25 + 1",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp26",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476957,
+                "label": "IDENTIFIER",
+                "code": "tmp26",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771314,
+                "label": "CALL",
+                "code": "(i32)tmp26",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476956,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476959,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476999,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719477005,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476944,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771301,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771300,
+                "label": "CALL",
+                "code": "strlen((i8*)stack_var_-1032)",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476943,
+                "label": "IDENTIFIER",
+                "code": "tmp24",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476946,
+                "label": "IDENTIFIER",
+                "code": "tmp24",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771303,
+                "label": "CALL",
+                "code": "(i64)tmp24",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476945,
+                "label": "IDENTIFIER",
+                "code": "tmp25",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476948,
+                "label": "IDENTIFIER",
+                "code": "tmp25",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771305,
+                "label": "CALL",
+                "code": "tmp25 + 1",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp26",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476957,
+                "label": "IDENTIFIER",
+                "code": "tmp26",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771314,
+                "label": "CALL",
+                "code": "(i32)tmp26",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476956,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476959,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476907,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476914,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476944,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771301,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-1032",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771300,
+                "label": "CALL",
+                "code": "strlen((i8*)stack_var_-1032)",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476943,
+                "label": "IDENTIFIER",
+                "code": "tmp24",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476946,
+                "label": "IDENTIFIER",
+                "code": "tmp24",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771303,
+                "label": "CALL",
+                "code": "(i64)tmp24",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476945,
+                "label": "IDENTIFIER",
+                "code": "tmp25",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476948,
+                "label": "IDENTIFIER",
+                "code": "tmp25",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771305,
+                "label": "CALL",
+                "code": "tmp25 + 1",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp26",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476957,
+                "label": "IDENTIFIER",
+                "code": "tmp26",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771314,
+                "label": "CALL",
+                "code": "(i32)tmp26",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476956,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476959,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "ebook_load_from_file"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "realloc",
+      "sink_ordinal": 1,
+      "sink_code": "realloc(stack_var_-1032, tmp20)",
+      "sink_id": 30064771289,
+      "sink_method_full_name": "realloc",
+      "in_function": "ebook_load_from_file",
+      "pattern_match": true,
+      "assembly_function_address": "0x13eb",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x14f3",
+      "args": [
+        {
+          "arg_index": 2,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771287,
+              "operator_code": "tmp18 * 16",
+              "operands_tainted": false
+            },
+            {
+              "operator_id": 30064771296,
+              "operator_code": "*tmp16 * 2",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "ebook_load_from_file",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 30064771307,
+                "label": "CALL",
+                "code": "*tmp14",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771324,
+                "label": "CALL",
+                "code": "*tmp14",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771343,
+                "label": "CALL",
+                "code": "*tmp14",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771365,
+                "label": "CALL",
+                "code": "*tmp14",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771366,
+                "label": "CALL",
+                "code": "*tmp14 + 1",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719477000,
+                "label": "IDENTIFIER",
+                "code": "tmp44",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719477002,
+                "label": "IDENTIFIER",
+                "code": "tmp44",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771368,
+                "label": "CALL",
+                "code": "*tmp14",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771284,
+                "label": "CALL",
+                "code": "*tmp14",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476929,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476931,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771287,
+                "label": "CALL",
+                "code": "tmp18 * 16",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476930,
+                "label": "IDENTIFIER",
+                "code": "tmp20",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp20",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 30064771295,
+                "label": "CALL",
+                "code": "*tmp16",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771296,
+                "label": "CALL",
+                "code": "*tmp16 * 2",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp23",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476941,
+                "label": "IDENTIFIER",
+                "code": "tmp23",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771298,
+                "label": "CALL",
+                "code": "*tmp16",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*tmp16",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476925,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476929,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476931,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771287,
+                "label": "CALL",
+                "code": "tmp18 * 16",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476930,
+                "label": "IDENTIFIER",
+                "code": "tmp20",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp20",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 30064771307,
+                "label": "CALL",
+                "code": "*tmp14",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771324,
+                "label": "CALL",
+                "code": "*tmp14",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771365,
+                "label": "CALL",
+                "code": "*tmp14",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771366,
+                "label": "CALL",
+                "code": "*tmp14 + 1",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719477000,
+                "label": "IDENTIFIER",
+                "code": "tmp44",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719477002,
+                "label": "IDENTIFIER",
+                "code": "tmp44",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771368,
+                "label": "CALL",
+                "code": "*tmp14",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771284,
+                "label": "CALL",
+                "code": "*tmp14",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476929,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476931,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771287,
+                "label": "CALL",
+                "code": "tmp18 * 16",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476930,
+                "label": "IDENTIFIER",
+                "code": "tmp20",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp20",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 30064771284,
+                "label": "CALL",
+                "code": "*tmp14",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476929,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476931,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 30064771287,
+                "label": "CALL",
+                "code": "tmp18 * 16",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476930,
+                "label": "IDENTIFIER",
+                "code": "tmp20",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              },
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp20",
+                "function": "ebook_load_from_file",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "ebook_load_from_file"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(16)",
+      "sink_id": 30064771138,
+      "sink_method_full_name": "malloc",
+      "in_function": "ebook_new",
+      "pattern_match": false,
+      "assembly_function_address": "0x12a9",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x12ba",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "ebook_new",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313232,
+                "label": "LITERAL",
+                "code": "16",
+                "function": "ebook_new",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "ebook_new"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(8000)",
+      "sink_id": 30064771145,
+      "sink_method_full_name": "malloc",
+      "in_function": "ebook_new",
+      "pattern_match": false,
+      "assembly_function_address": "0x12a9",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x12f7",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "ebook_new",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313239,
+                "label": "LITERAL",
+                "code": "8000",
+                "function": "ebook_new",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "ebook_new"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 13661.491,
+    "cpg_load_ms": 959,
+    "query_logic_ms": 279,
+    "docker_jvm_overhead_ms": 12423.491
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10f0",
+    "free@plt": "0x1100",
+    "strcpy@plt": "0x1110",
+    "fclose@plt": "0x1120",
+    "strlen@plt": "0x1130",
+    "__stack_chk_fail@plt": "0x1140",
+    "printf@plt": "0x1150",
+    "__assert_fail@plt": "0x1160",
+    "fgets@plt": "0x1170",
+    "fprintf@plt": "0x1180",
+    "malloc@plt": "0x1190",
+    "realloc@plt": "0x11a0",
+    "fopen@plt": "0x11b0",
+    "_start": "0x11c0",
+    "deregister_tm_clones": "0x11f0",
+    "register_tm_clones": "0x1220",
+    "__do_global_dtors_aux": "0x1260",
+    "frame_dummy": "0x12a0",
+    "ebook_new": "0x12a9",
+    "ebook_free": "0x1356",
+    "ebook_load_from_file": "0x13eb",
+    "ebook_print": "0x1675",
+    "main": "0x16ff",
+    "_fini": "0x17c4"
+  }
+}

@@ -1,0 +1,408 @@
+[PIPELINE] START
+
+[#] Phase 1: Binary Transformation (Lifting, IRs, and CPGs)
+
+
+[*] Stage 0: RetDec
+Running phase: Unpacking ( 0.03s )
+No matching plugins found for 'GCC 13.3.0'
+No matching plugins found for 'GCC 4.7.0'
+No matching plugins found for 'GCC 4.6.3'
+Running phase: Initialization ( 0.04s )
+Running phase: Providers initialization ( 0.05s )
+Running phase: Input binary to LLVM IR decoding ( 0.06s )
+Running phase: LLVM ( 0.07s )
+Running phase: x86 address spaces optimization ( 0.07s )
+Running phase: x87 fpu register analysis ( 0.07s )
+Running phase: Main function identification optimization ( 0.07s )
+Running phase: Libgcc idioms optimization ( 0.07s )
+Running phase: LLVM instruction optimization ( 0.07s )
+Running phase: Conditional branch optimization ( 0.07s )
+Running phase: Syscalls optimization ( 0.07s )
+Running phase: Stack optimization ( 0.07s )
+Running phase: Constants optimization ( 0.07s )
+Running phase: Function parameters and returns optimization ( 0.07s )
+Running phase: LLVM instruction optimization using RDA ( 0.07s )
+Running phase: LLVM instruction optimization ( 0.07s )
+Running phase: Simple types recovery optimization ( 0.07s )
+Running phase: Disassembly generation ( 0.07s )
+Running phase: Assembly mapping instruction removal ( 0.07s )
+Running phase: C++ class hierarchy optimization ( 0.07s )
+Running phase: Selected functions optimization ( 0.07s )
+Running phase: Unreachable functions optimization ( 0.07s )
+Running phase: LLVM instruction optimization ( 0.07s )
+Running phase: Make all registers local ( 0.07s )
+Running phase: Value protection optimization ( 0.07s )
+Running phase: LLVM ( 0.07s )
+Running phase: LLVM instruction optimization ( 0.08s )
+Running phase: Simple types recovery optimization ( 0.08s )
+Running phase: Stack pointer operations optimization ( 0.08s )
+Running phase: Instruction idioms optimization ( 0.08s )
+Running phase: LLVM ( 0.08s )
+Running phase: LLVM instruction optimization ( 0.08s )
+Running phase: Instruction idioms optimization ( 0.08s )
+Running phase: Phi removal ( 0.08s )
+Running phase: LLVM ( 0.08s )
+Running phase: Value protection optimization ( 0.08s )
+Running phase: Generate the current LLVM IR ( 0.08s )
+Running phase: Generate the current bitcode ( 0.08s )
+Running phase: LLVM IR -> HLL ( 0.08s )
+Running phase: initialization ( 0.08s )
+ -> loading the input config ( 0.08s )
+ -> creating the used HLL writer [c] ( 0.08s )
+ -> creating the used alias analysis [simple] ( 0.08s )
+ -> creating the used call info obtainer [optim] ( 0.08s )
+ -> creating the used evaluator of arithmetical expressions [c] ( 0.08s )
+ -> creating the used variable names generator [fruit] ( 0.08s )
+ -> creating the used variable renamer [readable] ( 0.08s )
+ -> creating the used semantics [libc,gcc-general,win-api] ( 0.08s )
+Running phase: conversion of LLVM IR into BIR ( 0.08s )
+ -> converting global variables ( 0.08s )
+ -> converting function _init ( 0.08s )
+ -> converting function function_1050 ( 0.08s )
+ -> converting function function_1060 ( 0.08s )
+ -> converting function function_1070 ( 0.08s )
+ -> converting function _start ( 0.08s )
+ -> converting function deregister_tm_clones ( 0.08s )
+ -> converting function register_tm_clones ( 0.08s )
+ -> converting function __do_global_dtors_aux ( 0.08s )
+ -> converting function frame_dummy ( 0.08s )
+ -> converting function function_bad ( 0.08s )
+ -> converting function function_good ( 0.08s )
+ -> converting function main ( 0.08s )
+ -> converting function _fini ( 0.08s )
+Running phase: removing functions from standard libraries ( 0.08s )
+Running phase: removing code that is not reachable in a CFG ( 0.08s )
+Running phase: signed/unsigned types fixing ( 0.08s )
+Running phase: converting LLVM intrinsic functions to standard functions ( 0.08s )
+Running phase: obtaining debug information ( 0.08s )
+Running phase: alias analysis [simple] ( 0.08s )
+Running phase: optimizations ( 0.08s )
+ -> running GotoStmtOptimizer ( 0.08s )
+ -> running RemoveUselessCastsOptimizer ( 0.08s )
+ -> running UnusedGlobalVarOptimizer ( 0.08s )
+ -> running DeadLocalAssignOptimizer ( 0.08s )
+ -> running SimpleCopyPropagationOptimizer ( 0.08s )
+ -> running CopyPropagationOptimizer ( 0.08s )
+ -> running SimplifyArithmExprOptimizer ( 0.08s )
+ -> running IfStructureOptimizer ( 0.08s )
+ -> running LoopLastContinueOptimizer ( 0.08s )
+ -> running PreWhileTrueLoopConvOptimizer ( 0.08s )
+ -> running WhileTrueToForLoopOptimizer ( 0.08s )
+ -> running WhileTrueToWhileCondOptimizer ( 0.08s )
+ -> running IfBeforeLoopOptimizer ( 0.08s )
+ -> running LLVMIntrinsicsOptimizer ( 0.08s )
+ -> running VoidReturnOptimizer ( 0.08s )
+ -> running BreakContinueReturnOptimizer ( 0.08s )
+ -> running BitShiftOptimizer ( 0.08s )
+ -> running DerefAddressOptimizer ( 0.08s )
+ -> running EmptyArrayToStringOptimizer ( 0.08s )
+ -> running BitOpToLogOpOptimizer ( 0.08s )
+ -> running SimplifyArithmExprOptimizer ( 0.08s )
+ -> running UnusedGlobalVarOptimizer ( 0.08s )
+ -> running DeadLocalAssignOptimizer ( 0.08s )
+ -> running SimpleCopyPropagationOptimizer ( 0.08s )
+ -> running CopyPropagationOptimizer ( 0.08s )
+ -> running SelfAssignOptimizer ( 0.08s )
+ -> running VarDefForLoopOptimizer ( 0.08s )
+ -> running VarDefStmtOptimizer ( 0.08s )
+ -> running EmptyStmtOptimizer ( 0.08s )
+ -> running GotoStmtOptimizer ( 0.08s )
+ -> running SimplifyArithmExprOptimizer ( 0.08s )
+ -> running DeadCodeOptimizer ( 0.08s )
+ -> running DerefToArrayIndexOptimizer ( 0.08s )
+ -> running IfToSwitchOptimizer ( 0.08s )
+ -> running CCastOptimizer ( 0.08s )
+ -> running CArrayArgOptimizer ( 0.08s )
+Running phase: variable renaming [readable] ( 0.08s )
+Running phase: converting constants to symbolic names ( 0.08s )
+Running phase: module validation ( 0.08s )
+ -> running BreakOutsideLoopValidator ( 0.08s )
+ -> running NoGlobalVarDefValidator ( 0.08s )
+ -> running ReturnValidator ( 0.08s )
+Running phase: emission of the target code [c] ( 0.08s )
+Running phase: finalization ( 0.08s )
+Running phase: cleanup ( 0.08s )
+
+[*] Stage 1.1: CPG Generation (LLVM2CPG)
+[2026-11-18 17:29:34.773] [llvm2cpg] [info] More details: /tmp/llvm2cpg-8ca5a8.log
+[2026-11-18 17:29:34.773] [llvm2cpg] [info] Loading /input/CWE-121_00085.bc
+[2026-11-18 17:29:34.773] [llvm2cpg] [warning] There is no debug information. Recompile your code with '-g'.
+[2026-11-18 17:29:34.774] [llvm2cpg] [info] Start type deduplication
+[2026-11-18 17:29:34.774] [llvm2cpg] [info] Finish type deduplication
+[2026-11-18 17:29:34.774] [llvm2cpg] [info] Emitting CPG 1/1
+[2026-11-18 17:29:34.775] [llvm2cpg] [info] Serializing CPG
+[2026-11-18 17:29:34.775] [llvm2cpg] [info] Saving CPG on disk
+[2026-11-18 17:29:34.776] [llvm2cpg] [info] CPG is successfully saved on disk: /output/cpg_CWE-121_00085_llvm2cpg.bin.zip
+[2026-11-18 17:29:34.776] [llvm2cpg] [info] Shutting down
+
+[*] Stage 1.9: Assembly Extraction (objdump)
+[*] Rich symbol map created: 14 functions with assembly.
+
+[+] Phase 1 complete. Artifacts in: /home/marcos/Projects/Neuro-Symbolic-Verification/Results/generation_test_cases/results_121_argv/our_pipeline/CWE-121/CWE-121_00085/data/CWE-121_00085/intermediate/phase1
+
+[#] Phase 2: Static Analysis over Phase 1 results
+
+
+[*] Stage 2.1: Running Joern queries on LLVM-based CPG
+Joern Engine | Query: cwe_119_120_121_125_126_787_buffer_overflow_taint | Target: CWE-121_00085
+Total sink sites: 3
+Target Binary   : CWE-121_00085
+Applied Query   : cwe_119_120_121_125_126_787_buffer_overflow_taint
+Joern Engine | Query: cwe_119_120_121_125_126_787_buffer_overflow_taint_fast_checker | Target: CWE-121_00085
+Total sink sites: 3
+Target Binary   : CWE-121_00085
+Applied Query   : cwe_119_120_121_125_126_787_buffer_overflow_taint_fast_checker
+
+[+] Phase 2 complete. Findings in: /home/marcos/Projects/Neuro-Symbolic-Verification/Results/generation_test_cases/results_121_argv/our_pipeline/CWE-121/CWE-121_00085/data/CWE-121_00085/intermediate/phase2
+
+[#] Phase 3: Merging and Improving Results
+
+[*] Stage 3.1.1: Healing Symbols for CWE-121_00085
+[*] Stage 3.1.2: Injecting IR Context from CWE-121_00085.ll
+
+[+] Phase 3 complete. Merged data in: /home/marcos/Projects/Neuro-Symbolic-Verification/Results/generation_test_cases/results_121_argv/our_pipeline/CWE-121/CWE-121_00085/data/CWE-121_00085/intermediate/phase3
+
+[#] Phase 4: Testing and Verification Execution
+
+
+[*] Stage 4.1: Testing over LLVM2CPG blueprints
+ [*] Binary loaded.
+ [*] Loader base : 0x400000
+ [*] Project loader PLT object: {'__cxa_finalize': 4198480, 'strlen': 4198496, 'memcpy': 4198512}
+ [*] Entry point : 0x401080
+  [cfg] Running CFGFast for function boundary analysis...
+[33mWARNING[0m  | 2026-11-18 18:29:50,482 | [33mangr.analyses.cfg.cfg_fast[0m | [33mYou cannot enable "force_smart_scan" and "force_complete_scan" at the same time. I am disabling "force_complete_scan".[0m
+  [cfg] CFGFast complete — 30 functions loaded
+  [cfg] CFGEmulated skipped (RUN_CFG_EMULATED=false)
+  [hooks] Not in PLT (skipped): ['read', 'recv', 'recvfrom', 'fread', 'fgets', 'gets', 'scanf', 'fscanf', 'sscanf', 'ntohl', 'ntohs']
+[*] Executing verification for query: (cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json) with 2 findings...
+
+[EXECUTOR] Binary: CWE-121_00085 | CPG: llvm2cpg | argc_min: 3
+[EXECUTOR] Joern Static Analysis Time: 0 ms
+[EXECUTOR] Total findings to verify: 2
+
+[EXECUTOR] ---- Finding 0 ----
+  sink_type    : memcpy (group=B, ordinal=1)
+  in_function  : function_bad
+  fn_addr      : 0xbad
+  ir_sink_addr : 0x1197
+  args count   : 3
+    arg[1] role=dst tainted=False chains=1
+      chain: ['function_bad']
+    arg[2] role=src tainted=True chains=1
+      chain: ['main', 'function_bad']
+      PARAM: function=main param_order=2 code=argv is_external=True
+      PARAM: function=function_bad param_order=1 code=arg1 is_external=False
+    arg[3] role=size tainted=True chains=1
+      chain: ['main', 'function_bad']
+      PARAM: function=main param_order=2 code=argv is_external=True
+      PARAM: function=function_bad param_order=1 code=arg1 is_external=False
+
+[FWD] ── CHAIN 1/1 ──────────────────────────
+
+[FWD] PHASE 0: BUILDING FORWARD CONTEXT (chain_index=0)
+  sink          : memcpy (group=B, ordinal=1)
+  in_function   : function_bad @ 0xbad
+  ir_sink_addr  : 0x1197
+  argc_min      : 3
+  call chain    : ['main', 'function_bad']
+  entry fn      : main
+  [argv-map] param_order=2 in main → argv[2]
+  payload argv  : argv[2]
+  argc_concrete : 3
+[!] Warning: Address mismatch for 'function_bad': symbol=0x401169 blueprint=0x402989
+[!] Warning: Address mismatch for 'memcpy': symbol=0x500010 blueprint=0x404503
+     [forensic] Sink Aliases for 'memcpy': ['0x500010', '0x401070']
+     [forensic] Function memcpy found in KB: 0x401169-0x40119f (Size: 54)
+       [+] Match! 0x401197 targets alias 0x401070
+     [forensic] Success: Selected call #1 at 0x401197 (Out of 1 options)
+  [alias] 'memcpy' → PLT match 'memcpy' @ 0x401070
+  sink PLT addr  : 0x401070
+  entry fn 'main' dropped from waypoints (always visited)
+  [wp-resolve] function_bad via symbol: 0x401169
+[!] Warning: Address mismatch for 'main': symbol=0x4011ec blueprint=0x402989
+  entry_fn_addr  : 0x4011ec
+
+  waypoints:
+    [function_bad] : 0x401169
+  sink call site : 0x401197
+
+[FWD] PHASE 1: BUILDING ENTRY STATE
+  symbolic argv_1 : 16384 bits
+  symbolic argv_2 : 16384 bits
+  null-terminated  : argv_1[-1] == 0x00
+  null-terminated  : argv_2[-1] == 0x00
+  [argv-addr] argv[0] → 0x7fffffffffeefc8
+  [argv-addr] argv[1] → 0x7fffffffffeefd7
+  [argv-addr] argv[2] → 0x7fffffffffef7d8
+  external_entry   : argv
+  entry_state addr : 0x401080
+  argv slots       : 3
+
+[FWD] PHASE 2: FORWARD EXPLORATION
+  waypoints      : ['0x401169']
+  sink call site : 0x401197
+  sink PLT       : 0x401070
+  max_steps      : 5000
+  starting exploration...
+
+  [pre-explore] active=1
+  [WP] function_bad @ 0x401169 (state 73d0)
+  [SINK] HIT at PLT 0x401070 with all waypoints satisfied
+  [STEP] active=0 dead=0
+  unconstrained : 0
+
+  found     : 1
+  active    : 0
+  deadended : 0
+
+[FWD] PHASE 3: RESULT EXTRACTION
+  [probe] dst_ptr=0x7fffffffffeef20 rbp=0x7fffffffffeef30 buf_size=8
+  argv_1 = ''
+  argv_2 = ''
+  [flow] Analyzing sink argument flow for 'memcpy'
+    [dst] rdi | joern_meta={'joern_is_tainted': False, 'external_entry': None, 'dst_kind': 'stack', 'is_inter_proc': False, 'call_chains': [['function_bad']]}
+    [src] rsi | tainted=True external=argv argv_index=2 chains=[['main', 'function_bad']]
+    [size] rdx = 0x1 | influenced_by: ['strlen_209_64'] | joern_meta={'joern_is_tainted': True, 'external_entry': 'argv', 'call_chains': [['main', 'function_bad']]}
+
+[FWD] COMPLETE — verdict: REACHABLE
+
+[FWD] PHASE B: OVERFLOW EXPLORATION
+  [phase-b] sink        : memcpy
+  [phase-b] dst_ptr     : 0x7fffffffffeef20
+  [phase-b] rbp         : 0x7fffffffffeef30
+  [argv-case] entered _handle_argv_case
+  [argv-case] has_canary  : False
+  [argv-case] dst_ptr     : 0x7fffffffffeef20
+  [argv-case] rbp         : 0x7fffffffffeef30
+  [argv-case] canary_addr : 0x7fffffffffeef28
+  [argv-case] buf_size    : 16
+  [argv-case] argv_syms count  : 3
+  [argv-case] argv_addrs count : 3
+  [argv-case] src_ptr (rsi) : 0x7fffffffffeefd7
+  [argv-case] rsi matched argv_addrs[1] -> argv[1]
+  [argv-case] sym argv[1] : 2048 bytes
+  [argv-case] check_bounds : True
+  [argv-case] overflow (rdx > buf_size=16) satisfiable: True
+  [normalize] case=A mode=bounded buf_size=16 sym_bytes=None source_fn=None sym_kind=None operation_len=1 verdict=OVERFLOW_TRIGGERED
+
+[FWD] PHASE B: OVERFLOW RESULT EXTRACTION
+
+  approach                       fired    classification   buf_size     margin   verdict
+  -------------------------------------------------------------------------------------
+  symbolic_satisfiability        True     -                16           -        OVERFLOW_TRIGGERED
+  -------------------------------------------------------------------------------------
+  operation_len=1 via rdx_reg capped=None null_isolated=None
+  registers: rdi=0x7fffffffffeef20 rsi=0x7fffffffffeefd7 rdx=1 rbp=0x7fffffffffeef30
+  argv_1 = ''
+  argv_2 = ''
+  [argv-map] all slots zero — fallback to Joern hint: argv[2]
+[PHASE_B] symbolic_satisfiability: verdict=OVERFLOW_TRIGGERED buf_size=16
+
+  [RESULT] Finding 0 chain 1 verdict: REACHABLE | chain: ['main', 'function_bad']
+  [+] VULNERABILITY REACHABLE — concrete witness found:
+      argc: {'int': 3, 'status': 'SUCCESS'}
+      argv_0: {'ascii': 'CWE-121_00085', 'status': 'SUCCESS'}
+      argv_1: {'ascii': '', 'hex': '0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000', 'int': 0, 'status': 'SUCCESS'}
+      argv_2: {'ascii': '', 'hex': '0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000', 'int': 0, 'status': 'SUCCESS'}
+  [PHASE_B] operation_len=1 via rdx_reg
+  [PHASE_B] symbolic_satisfiability        verdict=OVERFLOW_TRIGGERED buf_size=16
+  [TIME] Symbolic execution for Finding 0 took 2.2032s
+
+[EXECUTOR] ---- Finding 1 ----
+  sink_type    : memcpy (group=B, ordinal=1)
+  in_function  : function_good
+  fn_addr      : 0x119f
+  ir_sink_addr : 0x11e4
+  args count   : 3
+    arg[1] role=dst tainted=False chains=1
+      chain: ['function_good']
+    arg[2] role=src tainted=True chains=1
+      chain: ['main', 'function_good']
+      PARAM: function=main param_order=2 code=argv is_external=True
+      PARAM: function=function_good param_order=1 code=arg1 is_external=False
+    arg[3] role=size tainted=True chains=2
+      chain: ['main', 'function_good']
+      chain: ['function_good']
+      PARAM: function=main param_order=2 code=argv is_external=True
+      PARAM: function=function_good param_order=1 code=arg1 is_external=False
+      PARAM: function=main param_order=2 code=argv is_external=True
+      PARAM: function=function_good param_order=1 code=arg1 is_external=False
+      PARAM: function=main param_order=2 code=argv is_external=True
+      PARAM: function=function_good param_order=1 code=arg1 is_external=False
+      PARAM: function=main param_order=2 code=argv is_external=True
+      PARAM: function=function_good param_order=1 code=arg1 is_external=False
+
+[FWD] ── CHAIN 1/1 ──────────────────────────
+
+[FWD] PHASE 0: BUILDING FORWARD CONTEXT (chain_index=0)
+  sink          : memcpy (group=B, ordinal=1)
+  in_function   : function_good @ 0x119f
+  ir_sink_addr  : 0x11e4
+  argc_min      : 3
+  call chain    : ['main', 'function_good']
+  entry fn      : main
+  [argv-map] param_order=2 in main → argv[2]
+  payload argv  : argv[2]
+  argc_concrete : 3
+[!] Warning: Address mismatch for 'function_good': symbol=0x40119f blueprint=0x404511
+[!] Warning: Address mismatch for 'memcpy': symbol=0x500010 blueprint=0x404580
+     [forensic] Sink Aliases for 'memcpy': ['0x500010', '0x401070']
+     [forensic] Function memcpy found in KB: 0x40119f-0x401207 (Size: 104)
+       [+] Match! 0x4011e4 targets alias 0x401070
+     [forensic] Success: Selected call #1 at 0x4011e4 (Out of 1 options)
+  [alias] 'memcpy' → PLT match 'memcpy' @ 0x401070
+  sink PLT addr  : 0x401070
+  entry fn 'main' dropped from waypoints (always visited)
+  [wp-resolve] function_good via symbol: 0x40119f
+[!] Warning: Address mismatch for 'main': symbol=0x4011ec blueprint=0x404511
+  entry_fn_addr  : 0x4011ec
+
+  waypoints:
+    [function_good] : 0x40119f
+  sink call site : 0x4011e4
+
+[FWD] PHASE 1: BUILDING ENTRY STATE
+  symbolic argv_1 : 16384 bits
+  symbolic argv_2 : 16384 bits
+  null-terminated  : argv_1[-1] == 0x00
+  null-terminated  : argv_2[-1] == 0x00
+  [argv-addr] argv[0] → 0x7fffffffffeefc8
+  [argv-addr] argv[1] → 0x7fffffffffeefd7
+  [argv-addr] argv[2] → 0x7fffffffffef7d8
+  external_entry   : argv
+  entry_state addr : 0x401080
+  argv slots       : 3
+
+[FWD] PHASE 2: FORWARD EXPLORATION
+  waypoints      : ['0x40119f']
+  sink call site : 0x4011e4
+  sink PLT       : 0x401070
+  max_steps      : 5000
+  starting exploration...
+
+  [pre-explore] active=1
+  [SINK] At PLT 0x401070 but waypoints incomplete (visited=0b0, expected=0b1) — skipping
+[33mWARNING[0m  | 2026-11-18 18:30:03,057 | [33mangr.engines.successors[0m | [33mExit state has over 256 possible solutions. Likely unconstrained; skipping. <BV64 Reverse((if 0x1 + strlen_213_64 == 0x29 then argv_1_210_16384[16383:16056] else ((if <...> + <...> == 0x28 then argv_1_210_16384[16383:16056] else (<...>[327:16] .. 7 .. mem_7fffffffffeef48_215_8{UNINITIALIZED}))[327:8] .. mem_7fffffffffeef48_215_8{UNINITIALIZED}))[135:72])>[0m
+  [STEP] active=0 dead=0
+  unconstrained : 1
+
+  found     : 0
+  active    : 0
+  deadended : 0
+
+[FWD] PHASE 3: RESULT EXTRACTION
+  verdict: UNREACHABLE
+
+  [RESULT] Finding 1 chain 1 verdict: UNREACHABLE | chain: ['main', 'function_good']
+  [-] Path to sink is UNREACHABLE (solver proved infeasible)
+  [TIME] Symbolic execution for Finding 1 took 10.238s
+Results for cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json saved to: verification_results_cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json
+
+[*] Stage 4.2: Reporting 1 presence-only checker result(s) (no angr verification)
+    [-] cwe_119_120_121_125_126_787_buffer_overflow_taint_fast_checker: 2 finding(s), passed through unverified
+
+[+] Phase 4 complete. Final Proofs in: /home/marcos/Projects/Neuro-Symbolic-Verification/Results/generation_test_cases/results_121_argv/our_pipeline/CWE-121/CWE-121_00085/data/CWE-121_00085/intermediate/phase4
+[PIPELINE] END -> True
+[TIME] 28.73s

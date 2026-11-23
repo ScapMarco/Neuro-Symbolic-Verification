@@ -1,0 +1,57 @@
+{
+  "binary": "CWE-338_03051",
+  "query_name": "cwe_338",
+  "cpg_load_ms": 1037,
+  "query_logic_ms": 14,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-338",
+  "checker_description": "Use of a Cryptographically Weak Pseudo-Random Number Generator",
+  "detection_method": "symbol/call-name presence check: flags any call to a known non-cryptographic PRNG function (rand, random, drand48, lrand48, mrand48, rand_r), independent of seed quality. Also records, per finding, whether the containing function also calls a srand-family seeding function (informational only, not a precondition for the finding).",
+  "sinks_searched": "random, mrand48, lrand48, rand_r, rand, drand48",
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1080",
+    "__stack_chk_fail@plt": "0x1090",
+    "close@plt": "0x10a0",
+    "read@plt": "0x10b0",
+    "lrand48@plt": "0x10c0",
+    "open@plt": "0x10d0",
+    "_start": "0x10e0",
+    "deregister_tm_clones": "0x1110",
+    "register_tm_clones": "0x1140",
+    "__do_global_dtors_aux": "0x1180",
+    "frame_dummy": "0x11c0",
+    "my_drand48": "0x11c9",
+    "function_bad": "0x11e8",
+    "function_good": "0x1226",
+    "main": "0x129a",
+    "_fini": "0x12c0"
+  },
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/338.html",
+    "CWE-338 relationship note: rand()-family functions are not cryptographically strong regardless of seed quality; related to but distinct from CWE-337 (Predictable Seed)"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-338",
+      "finding_type": "weak_prng",
+      "sink_type": "lrand48",
+      "sink_code": "lrand48()",
+      "sink_id": 30064771130,
+      "sink_ordinal": 1,
+      "in_function": "my_drand48",
+      "seed_call_in_function": false,
+      "pattern_only": true,
+      "assembly_function_address": "0x11c9",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11d9"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 17447.862,
+    "cpg_load_ms": 1037,
+    "query_logic_ms": 14,
+    "docker_jvm_overhead_ms": 16396.862
+  }
+}

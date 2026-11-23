@@ -1,0 +1,10 @@
+CMD: docker run --rm -v /home/marcos/Projects/Results/Compiled_Binaries/CWEs/94638-v1.0.0/CWE367_TOC_TOU__access_01:/input ghcr.io/fkie-cad/cwe_checker:stable /input
+EXIT CODE: 0
+
+INFO: sub_00101020 is non-returning.
+INFO: sub_00101280 is non-returning.
+[CWE252] (0.1) (Unchecked Return Value) There is no check of the return value of 001016ee (__isoc99_sscanf).
+[CWE337] (0.1) RNG seed function srand at 00101c7b is seeded with predictable seed source.
+[CWE367] (0.1) (Time-of-check Time-of-use Race Condition) 'open' is reachable from 'access' at 00101a8d (CWE367_TOC_TOU__access_01_bad). This could lead to a TOCTOU.
+[CWE676] (0.1) (Use of Potentially Dangerous Function) CWE367_TOC_TOU__access_01_bad (00101a4e) -> strlen
+[CWE676] (0.1) (Use of Potentially Dangerous Function) good1 (00101bc0) -> strlen

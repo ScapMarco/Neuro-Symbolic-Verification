@@ -1,0 +1,69 @@
+{
+  "binary": "CWE-829_01047",
+  "query_name": "cwe_829",
+  "cpg_load_ms": 1208,
+  "query_logic_ms": 2,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-829",
+  "checker_description": "Inclusion of Functionality from Untrusted Sphere",
+  "detection_method": "Pure symbol presence check against dynamic code inclusion APIs (dlopen, system, popen).",
+  "sinks_searched": "dlopen, system, popen",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/829.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-829",
+      "finding_type": "inclusion_of_untrusted_functionality",
+      "sink_type": "dlopen",
+      "sink_code": "dlopen((i8*)stack_var_-280, 1)",
+      "sink_id": 30064771137,
+      "sink_ordinal": 1,
+      "in_function": "function_bad",
+      "pattern_only": true,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1267"
+    },
+    {
+      "cwe": "CWE-829",
+      "finding_type": "inclusion_of_untrusted_functionality",
+      "sink_type": "dlopen",
+      "sink_code": "dlopen((i8*)stack_var_-280, 1)",
+      "sink_id": 30064771203,
+      "sink_ordinal": 1,
+      "in_function": "function_good",
+      "pattern_only": true,
+      "assembly_function_address": "0x12ca",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x13dd"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16516.978,
+    "cpg_load_ms": 1208,
+    "query_logic_ms": 2,
+    "docker_jvm_overhead_ms": 15306.978
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10a0",
+    "dlerror@plt": "0x10b0",
+    "__stack_chk_fail@plt": "0x10c0",
+    "snprintf@plt": "0x10d0",
+    "strcmp@plt": "0x10e0",
+    "dlopen@plt": "0x10f0",
+    "fprintf@plt": "0x1100",
+    "dlclose@plt": "0x1110",
+    "_start": "0x1120",
+    "deregister_tm_clones": "0x1150",
+    "register_tm_clones": "0x1180",
+    "__do_global_dtors_aux": "0x11c0",
+    "frame_dummy": "0x1200",
+    "function_bad": "0x1209",
+    "function_good": "0x12ca",
+    "main": "0x1440",
+    "_fini": "0x14b0"
+  }
+}

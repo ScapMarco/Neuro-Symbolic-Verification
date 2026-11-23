@@ -1,0 +1,26 @@
+rm -r build
+mkdir -p build/testcasesupport/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcasesupport/io.c  -o build/testcasesupport/io.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s06/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_ncat_41.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_ncat_41.o
+gcc -I src/testcasesupport -DINCLUDEMAIN build/testcasesupport/io.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s06/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_ncat_41.o  -o build/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_ncat_41
+--- Binary built: /work/build/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_ncat_41 ---
+/work/build/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_ncat_41: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=e399e59c679a28aa12b004137e1a2e69edc2430e, for GNU/Linux 3.2.0, not stripped
+2026-07-11 20:59:41,229: [23] m.n.manticore:[34mINFO:[0m Loading program /work/build/CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_ncat_41
+2026-07-11 20:59:41,563: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb2866:	66 0f c6 c3 02	shufpd	xmm0, xmm3, 2
+2026-07-11 20:59:41,724: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb31a4:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 20:59:41,762: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 20:59:42,076: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb661e:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 20:59:42,221: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 20:59:56,754: [23] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488353712
+2026-07-11 20:59:56,767: [23] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488353552
+2026-07-11 20:59:56,771: [23] m.p.linux:[33mWARNING:[0m Unimplemented system call: sys_tgkill
+2026-07-11 20:59:56,774: [23] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488353424
+2026-07-11 20:59:56,804: [23] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal handler for signal 6
+2026-07-11 20:59:56,809: [23] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488353552
+2026-07-11 20:59:56,810: [23] m.p.linux:[33mWARNING:[0m Unimplemented system call: sys_tgkill
+2026-07-11 20:59:56,811: [23] m.p.linux:[33mWARNING:[0m SIGACTION, Ignoring changing signal mask set cmd:140737488353424
+2026-07-11 20:59:56,813: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007fffffddb941:	f4	hlt	
+2026-07-11 20:59:56,848: [23] m.c.manticore:[34mINFO:[0m Generated testcase No. 0 - Program finished with exit status: 127
+2026-07-11 20:59:56,937: [23] m.c.manticore:[34mINFO:[0m Results in /results/mcore_6xfg_wzr
+2026-07-11 20:59:56,937: [23] m.c.manticore:[34mINFO:[0m Total time: 15.626757144927979

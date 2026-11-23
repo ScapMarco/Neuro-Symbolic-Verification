@@ -1,0 +1,492 @@
+{
+  "binary": "CWE78_OS_Command_Injection__char_environment_system_12",
+  "query_name": "cwe_78",
+  "cpg_load_ms": 2331,
+  "query_logic_ms": 439,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-78",
+  "checker_description": "Improper Neutralization of Special Elements used in an OS Command (OS Command Injection)",
+  "detection_method": "presence of a command-execution sink call (system, popen, execl, execlp, execv, execvp); no taint analysis",
+  "sinks_searched": "system, popen, execl, execlp, execv, execvp",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_78/index.html",
+    "https://cwe.mitre.org/data/definitions/78.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-78",
+      "sink_type": "system",
+      "sink_ordinal": 1,
+      "sink_code": "system((i8*)stack_var_-120)",
+      "sink_id": 30064771561,
+      "sink_method_full_name": "system",
+      "in_function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+      "assembly_function_address": "0x1943",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1a65",
+      "args": [
+        {
+          "arg_index": 1,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313302,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771526,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477191,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477199,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771562,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313302,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771526,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477171,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477199,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771562,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313302,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771526,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477199,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771562,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313302,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771526,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477171,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477178,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477199,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771562,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313302,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771526,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477171,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477191,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477199,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771562,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313302,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771526,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477178,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477199,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771562,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_system_12_bad",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "CWE78_OS_Command_Injection__char_environment_system_12_bad"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-78",
+      "sink_type": "system",
+      "sink_ordinal": 1,
+      "sink_code": "system((i8*)stack_var_-120)",
+      "sink_id": 30064771600,
+      "sink_method_full_name": "system",
+      "in_function": "goodG2B",
+      "assembly_function_address": "0x1a9e",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1b77",
+      "args": [
+        {
+          "arg_index": 1,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "goodG2B",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313314,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771583,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477227,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771601,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313314,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771583,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477215,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477219,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477227,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771601,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313314,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771583,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477219,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477227,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771601,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "goodG2B"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 25487.297,
+    "cpg_load_ms": 2331,
+    "query_logic_ms": 439,
+    "docker_jvm_overhead_ms": 22717.297
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1130",
+    "getenv@plt": "0x1140",
+    "puts@plt": "0x1150",
+    "iswxdigit@plt": "0x1160",
+    "strlen@plt": "0x1170",
+    "__stack_chk_fail@plt": "0x1180",
+    "system@plt": "0x1190",
+    "printf@plt": "0x11a0",
+    "strncat@plt": "0x11b0",
+    "srand@plt": "0x11c0",
+    "__isoc99_swscanf@plt": "0x11d0",
+    "time@plt": "0x11e0",
+    "wprintf@plt": "0x11f0",
+    "__isoc99_sscanf@plt": "0x1200",
+    "exit@plt": "0x1210",
+    "rand@plt": "0x1220",
+    "__ctype_b_loc@plt": "0x1230",
+    "_start": "0x1240",
+    "deregister_tm_clones": "0x1270",
+    "register_tm_clones": "0x12a0",
+    "__do_global_dtors_aux": "0x12e0",
+    "frame_dummy": "0x1320",
+    "printLine": "0x1329",
+    "printWLine": "0x134f",
+    "printIntLine": "0x1384",
+    "printShortLine": "0x13af",
+    "printFloatLine": "0x13de",
+    "printLongLine": "0x1419",
+    "printLongLongLine": "0x1447",
+    "printSizeTLine": "0x1475",
+    "printHexCharLine": "0x14a3",
+    "printWcharLine": "0x14d1",
+    "printUnsignedLine": "0x152e",
+    "printHexUnsignedCharLine": "0x1559",
+    "printDoubleLine": "0x1587",
+    "printStructLine": "0x15b8",
+    "printBytesLine": "0x15ee",
+    "decodeHexChars": "0x1654",
+    "decodeHexWChars": "0x175b",
+    "globalReturnsTrue": "0x183d",
+    "globalReturnsFalse": "0x184c",
+    "globalReturnsTrueOrFalse": "0x185b",
+    "good1": "0x187d",
+    "good2": "0x1888",
+    "good3": "0x1893",
+    "good4": "0x189e",
+    "good5": "0x18a9",
+    "good6": "0x18b4",
+    "good7": "0x18bf",
+    "good8": "0x18ca",
+    "good9": "0x18d5",
+    "bad1": "0x18e0",
+    "bad2": "0x18eb",
+    "bad3": "0x18f6",
+    "bad4": "0x1901",
+    "bad5": "0x190c",
+    "bad6": "0x1917",
+    "bad7": "0x1922",
+    "bad8": "0x192d",
+    "bad9": "0x1938",
+    "CWE78_OS_Command_Injection__char_environment_system_12_bad": "0x1943",
+    "goodG2B": "0x1a9e",
+    "CWE78_OS_Command_Injection__char_environment_system_12_good": "0x1bb0",
+    "main": "0x1bc5",
+    "_fini": "0x1c40"
+  }
+}

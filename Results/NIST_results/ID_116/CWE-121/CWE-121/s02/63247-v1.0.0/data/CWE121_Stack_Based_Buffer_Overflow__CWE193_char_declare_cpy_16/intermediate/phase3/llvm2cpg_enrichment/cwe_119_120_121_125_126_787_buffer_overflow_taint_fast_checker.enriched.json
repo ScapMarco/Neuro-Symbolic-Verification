@@ -1,0 +1,362 @@
+{
+  "binary": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16",
+  "query_name": "cwe_119_120_121_125_126_787_buffer_overflow_taint_fast_checker",
+  "cpg_load_ms": 514,
+  "query_logic_ms": 72,
+  "cpg_kind": "llvm2cpg",
+  "argc_min_check": null,
+  "sinks_searched": "strcpy, strcat, fgets, gets, scanf, memcpy, strncpy, strncat, read, recv",
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10f0",
+    "strcpy@plt": "0x1100",
+    "puts@plt": "0x1110",
+    "iswxdigit@plt": "0x1120",
+    "__stack_chk_fail@plt": "0x1130",
+    "printf@plt": "0x1140",
+    "srand@plt": "0x1150",
+    "__isoc99_swscanf@plt": "0x1160",
+    "time@plt": "0x1170",
+    "wprintf@plt": "0x1180",
+    "__isoc99_sscanf@plt": "0x1190",
+    "rand@plt": "0x11a0",
+    "__ctype_b_loc@plt": "0x11b0",
+    "_start": "0x11c0",
+    "deregister_tm_clones": "0x11f0",
+    "register_tm_clones": "0x1220",
+    "__do_global_dtors_aux": "0x1260",
+    "frame_dummy": "0x12a0",
+    "printLine": "0x12a9",
+    "printWLine": "0x12cf",
+    "printIntLine": "0x1304",
+    "printShortLine": "0x132f",
+    "printFloatLine": "0x135e",
+    "printLongLine": "0x1399",
+    "printLongLongLine": "0x13c7",
+    "printSizeTLine": "0x13f5",
+    "printHexCharLine": "0x1423",
+    "printWcharLine": "0x1451",
+    "printUnsignedLine": "0x14ae",
+    "printHexUnsignedCharLine": "0x14d9",
+    "printDoubleLine": "0x1507",
+    "printStructLine": "0x1538",
+    "printBytesLine": "0x156e",
+    "decodeHexChars": "0x15d4",
+    "decodeHexWChars": "0x16db",
+    "globalReturnsTrue": "0x17bd",
+    "globalReturnsFalse": "0x17cc",
+    "globalReturnsTrueOrFalse": "0x17db",
+    "good1": "0x17fd",
+    "good2": "0x1808",
+    "good3": "0x1813",
+    "good4": "0x181e",
+    "good5": "0x1829",
+    "good6": "0x1834",
+    "good7": "0x183f",
+    "good8": "0x184a",
+    "good9": "0x1855",
+    "bad1": "0x1860",
+    "bad2": "0x186b",
+    "bad3": "0x1876",
+    "bad4": "0x1881",
+    "bad5": "0x188c",
+    "bad6": "0x1897",
+    "bad7": "0x18a2",
+    "bad8": "0x18ad",
+    "bad9": "0x18b8",
+    "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad": "0x18c3",
+    "goodG2B": "0x1939",
+    "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_good": "0x19af",
+    "main": "0x19c4",
+    "_fini": "0x1a40"
+  },
+  "findings": [
+    {
+      "sink_type": "strcpy",
+      "sink_group": "A",
+      "sink_ordinal": 1,
+      "sink_code": "strcpy((i8*)stack_var_-37, (i8*)stack_var_-27)",
+      "sink_id": 30064771526,
+      "sink_method_full_name": "strcpy",
+      "in_function": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad",
+      "vulnerable": false,
+      "cwe_tags": [
+        "CWE-119",
+        "CWE-120",
+        "CWE-121",
+        "CWE-787",
+        "CWE-125",
+        "CWE-126"
+      ],
+      "assembly_function_address": "0x18c3",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1911",
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 30064771527,
+          "role": "dst",
+          "cwe_tags": [
+            "CWE-119",
+            "CWE-120",
+            "CWE-121",
+            "CWE-787"
+          ],
+          "dst_kind": "stack",
+          "heap_alloc_size": null,
+          "is_inter_proc": false,
+          "is_tainted": false,
+          "entry_function": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad",
+          "external_entry": null,
+          "caller_paths": [
+            [
+              {
+                "id": 68719477154,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-37",
+                "function": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 68719477155,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-37",
+                "function": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 68719477158,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-37",
+                "function": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 30064771527,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-37",
+                "function": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad",
+                "param_order": -1,
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad"
+            ]
+          ]
+        },
+        {
+          "arg_index": 2,
+          "arg_id": 30064771528,
+          "role": "src",
+          "cwe_tags": [
+            "CWE-119",
+            "CWE-120",
+            "CWE-121",
+            "CWE-125",
+            "CWE-126"
+          ],
+          "dst_kind": "n/a",
+          "heap_alloc_size": null,
+          "is_inter_proc": false,
+          "is_tainted": false,
+          "entry_function": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad",
+          "external_entry": null,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313303,
+                "label": "LITERAL",
+                "code": "4702111234474983745",
+                "function": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 30064771524,
+                "label": "CALL",
+                "code": "*stack_var_-27",
+                "function": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 68719477159,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-27",
+                "function": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 30064771528,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-27",
+                "function": "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad",
+                "param_order": -1,
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "CWE121_Stack_Based_Buffer_Overflow__CWE193_char_declare_cpy_16_bad"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sink_type": "strcpy",
+      "sink_group": "A",
+      "sink_ordinal": 1,
+      "sink_code": "strcpy((i8*)stack_var_-38, (i8*)stack_var_-27)",
+      "sink_id": 30064771552,
+      "sink_method_full_name": "strcpy",
+      "in_function": "goodG2B",
+      "vulnerable": false,
+      "cwe_tags": [
+        "CWE-119",
+        "CWE-120",
+        "CWE-121",
+        "CWE-787",
+        "CWE-125",
+        "CWE-126"
+      ],
+      "assembly_function_address": "0x1939",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1987",
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 30064771553,
+          "role": "dst",
+          "cwe_tags": [
+            "CWE-119",
+            "CWE-120",
+            "CWE-121",
+            "CWE-787"
+          ],
+          "dst_kind": "stack",
+          "heap_alloc_size": null,
+          "is_inter_proc": false,
+          "is_tainted": false,
+          "entry_function": "goodG2B",
+          "external_entry": null,
+          "caller_paths": [
+            [
+              {
+                "id": 68719477172,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-38",
+                "function": "goodG2B",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 68719477173,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-38",
+                "function": "goodG2B",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 68719477176,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-38",
+                "function": "goodG2B",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 30064771553,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-38",
+                "function": "goodG2B",
+                "param_order": -1,
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "goodG2B"
+            ]
+          ]
+        },
+        {
+          "arg_index": 2,
+          "arg_id": 30064771554,
+          "role": "src",
+          "cwe_tags": [
+            "CWE-119",
+            "CWE-120",
+            "CWE-121",
+            "CWE-125",
+            "CWE-126"
+          ],
+          "dst_kind": "n/a",
+          "heap_alloc_size": null,
+          "is_inter_proc": false,
+          "is_tainted": false,
+          "entry_function": "goodG2B",
+          "external_entry": null,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313308,
+                "label": "LITERAL",
+                "code": "4702111234474983745",
+                "function": "goodG2B",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 30064771550,
+                "label": "CALL",
+                "code": "*stack_var_-27",
+                "function": "goodG2B",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 68719477177,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-27",
+                "function": "goodG2B",
+                "param_order": -1,
+                "is_external": false
+              },
+              {
+                "id": 30064771554,
+                "label": "CALL",
+                "code": "(i8*)stack_var_-27",
+                "function": "goodG2B",
+                "param_order": -1,
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "goodG2B"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 6518.423,
+    "cpg_load_ms": 514,
+    "query_logic_ms": 72,
+    "docker_jvm_overhead_ms": 5932.423
+  }
+}

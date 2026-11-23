@@ -1,0 +1,109 @@
+{
+  "binary": "CWE-676_01340",
+  "query_name": "cwe_676",
+  "cpg_load_ms": 1438,
+  "query_logic_ms": 33,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-676",
+  "checker_description": "Use of Potentially Dangerous Function",
+  "detection_method": "name-match enumeration, no taint tracking",
+  "functions_searched": "strcpy, strncpy, stpcpy, stpncpy, wcscpy, wcsncpy, wcpcpy, wcpncpy, strcat, strncat, wcscat, wcsncat, sprintf, vsprintf, snprintf, vsnprintf, swprintf, vswprintf, scanf, sscanf, fscanf, vscanf, vsscanf, vfscanf, wscanf, swscanf, gets, memcpy, memmove, memset, memcmp, alloca, _alloca, wmemcpy, wmemmove, wmemset, wmemcmp, strlen, strtok, strtok_r, wcslen, wcstok, realpath, getwd, gethostbyname, gethostbyaddr, wctomb, wcrtomb, wcstombs, wcsrtombs, wcsnrtombs, __strcpy_chk, __strncpy_chk, __strcat_chk, __strncat_chk, __sprintf_chk, __vsprintf_chk, __snprintf_chk, __vsnprintf_chk, __memcpy_chk, __memmove_chk, __memset_chk, __gets_chk",
+  "sources": [
+    "https://github.com/intel/safestringlib/wiki/SDL-List-of-Banned-Functions",
+    "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)",
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_676/index.html",
+    "https://cwe.mitre.org/data/definitions/676.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771084,
+      "in_function": "function_1080",
+      "callee_name": "strlen",
+      "category": "inspect",
+      "note": "Assumes null-termination; can over-read if violated",
+      "code": "strlen(s)",
+      "address": null,
+      "sink_type": "strlen",
+      "sink_code": "strlen(s)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771089,
+      "in_function": "function_10b0",
+      "callee_name": "stpncpy",
+      "category": "copy",
+      "note": "Same risk profile as strncpy",
+      "code": "stpncpy(dest, src, n)",
+      "address": null,
+      "sink_type": "stpncpy",
+      "sink_code": "stpncpy(dest, src, n)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771132,
+      "in_function": "function_bad",
+      "callee_name": "stpncpy",
+      "category": "copy",
+      "note": "Same risk profile as strncpy",
+      "code": "stpncpy((i8*)stack_var_-120, tmp1, 100)",
+      "address": null,
+      "sink_type": "stpncpy",
+      "sink_code": "stpncpy((i8*)stack_var_-120, tmp1, 100)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771158,
+      "in_function": "function_good",
+      "callee_name": "stpncpy",
+      "category": "copy",
+      "note": "Same risk profile as strncpy",
+      "code": "stpncpy((i8*)stack_var_-120, tmp1, tmp4)",
+      "address": null,
+      "sink_type": "stpncpy",
+      "sink_code": "stpncpy((i8*)stack_var_-120, tmp1, tmp4)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771161,
+      "in_function": "function_good",
+      "callee_name": "stpncpy",
+      "category": "copy",
+      "note": "Same risk profile as strncpy",
+      "code": "stpncpy((i8*)stack_var_-120, tmp1, 99)",
+      "address": null,
+      "sink_type": "stpncpy",
+      "sink_code": "stpncpy((i8*)stack_var_-120, tmp1, 99)",
+      "sink_ordinal": 2,
+      "sink_address": null
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771152,
+      "in_function": "function_good",
+      "callee_name": "strlen",
+      "category": "inspect",
+      "note": "Assumes null-termination; can over-read if violated",
+      "code": "strlen(tmp1)",
+      "address": null,
+      "sink_type": "strlen",
+      "sink_code": "strlen(tmp1)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 18482.514,
+    "cpg_load_ms": 1438,
+    "query_logic_ms": 33,
+    "docker_jvm_overhead_ms": 17011.514
+  }
+}

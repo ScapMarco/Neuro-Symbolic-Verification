@@ -1,0 +1,247 @@
+{
+  "binary": "llama2-13B-7202",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 815,
+  "query_logic_ms": 42,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(24)",
+      "sink_id": 30064771126,
+      "sink_method_full_name": "malloc",
+      "in_function": "allocate_memory",
+      "pattern_match": false,
+      "assembly_function_address": "0x1189",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x119e",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "allocate_memory",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313232,
+                "label": "LITERAL",
+                "code": "24",
+                "function": "allocate_memory",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "allocate_memory"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(tmp2)",
+      "sink_id": 30064771132,
+      "sink_method_full_name": "malloc",
+      "in_function": "allocate_memory",
+      "pattern_match": false,
+      "assembly_function_address": "0x1189",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11ae",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "allocate_memory",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313240,
+                "label": "LITERAL",
+                "code": "300",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 111669149706,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "allocate_memory",
+                "is_external": false
+              },
+              {
+                "id": 68719476775,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "allocate_memory",
+                "is_external": false
+              },
+              {
+                "id": 30064771130,
+                "label": "CALL",
+                "code": "(i32)arg1",
+                "function": "allocate_memory",
+                "is_external": false
+              },
+              {
+                "id": 68719476774,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "allocate_memory",
+                "is_external": false
+              },
+              {
+                "id": 68719476777,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "allocate_memory",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313238,
+                "label": "LITERAL",
+                "code": "100",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 111669149706,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "allocate_memory",
+                "is_external": false
+              },
+              {
+                "id": 68719476775,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "allocate_memory",
+                "is_external": false
+              },
+              {
+                "id": 30064771130,
+                "label": "CALL",
+                "code": "(i32)arg1",
+                "function": "allocate_memory",
+                "is_external": false
+              },
+              {
+                "id": 68719476774,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "allocate_memory",
+                "is_external": false
+              },
+              {
+                "id": 68719476777,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "allocate_memory",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313239,
+                "label": "LITERAL",
+                "code": "200",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 111669149706,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "allocate_memory",
+                "is_external": false
+              },
+              {
+                "id": 68719476775,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "allocate_memory",
+                "is_external": false
+              },
+              {
+                "id": 30064771130,
+                "label": "CALL",
+                "code": "(i32)arg1",
+                "function": "allocate_memory",
+                "is_external": false
+              },
+              {
+                "id": 68719476774,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "allocate_memory",
+                "is_external": false
+              },
+              {
+                "id": 68719476777,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "allocate_memory",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main",
+              "allocate_memory"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 13447.644,
+    "cpg_load_ms": 815,
+    "query_logic_ms": 42,
+    "docker_jvm_overhead_ms": 12590.644
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1060",
+    "free@plt": "0x1070",
+    "printf@plt": "0x1080",
+    "malloc@plt": "0x1090",
+    "_start": "0x10a0",
+    "deregister_tm_clones": "0x10d0",
+    "register_tm_clones": "0x1100",
+    "__do_global_dtors_aux": "0x1140",
+    "frame_dummy": "0x1180",
+    "allocate_memory": "0x1189",
+    "deallocate_memory": "0x11de",
+    "print_memory_block": "0x1214",
+    "main": "0x124a",
+    "_fini": "0x12d0"
+  }
+}

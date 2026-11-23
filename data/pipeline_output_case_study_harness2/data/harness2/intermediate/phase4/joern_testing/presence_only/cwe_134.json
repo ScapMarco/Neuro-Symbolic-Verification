@@ -1,0 +1,918 @@
+{
+  "binary": "harness2",
+  "query_name": "cwe_134",
+  "cpg_load_ms": 1051,
+  "query_logic_ms": 2143,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-134",
+  "checker_description": "Use of Externally-Controlled Format String",
+  "detection_method": "backward taint walk from format-string argument to argv/argc or known input sources",
+  "sinks_searched": "printf, fprintf, sprintf, snprintf, vprintf, vfprintf, vsprintf, vsnprintf, scanf, __isoc99_scanf, sscanf, __isoc99_sscanf, fscanf, __isoc99_fscanf, vscanf, vsscanf, vfscanf, syslog, vsyslog, warn, warnx, err, errx",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_134/index.html",
+    "https://cwe.mitre.org/data/definitions/134.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(ERROR: %s\n, stack_var_-1224)",
+      "sink_id": 30064773340,
+      "sink_method_full_name": "printf",
+      "in_function": "Error",
+      "entry_function": "Error",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313616,
+            "label": "LITERAL",
+            "code": "ERROR: %s\n",
+            "function": "Error",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "Error"
+        ]
+      ],
+      "assembly_function_address": "0x2d74",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x2e49"
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "vsprintf",
+      "sink_ordinal": 1,
+      "sink_code": "vsprintf((i8*)stack_var_-1224, tmp21, tmp20)",
+      "sink_id": 30064773335,
+      "sink_method_full_name": "vsprintf",
+      "in_function": "Error",
+      "entry_function": "Error",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": true,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313474,
+            "label": "LITERAL",
+            "code": "out of memory",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 30064772482,
+            "label": "CALL",
+            "code": "(i64)out of memory",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 111669149773,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478849,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 30064773333,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478848,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478852,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Error",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313450,
+            "label": "LITERAL",
+            "code": "out of memory",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 30064772367,
+            "label": "CALL",
+            "code": "(i64)out of memory",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 111669149773,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478849,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 30064773333,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478848,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478852,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Error",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313462,
+            "label": "LITERAL",
+            "code": "out of memory",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 30064772408,
+            "label": "CALL",
+            "code": "(i64)out of memory",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 111669149773,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478849,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 30064773333,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478848,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478852,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Error",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313561,
+            "label": "LITERAL",
+            "code": "out of memory",
+            "function": "FindQuakeFilesWithPakFilter",
+            "is_external": false
+          },
+          {
+            "id": 30064772993,
+            "label": "CALL",
+            "code": "(i64)out of memory",
+            "function": "FindQuakeFilesWithPakFilter",
+            "is_external": false
+          },
+          {
+            "id": 111669149773,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478849,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 30064773333,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478848,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478852,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Error",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313495,
+            "label": "LITERAL",
+            "code": "out of memory",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 30064772592,
+            "label": "CALL",
+            "code": "(i64)out of memory",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 111669149773,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478849,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 30064773333,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478848,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478852,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Error",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313396,
+            "label": "LITERAL",
+            "code": "out of memory",
+            "function": "FindQuakeFilesInZip",
+            "is_external": false
+          },
+          {
+            "id": 30064772117,
+            "label": "CALL",
+            "code": "(i64)out of memory",
+            "function": "FindQuakeFilesInZip",
+            "is_external": false
+          },
+          {
+            "id": 111669149773,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478849,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 30064773333,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478848,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478852,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Error",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "FindQuakeFilesInPak",
+          "Error"
+        ],
+        [
+          "FindQuakeFilesWithPakFilter",
+          "Error"
+        ],
+        [
+          "FindQuakeFilesInZip",
+          "Error"
+        ]
+      ],
+      "assembly_function_address": "0x2d74",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x2e2b"
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(can't close log file %s\n, (i8*)global_var_7120)",
+      "sink_id": 30064774982,
+      "sink_method_full_name": "printf",
+      "in_function": "Log_Close",
+      "entry_function": "Log_Close",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313952,
+            "label": "LITERAL",
+            "code": "can't close log file %s\n",
+            "function": "Log_Close",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "Log_Close"
+        ]
+      ],
+      "assembly_function_address": "0x4550",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x45a1"
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 2,
+      "sink_code": "printf(Closed log %s\n, (i8*)global_var_7120)",
+      "sink_id": 30064774990,
+      "sink_method_full_name": "printf",
+      "in_function": "Log_Close",
+      "entry_function": "Log_Close",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313955,
+            "label": "LITERAL",
+            "code": "Closed log %s\n",
+            "function": "Log_Close",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "Log_Close"
+        ]
+      ],
+      "assembly_function_address": "0x4550",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x45cc"
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "vsprintf",
+      "sink_ordinal": 1,
+      "sink_code": "vsprintf((i8*)stack_var_-2248, (i8*)arg1, tmp21)",
+      "sink_id": 30064775145,
+      "sink_method_full_name": "vsprintf",
+      "in_function": "Log_Write",
+      "entry_function": "Log_Write",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": true,
+      "caller_paths": [
+        [
+          {
+            "id": 68719478851,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-1224",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478855,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-1224",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478857,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-1224",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 68719478859,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-1224",
+            "function": "Error",
+            "is_external": false
+          },
+          {
+            "id": 111669149828,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "Log_Write",
+            "is_external": false
+          },
+          {
+            "id": 68719480633,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "Log_Write",
+            "is_external": false
+          },
+          {
+            "id": 30064775147,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "Log_Write",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 68719478910,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-1224",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478914,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-1224",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478916,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-1224",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478918,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-1224",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 111669149828,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "Log_Write",
+            "is_external": false
+          },
+          {
+            "id": 68719480633,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "Log_Write",
+            "is_external": false
+          },
+          {
+            "id": 30064775147,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "Log_Write",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "Error",
+          "Log_Write"
+        ],
+        [
+          "Warning",
+          "Log_Write"
+        ]
+      ],
+      "assembly_function_address": "0x4695",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x475c"
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(WARNING: %s\n, stack_var_-1224)",
+      "sink_id": 30064773398,
+      "sink_method_full_name": "printf",
+      "in_function": "Warning",
+      "entry_function": "Warning",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313621,
+            "label": "LITERAL",
+            "code": "WARNING: %s\n",
+            "function": "Warning",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "Warning"
+        ]
+      ],
+      "assembly_function_address": "0x2e71",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x2f46"
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "vsprintf",
+      "sink_ordinal": 1,
+      "sink_code": "vsprintf((i8*)stack_var_-1224, tmp21, tmp20)",
+      "sink_id": 30064773393,
+      "sink_method_full_name": "vsprintf",
+      "in_function": "Warning",
+      "entry_function": "Warning",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": true,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313424,
+            "label": "LITERAL",
+            "code": "can't open pak file %s",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 30064772282,
+            "label": "CALL",
+            "code": "(i64)can't open pak file %s",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 111669149779,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478908,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 30064773391,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478907,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478911,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Warning",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313441,
+            "label": "LITERAL",
+            "code": "invalid pak file %s",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 30064772335,
+            "label": "CALL",
+            "code": "(i64)invalid pak file %s",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 111669149779,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478908,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 30064773391,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478907,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478911,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Warning",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313454,
+            "label": "LITERAL",
+            "code": "can't read the Quake pak file dir entries from %s",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 30064772383,
+            "label": "CALL",
+            "code": "(i64)can't read the Quake pak file dir entries from %s",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 111669149779,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478908,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 30064773391,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478907,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478911,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Warning",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313481,
+            "label": "LITERAL",
+            "code": "can't read the Sin pak file dir entries from %s",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 30064772508,
+            "label": "CALL",
+            "code": "(i64)can't read the Sin pak file dir entries from %s",
+            "function": "FindQuakeFilesInPak",
+            "is_external": false
+          },
+          {
+            "id": 111669149779,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478908,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 30064773391,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478907,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Warning",
+            "is_external": false
+          },
+          {
+            "id": 68719478911,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "Warning",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "FindQuakeFilesInPak",
+          "Warning"
+        ]
+      ],
+      "assembly_function_address": "0x2e71",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x2f28"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 9475.312,
+    "cpg_load_ms": 1051,
+    "query_logic_ms": 2143,
+    "docker_jvm_overhead_ms": 6281.312
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x11c0",
+    "globfree@plt": "0x11d0",
+    "free@plt": "0x11e0",
+    "strcasecmp@plt": "0x11f0",
+    "strcpy@plt": "0x1200",
+    "toupper@plt": "0x1210",
+    "puts@plt": "0x1220",
+    "fread@plt": "0x1230",
+    "fclose@plt": "0x1240",
+    "strlen@plt": "0x1250",
+    "__stack_chk_fail@plt": "0x1260",
+    "printf@plt": "0x1270",
+    "fputs@plt": "0x1280",
+    "memset@plt": "0x1290",
+    "ftell@plt": "0x12a0",
+    "stat@plt": "0x12b0",
+    "memcpy@plt": "0x12c0",
+    "malloc@plt": "0x12d0",
+    "fflush@plt": "0x12e0",
+    "fseek@plt": "0x12f0",
+    "memmove@plt": "0x1300",
+    "vsprintf@plt": "0x1310",
+    "fopen@plt": "0x1320",
+    "strcat@plt": "0x1330",
+    "glob@plt": "0x1340",
+    "exit@plt": "0x1350",
+    "_start": "0x1360",
+    "deregister_tm_clones": "0x1390",
+    "register_tm_clones": "0x13c0",
+    "__do_global_dtors_aux": "0x1400",
+    "frame_dummy": "0x1440",
+    "GetArgumentFiles": "0x1449",
+    "main": "0x1678",
+    "QuakeFileExtensionType": "0x16d5",
+    "QuakeFileType": "0x1757",
+    "StringContains": "0x1800",
+    "FileFilter": "0x190b",
+    "FindQuakeFilesInZip": "0x1d75",
+    "FindQuakeFilesInPak": "0x207a",
+    "FindQuakeFilesWithPakFilter": "0x2645",
+    "FindQuakeFiles": "0x2b1c",
+    "ConvertPath": "0x2ca9",
+    "AppendPathSeperator": "0x2ce8",
+    "Error": "0x2d74",
+    "Warning": "0x2e71",
+    "ExtractFileExtension": "0x2f79",
+    "LittleLong": "0x2ff0",
+    "unzlocal_getShort": "0x3000",
+    "unzlocal_getLong": "0x306a",
+    "unzlocal_SearchCentralDir": "0x30d2",
+    "unzOpen": "0x32ae",
+    "unzClose": "0x370d",
+    "unzGetGlobalInfo": "0x3778",
+    "unzlocal_DosDateToTmuDate": "0x37bc",
+    "unzlocal_GetCurrentFileInfoInternal": "0x3858",
+    "unzGetCurrentFileInfo": "0x4017",
+    "unzGoToFirstFile": "0x4078",
+    "unzGoToNextFile": "0x4119",
+    "unzCloseCurrentFile": "0x4226",
+    "inflate_blocks_reset": "0x42ef",
+    "inflate_blocks_free": "0x43f7",
+    "inflate_codes_free": "0x4486",
+    "inflateEnd": "0x44b9",
+    "Log_Close": "0x4550",
+    "Log_UnifyEndOfLine": "0x45d3",
+    "Log_Write": "0x4695",
+    "_fini": "0x47b4"
+  }
+}

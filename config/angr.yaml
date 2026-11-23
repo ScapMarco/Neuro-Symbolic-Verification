@@ -1,0 +1,271 @@
+# angr settings
+
+# =============================================================================
+# Symbolic Execution Pipeline — Tunable Parameters
+# Modify these values to trade off coverage vs. performance.
+# angr defaults are shown inline where applicable.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# CFG Analysis
+# -----------------------------------------------------------------------------
+
+# Whether to run CFGFast at initialization (fast static disassembly).
+# Disable only for debugging — CFG is required for waypoint resolution.
+# angr default: n/a (you choose whether to run it)
+RUN_CFG_FAST: true
+
+# CFGFast tuning parameters.
+# angr default: normalize=false
+CFG_FAST_NORMALIZE: false
+# angr default: resolve_indirect_jumps=true
+CFG_FAST_RESOLVE_INDIRECT_JUMPS: true
+# angr default: force_complete_scan=true
+CFG_FAST_FORCE_COMPLETE_SCAN: true
+
+# Whether to run CFGEmulated after CFGFast.
+# Much more complete but significantly slower (minutes on large binaries).
+# angr default: n/a (you choose whether to run it)
+RUN_CFG_EMULATED: false
+
+# CFGEmulated tuning parameters.
+# angr default: context_sensitivity_level=1
+CFG_EMULATED_CONTEXT_SENSITIVITY: 1
+# angr default: max_iterations=1 (per node, before giving up on that node)
+CFG_EMULATED_MAX_ITERATIONS: 1
+# angr default: enable_symbolic_backtracking=true
+CFG_EMULATED_ENABLE_SYMBOLIC_BACKTRACKING: true
+
+
+# -----------------------------------------------------------------------------
+# Exploration limits
+# -----------------------------------------------------------------------------
+
+# Maximum number of steps angr's SimulationManager will take before giving up.
+# Higher = more coverage, more time. Lower = faster, may miss deep paths.
+# Typical range: 500 (fast) to 5000 (thorough).
+# angr default: no limit (runs until find/avoid conditions met or stash empty)
+# NOTE: commented out = no limit. Uncomment to enforce a cap.
+# MAX_EXPLORATION_STEPS: 5000
+MAX_EXPLORATION_STEPS: 5000
+
+# Maximum number of active states allowed before pruning the frontier.
+# Prevents state explosion on highly branching binaries.
+# angr default: no limit (active stash grows unboundedly)
+# NOTE: commented out = no limit. Uncomment to enforce a cap.
+# MAX_ACTIVE_STATES: 1000
+MAX_ACTIVE_STATES: 1000
+
+
+# -----------------------------------------------------------------------------
+# Symbolic input sizes
+# -----------------------------------------------------------------------------
+
+# Size in bytes of each symbolic argv slot.
+# 256 bytes is enough to trigger most stack overflows.
+# Increase if the binary checks for long inputs before the sink.
+# angr default: n/a (BVS width is caller's choice)
+#ARGV_SYMBOLIC_SIZE_BYTES: 256
+ARGV_SYMBOLIC_SIZE_BYTES: 2048
+
+# Default symbolic buffer size for source hooks (read, fgets, recv, etc.)
+# when the size argument is missing, zero, or implausibly large.
+# angr default: n/a (SimProcedure buffer size is caller's choice)
+# NOTE: must be > 0. Required for null termination — cannot be disabled.
+SOURCE_HOOK_DEFAULT_SIZE_BYTES: 256
+
+# Hard cap on source hook buffer size — prevents angr from allocating
+# enormous symbolic buffers when size is attacker-controlled (e.g. recv).
+# angr default: n/a (no cap imposed by angr)
+# NOTE: must be > 0. Required for null termination — cannot be disabled.
+SOURCE_HOOK_MAX_SIZE_BYTES: 4096
+
+
+
+# Maximum length of symbolic data passed to sinks when the 
+# sink policy does not specify a max_len.
+# (If we encounter a sink not in our registry)
+SINK_POLICY_DEFAULT_MAX_LEN: 128
+
+# -----------------------------------------------------------------------------
+# Witness / concretization
+# -----------------------------------------------------------------------------
+
+# Maximum number of bytes to display in the ASCII witness preview.
+# angr default: n/a (pure application logic)
+WITNESS_ASCII_PREVIEW_LEN: 80
+
+
+# -----------------------------------------------------------------------------
+# CFG analysis (legacy key — kept for backward compatibility)
+# -----------------------------------------------------------------------------
+
+# Superseded by RUN_CFG_FAST above. Will be removed in a future version.
+RUN_CFG_FAST_LEGACY: true
+
+
+# -----------------------------------------------------------------------------
+# Source hook constants
+# -----------------------------------------------------------------------------
+
+# Concrete stub string written into buffers when a source hook fires
+# incidentally on an argv-tainted finding (not on the taint path).
+# Must not include the null terminator — it is appended automatically.
+# Keep short — it just needs to be valid enough for execution to continue
+# past strlen/strcmp checks.
+# angr default: n/a
+SOURCE_HOOK_ARGV_STUB_STRING: "input"
+
+# Return register width in bits for x86-64.
+# ARCHITECTURAL CONSTANT — do not change unless targeting a different arch.
+# angr default: n/a (architecture-defined)
+SOURCE_HOOK_RETURN_REG_BITS: 64
+
+# Bit width of the ntohl return value (uint32_t = 32 bits).
+# ARCHITECTURAL CONSTANT — do not change.
+# angr default: n/a (protocol-defined)
+SOURCE_HOOK_NTOHL_BITS: 32
+
+# Bit width of the ntohs return value (uint16_t = 16 bits).
+# ARCHITECTURAL CONSTANT — do not change.
+# angr default: n/a (protocol-defined)
+SOURCE_HOOK_NTOHS_BITS: 16
+
+# Number of scanf items matched returned by HookScanfLike.
+# BEHAVIORAL CONSTANT — 1 means "one item successfully matched".
+# Changing this may confuse callers that check scanf's return value.
+# angr default: n/a
+SOURCE_HOOK_SCANF_ITEMS_MATCHED: 1
+
+
+
+
+
+
+# ---------------------------------------------------------------------------
+# _approach_rdi_rsp_derivation
+# ---------------------------------------------------------------------------
+
+# How many basic blocks to walk backward from the sink callsite when searching
+# for the instruction that last wrote rdi.
+# Too low  -> misses prologues with many setup instructions before the lea/mov.
+# Too high -> wastes time scanning irrelevant blocks from earlier functions.
+# 20 covers all observed Juliet patterns comfortably (typical: 3-8 blocks).
+RDI_DERIVATION_MAX_BBLS: 20
+
+
+
+# ---------------------------------------------------------------------------
+# _approach_lea_rdi_encoding
+# ---------------------------------------------------------------------------
+
+# How many basic blocks to walk backward when scanning for a lea rdi,[rbp-N].
+# Identical role to RDI_DERIVATION_MAX_BBLS — kept separate so they can be
+# tuned independently if one approach needs a wider or narrower window.
+LEA_RDI_MAX_BBLS: 20
+
+# Maximum tolerated delta (bytes) between the rdi value predicted by the
+# lea encoding and the actual concrete rdi at the sink callsite.
+# Delta > 0 means rdi was modified after the lea (e.g. pointer arithmetic
+# to address a struct field). A delta of 0 is exact. 
+# Set to 0 to require exact match (safe default for Juliet flat char buffers).
+# Raise only if you observe legitimate struct-field cases in your dataset.
+LEA_RDI_SANITY_DELTA: 0
+
+
+
+# ---------------------------------------------------------------------------
+# _approach_retaddr_frame_boundary
+# ---------------------------------------------------------------------------
+
+# Upper bound on the buf_size_estimate produced by retaddr_frame_boundary.
+# If rbp+8 - rdi exceeds this value the approach refuses to fire — rbp is
+# likely corrupt, not a frame pointer, or the binary uses a non-standard ABI.
+# 4096 covers any realistic single-function stack frame in the Juliet dataset.
+RETADDR_BOUNDARY_MAX_FRAME: 4096
+
+
+# ---------------------------------------------------------------------------
+# _approach_frame_prologue_sub
+# ---------------------------------------------------------------------------
+
+# Maximum number of instructions to scan from the function entry point when
+# searching for the frame-allocation 'sub rsp, N'.
+# GCC emits push rbp / mov rbp,rsp / sub rsp,N in the first 3-5 instructions.
+# 20 is generous enough to handle any observed prologue variant in Juliet.
+FRAME_PROLOGUE_MAX_INSNS: 20
+
+# Upper bound on the frame size extracted from 'sub rsp, N'.
+# Values above this threshold indicate a disassembly error or a function
+# with an abnormally large frame — refuse to report in either case.
+# 65536 (64KB) covers any realistic stack frame; OS stack limit is 8MB.
+FRAME_PROLOGUE_MAX_FRAME: 65536
+
+
+
+
+# ---------------------------------------------------------------------------
+# _approach_padding_threshold
+# ---------------------------------------------------------------------------
+
+# Fallback alignment threshold used when no confirmed alloca cases are
+# available yet to bootstrap the measured threshold.
+# 16 bytes is the x86-64 System V ABI stack alignment requirement.
+# GCC never emits alloca with padding > 16 for simple char buffers in Juliet.
+# This value is only used when bootstrapping has not yet fired — it is NOT
+# a global decision threshold. The bootstrapped measured value always wins
+# when available. Flagged as 'bootstrapped: false' in the output JSON so
+# fallback cases are distinguishable in the paper analysis.
+ABI_ALIGNMENT_DEFAULT: 16
+
+
+
+# ---------------------------------------------------------------------------
+# _run_concrete_path_replay — strlen walk (unbounded sinks)
+# ---------------------------------------------------------------------------
+
+# Maximum number of bytes to walk forward from rsi when computing operation_len
+# for unbounded sinks (strcat, strcpy — no rdx size argument).
+# The walk stops early if a null terminator is found before this limit.
+# If the limit is reached without finding a null, operation_len_capped is set
+# to True in the result dict and the finding is flagged in the output table.
+# 512 is conservative: Juliet unbounded-sink test cases use strings of at most
+# 100 bytes. Raise only if you observe legitimate longer strings in your dataset.
+MAX_STRLEN_WALK: 512
+
+
+
+
+# ── Heuristic aggregation strategy weights ─────────────────────────────────────
+# Used by _compute_heuristic_strategies when no Tier 1 / Tier 2 approach fires.
+# These are ordinal reliability ranks, not calibrated probabilities.
+# They encode a strict partial order over measurement directness:
+#   - frame_slot_adjacency / caller_frame_scan: weight 4
+#       Direct measurement of a LEA-encoded slot boundary in disassembly.
+#       Physical artifact of compiler register allocation; not a frame approximation.
+#   - retaddr_frame_boundary: weight 3
+#       Principled ABI upper bound (rbp+8 - rdi). Known +8 overestimate when
+#       the buffer is the topmost local. Loose but architecturally grounded.
+#   - frame_prologue_sub: weight 2
+#       Full frame size from prologue sub rsp, N. Always looser than retaddr bound.
+#   - padding_threshold: weight 1
+#       Fixed ABI alignment constant (16 bytes). Classifies alloca vs declare;
+#       makes no direct measurement of buffer size.
+# Weights are static constants; no fitting to Juliet or any other dataset.
+HEURISTIC_WEIGHT_FRAME_SLOT_ADJACENCY:   4
+HEURISTIC_WEIGHT_CALLER_FRAME_SCAN:      4
+HEURISTIC_WEIGHT_RETADDR_FRAME_BOUNDARY: 3
+HEURISTIC_WEIGHT_FRAME_PROLOGUE_SUB:     2
+HEURISTIC_WEIGHT_PADDING_THRESHOLD:      1
+
+# ── Spread gate threshold for spread_gated_consensus ──────────────────────────
+# When heuristic_buf_size_spread (max - min across retaddr_frame_boundary,
+# frame_prologue_sub, padding_threshold) is <= this value, the frame-bound
+# heuristics are considered consistent and the median buf_size is used.
+# When spread exceeds this value or is unavailable, falls back to the
+# conservative minimum. Threshold = 32 = 2 * ABI alignment slot (2 * 16).
+# Design choice, not a tuned parameter. The paper reports the observed spread
+# distribution on the evaluation set and the gate-fired rate per pipeline case.
+HEURISTIC_SPREAD_GATE_THRESHOLD: 32
+

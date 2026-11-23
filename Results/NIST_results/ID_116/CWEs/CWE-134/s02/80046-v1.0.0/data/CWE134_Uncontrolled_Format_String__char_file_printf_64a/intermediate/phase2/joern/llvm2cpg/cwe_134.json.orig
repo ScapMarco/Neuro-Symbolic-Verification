@@ -1,0 +1,881 @@
+{
+  "binary": "CWE134_Uncontrolled_Format_String__char_file_printf_64a",
+  "query_name": "cwe_134",
+  "cpg_load_ms": 1926,
+  "query_logic_ms": 368,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-134",
+  "checker_description": "Use of Externally-Controlled Format String",
+  "detection_method": "backward taint walk from format-string argument to argv/argc or known input sources",
+  "sinks_searched": "printf, fprintf, sprintf, snprintf, vprintf, vfprintf, vsprintf, vsnprintf, scanf, __isoc99_scanf, sscanf, __isoc99_sscanf, fscanf, __isoc99_fscanf, vscanf, vsscanf, vfscanf, syslog, vsyslog, warn, warnx, err, errx",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_134/index.html",
+    "https://cwe.mitre.org/data/definitions/134.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf((i8*)arg1)",
+      "sink_id": 30064771699,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_badSink",
+      "is_tainted": false,
+      "entry_function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_badSink",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": true,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313302,
+            "label": "LITERAL",
+            "code": "0",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771525,
+            "label": "CALL",
+            "code": "*stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477165,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771527,
+            "label": "CALL",
+            "code": "(i8*)stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771528,
+            "label": "CALL",
+            "code": "*stack_var_-144",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477207,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-144",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771573,
+            "label": "CALL",
+            "code": "(i64*)stack_var_-144",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 111669149742,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_badSink",
+            "is_external": false
+          },
+          {
+            "id": 68719477302,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_badSink",
+            "is_external": false
+          },
+          {
+            "id": 30064771700,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_badSink",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313302,
+            "label": "LITERAL",
+            "code": "0",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771525,
+            "label": "CALL",
+            "code": "*stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477165,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771527,
+            "label": "CALL",
+            "code": "(i8*)stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771528,
+            "label": "CALL",
+            "code": "*stack_var_-144",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771545,
+            "label": "CALL",
+            "code": "*stack_var_-144",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477207,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-144",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771573,
+            "label": "CALL",
+            "code": "(i64*)stack_var_-144",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 111669149742,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_badSink",
+            "is_external": false
+          },
+          {
+            "id": 68719477302,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_badSink",
+            "is_external": false
+          },
+          {
+            "id": 30064771700,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_badSink",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313302,
+            "label": "LITERAL",
+            "code": "0",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771525,
+            "label": "CALL",
+            "code": "*stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477165,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771527,
+            "label": "CALL",
+            "code": "(i8*)stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771528,
+            "label": "CALL",
+            "code": "*stack_var_-144",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771545,
+            "label": "CALL",
+            "code": "*stack_var_-144",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771561,
+            "label": "CALL",
+            "code": "*stack_var_-144",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477207,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-144",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771573,
+            "label": "CALL",
+            "code": "(i64*)stack_var_-144",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+            "is_external": false
+          },
+          {
+            "id": 111669149742,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_badSink",
+            "is_external": false
+          },
+          {
+            "id": 68719477302,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_badSink",
+            "is_external": false
+          },
+          {
+            "id": 30064771700,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_badSink",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "CWE134_Uncontrolled_Format_String__char_file_printf_64_bad",
+          "CWE134_Uncontrolled_Format_String__char_file_printf_64b_badSink"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf((i8*)arg1)",
+      "sink_id": 30064771704,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_goodG2BSink",
+      "is_tainted": false,
+      "entry_function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_goodG2BSink",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": true,
+      "caller_paths": [
+        [
+          {
+            "id": 68719477218,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "goodG2B",
+            "is_external": false
+          },
+          {
+            "id": 30064771588,
+            "label": "CALL",
+            "code": "(i64)stack_var_-120",
+            "function": "goodG2B",
+            "is_external": false
+          },
+          {
+            "id": 68719477217,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "goodG2B",
+            "is_external": false
+          },
+          {
+            "id": 68719477219,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "goodG2B",
+            "is_external": false
+          },
+          {
+            "id": 30064771590,
+            "label": "CALL",
+            "code": "*stack_var_-128",
+            "function": "goodG2B",
+            "is_external": false
+          },
+          {
+            "id": 68719477228,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-128",
+            "function": "goodG2B",
+            "is_external": false
+          },
+          {
+            "id": 111669149743,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_goodG2BSink",
+            "is_external": false
+          },
+          {
+            "id": 68719477307,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_goodG2BSink",
+            "is_external": false
+          },
+          {
+            "id": 30064771705,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "CWE134_Uncontrolled_Format_String__char_file_printf_64b_goodG2BSink",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "goodG2B",
+          "CWE134_Uncontrolled_Format_String__char_file_printf_64b_goodG2BSink"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "sscanf",
+      "sink_ordinal": 1,
+      "sink_code": "sscanf(tmp14, %02x, stack_var_-28)",
+      "sink_id": 30064771331,
+      "sink_address": null,
+      "sink_method_full_name": "sscanf",
+      "in_function": "decodeHexChars",
+      "is_tainted": false,
+      "entry_function": "decodeHexChars",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313269,
+            "label": "LITERAL",
+            "code": "%02x",
+            "function": "decodeHexChars",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "decodeHexChars"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(format)",
+      "sink_id": 30064771093,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "function_1180",
+      "is_tainted": false,
+      "entry_function": "function_1180",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 111669149701,
+            "label": "PARAM",
+            "code": "format",
+            "function": "function_1180",
+            "is_external": false
+          },
+          {
+            "id": 68719476755,
+            "label": "IDENTIFIER",
+            "code": "format",
+            "function": "function_1180",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "function_1180"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "sscanf",
+      "sink_ordinal": 1,
+      "sink_code": "sscanf(s, format)",
+      "sink_id": 30064771104,
+      "sink_address": null,
+      "sink_method_full_name": "sscanf",
+      "in_function": "function_11e0",
+      "is_tainted": false,
+      "entry_function": "function_11e0",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 111669149711,
+            "label": "PARAM",
+            "code": "format",
+            "function": "function_11e0",
+            "is_external": false
+          },
+          {
+            "id": 68719476775,
+            "label": "IDENTIFIER",
+            "code": "format",
+            "function": "function_11e0",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "function_11e0"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%02x, tmp3)",
+      "sink_id": 30064771307,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printBytesLine",
+      "is_tainted": false,
+      "entry_function": "printBytesLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313262,
+            "label": "LITERAL",
+            "code": "%02x",
+            "function": "printBytesLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printBytesLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%g\n, tmp3)",
+      "sink_id": 30064771277,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printDoubleLine",
+      "is_tainted": false,
+      "entry_function": "printDoubleLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313256,
+            "label": "LITERAL",
+            "code": "%g\n",
+            "function": "printDoubleLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printDoubleLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%f\n, tmp7)",
+      "sink_id": 30064771203,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printFloatLine",
+      "is_tainted": false,
+      "entry_function": "printFloatLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313240,
+            "label": "LITERAL",
+            "code": "%f\n",
+            "function": "printFloatLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printFloatLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%02x\n, tmp1)",
+      "sink_id": 30064771229,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printHexCharLine",
+      "is_tainted": false,
+      "entry_function": "printHexCharLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313246,
+            "label": "LITERAL",
+            "code": "%02x\n",
+            "function": "printHexCharLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printHexCharLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%02x\n, tmp1)",
+      "sink_id": 30064771264,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printHexUnsignedCharLine",
+      "is_tainted": false,
+      "entry_function": "printHexUnsignedCharLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313255,
+            "label": "LITERAL",
+            "code": "%02x\n",
+            "function": "printHexUnsignedCharLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printHexUnsignedCharLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%d\n, tmp)",
+      "sink_id": 30064771174,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printIntLine",
+      "is_tainted": false,
+      "entry_function": "printIntLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313238,
+            "label": "LITERAL",
+            "code": "%d\n",
+            "function": "printIntLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printIntLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%ld\n, tmp)",
+      "sink_id": 30064771209,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printLongLine",
+      "is_tainted": false,
+      "entry_function": "printLongLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313241,
+            "label": "LITERAL",
+            "code": "%ld\n",
+            "function": "printLongLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printLongLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%ld\n, tmp)",
+      "sink_id": 30064771215,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printLongLongLine",
+      "is_tainted": false,
+      "entry_function": "printLongLongLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313242,
+            "label": "LITERAL",
+            "code": "%ld\n",
+            "function": "printLongLongLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printLongLongLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%hd\n, tmp)",
+      "sink_id": 30064771180,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printShortLine",
+      "is_tainted": false,
+      "entry_function": "printShortLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313239,
+            "label": "LITERAL",
+            "code": "%hd\n",
+            "function": "printShortLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printShortLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%zu\n, arg1)",
+      "sink_id": 30064771219,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printSizeTLine",
+      "is_tainted": false,
+      "entry_function": "printSizeTLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313243,
+            "label": "LITERAL",
+            "code": "%zu\n",
+            "function": "printSizeTLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printSizeTLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%d -- %d\n, tmp3, tmp2)",
+      "sink_id": 30064771291,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printStructLine",
+      "is_tainted": false,
+      "entry_function": "printStructLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313259,
+            "label": "LITERAL",
+            "code": "%d -- %d\n",
+            "function": "printStructLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printStructLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%u\n, tmp)",
+      "sink_id": 30064771256,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printUnsignedLine",
+      "is_tainted": false,
+      "entry_function": "printUnsignedLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313253,
+            "label": "LITERAL",
+            "code": "%u\n",
+            "function": "printUnsignedLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printUnsignedLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%ls\n, stack_var_-24)",
+      "sink_id": 30064771241,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printWcharLine",
+      "is_tainted": false,
+      "entry_function": "printWcharLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313250,
+            "label": "LITERAL",
+            "code": "%ls\n",
+            "function": "printWcharLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printWcharLine"
+        ]
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 26096.182,
+    "cpg_load_ms": 1926,
+    "query_logic_ms": 368,
+    "docker_jvm_overhead_ms": 23802.182
+  }
+}

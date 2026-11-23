@@ -1,0 +1,269 @@
+{
+  "binary": "gpt35-44715",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1217,
+  "query_logic_ms": 380,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp14)",
+      "sink_id": 30064771329,
+      "sink_method_full_name": "malloc",
+      "in_function": "main",
+      "pattern_match": false,
+      "assembly_function_address": "0x1569",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1648",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "main",
+          "entry_kind": "argv",
+          "external_entry": "argv",
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149736,
+                "label": "PARAM",
+                "code": "argv",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476957,
+                "label": "IDENTIFIER",
+                "code": "argv",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771299,
+                "label": "CALL",
+                "code": "(i64)argv",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476956,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476959,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771301,
+                "label": "CALL",
+                "code": "tmp3 + 8",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476958,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476961,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771303,
+                "label": "CALL",
+                "code": "(i64*)tmp4",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476960,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476963,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771305,
+                "label": "CALL",
+                "code": "*tmp5",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771306,
+                "label": "CALL",
+                "code": "(i8*)*tmp5",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476962,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476965,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "fopen(tmp6, r)",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476964,
+                "label": "IDENTIFIER",
+                "code": "tmp7",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476967,
+                "label": "IDENTIFIER",
+                "code": "tmp7",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476975,
+                "label": "IDENTIFIER",
+                "code": "tmp7",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476977,
+                "label": "IDENTIFIER",
+                "code": "tmp7",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771324,
+                "label": "CALL",
+                "code": "ftell(tmp7)",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476976,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476980,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771327,
+                "label": "CALL",
+                "code": "tmp13 + 1",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476979,
+                "label": "IDENTIFIER",
+                "code": "tmp14",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476982,
+                "label": "IDENTIFIER",
+                "code": "tmp14",
+                "function": "main",
+                "is_external": true
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 13562.667,
+    "cpg_load_ms": 1217,
+    "query_logic_ms": 380,
+    "docker_jvm_overhead_ms": 11965.667
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1120",
+    "free@plt": "0x1130",
+    "putchar@plt": "0x1140",
+    "fread@plt": "0x1150",
+    "fclose@plt": "0x1160",
+    "printf@plt": "0x1170",
+    "rewind@plt": "0x1180",
+    "strcmp@plt": "0x1190",
+    "fprintf@plt": "0x11a0",
+    "ftell@plt": "0x11b0",
+    "malloc@plt": "0x11c0",
+    "fseek@plt": "0x11d0",
+    "fopen@plt": "0x11e0",
+    "strtok@plt": "0x11f0",
+    "exit@plt": "0x1200",
+    "fwrite@plt": "0x1210",
+    "_start": "0x1220",
+    "deregister_tm_clones": "0x1250",
+    "register_tm_clones": "0x1280",
+    "__do_global_dtors_aux": "0x12c0",
+    "frame_dummy": "0x1300",
+    "print_indentation": "0x1309",
+    "print_element": "0x1345",
+    "beautify_html": "0x140e",
+    "main": "0x1569",
+    "_fini": "0x16e0"
+  }
+}

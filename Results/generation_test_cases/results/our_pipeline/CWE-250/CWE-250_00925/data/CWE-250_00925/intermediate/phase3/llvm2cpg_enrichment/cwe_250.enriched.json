@@ -1,0 +1,81 @@
+{
+  "binary": "CWE-250_00925",
+  "query_name": "cwe_250",
+  "cpg_load_ms": 1111,
+  "query_logic_ms": 6,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-250",
+  "checker_description": "Execution with Unnecessary Privileges",
+  "detection_method": "Pure symbol presence check against privilege management APIs (setuid, setgid, chroot, etc.).",
+  "sinks_searched": "setresuid, setegid, chroot, setgid, setuid, setresgid, seteuid",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/250.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setresgid",
+      "sink_code": "setresgid(tmp, tmp, tmp)",
+      "sink_id": 30064771136,
+      "sink_ordinal": 1,
+      "in_function": "function_bad",
+      "pattern_only": true,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1223"
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setresgid",
+      "sink_code": "setresgid(tmp, tmp, tmp)",
+      "sink_id": 30064771168,
+      "sink_ordinal": 1,
+      "in_function": "function_good",
+      "pattern_only": true,
+      "assembly_function_address": "0x1299",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x12d3"
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setresgid",
+      "sink_code": "setresgid((i32)&0, (i32)&0, (i32)&0)",
+      "sink_id": 30064771185,
+      "sink_ordinal": 2,
+      "in_function": "function_good",
+      "pattern_only": true,
+      "assembly_function_address": "0x1299",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1341"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16408.545,
+    "cpg_load_ms": 1111,
+    "query_logic_ms": 6,
+    "docker_jvm_overhead_ms": 15291.545
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1090",
+    "fclose@plt": "0x10a0",
+    "__stack_chk_fail@plt": "0x10b0",
+    "setresgid@plt": "0x10c0",
+    "fgets@plt": "0x10d0",
+    "fopen@plt": "0x10e0",
+    "atoi@plt": "0x10f0",
+    "_start": "0x1100",
+    "deregister_tm_clones": "0x1130",
+    "register_tm_clones": "0x1160",
+    "__do_global_dtors_aux": "0x11a0",
+    "frame_dummy": "0x11e0",
+    "function_bad": "0x11e9",
+    "function_good": "0x1299",
+    "main": "0x135d",
+    "_fini": "0x13b0"
+  }
+}

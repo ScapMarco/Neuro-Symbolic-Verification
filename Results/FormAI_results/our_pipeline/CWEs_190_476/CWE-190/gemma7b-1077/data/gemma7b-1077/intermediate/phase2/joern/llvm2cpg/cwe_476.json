@@ -1,0 +1,68 @@
+{
+  "binary": "gemma7b-1077",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 977,
+  "query_logic_ms": 10,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771144,
+      "in_function": "main",
+      "callee_name": "fopen",
+      "assigned_var": "tmp1",
+      "deref_type": "call_arg",
+      "deref_code": "fseek(tmp1, 0, 2)",
+      "code": "fopen((i8*)stack_var_-1048, rb)",
+      "address": null,
+      "sink_type": "fopen",
+      "sink_code": "fopen((i8*)stack_var_-1048, rb)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    },
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771280,
+      "in_function": "main",
+      "callee_name": "fopen",
+      "assigned_var": "tmp29",
+      "deref_type": "call_arg",
+      "deref_code": "fwrite(tmp5, tmp3, 1, tmp29)",
+      "code": "fopen(watermarked_image.jpg, wb)",
+      "address": null,
+      "sink_type": "fopen",
+      "sink_code": "fopen(watermarked_image.jpg, wb)",
+      "sink_ordinal": 2,
+      "sink_address": null
+    },
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771155,
+      "in_function": "main",
+      "callee_name": "malloc",
+      "assigned_var": "tmp5",
+      "deref_type": "call_arg",
+      "deref_code": "fread(tmp5, tmp3, 1, tmp1)",
+      "code": "malloc(tmp4)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(tmp4)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 10826.292,
+    "cpg_load_ms": 977,
+    "query_logic_ms": 10,
+    "docker_jvm_overhead_ms": 9839.292
+  }
+}

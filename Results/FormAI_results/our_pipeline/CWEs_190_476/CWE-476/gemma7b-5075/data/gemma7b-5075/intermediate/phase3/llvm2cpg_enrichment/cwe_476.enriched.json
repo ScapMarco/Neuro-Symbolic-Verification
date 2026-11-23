@@ -1,0 +1,75 @@
+{
+  "binary": "gemma7b-5075",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 1065,
+  "query_logic_ms": 20,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771217,
+      "in_function": "addEdge",
+      "callee_name": "malloc",
+      "assigned_var": "tmp4",
+      "deref_type": "deref",
+      "deref_code": "*(i32*)tmp4",
+      "code": "malloc(16)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(16)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1237",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x126d"
+    },
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771330,
+      "in_function": "main",
+      "callee_name": "malloc",
+      "assigned_var": "tmp",
+      "deref_type": "deref",
+      "deref_code": "*tmp3",
+      "code": "malloc(16)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(16)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1357",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1368"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 10713.176,
+    "cpg_load_ms": 1065,
+    "query_logic_ms": 20,
+    "docker_jvm_overhead_ms": 9628.176
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1060",
+    "putchar@plt": "0x1070",
+    "printf@plt": "0x1080",
+    "malloc@plt": "0x1090",
+    "_start": "0x10a0",
+    "deregister_tm_clones": "0x10d0",
+    "register_tm_clones": "0x1100",
+    "__do_global_dtors_aux": "0x1140",
+    "frame_dummy": "0x1180",
+    "createNetwork": "0x1189",
+    "addEdge": "0x1237",
+    "printTopology": "0x129a",
+    "main": "0x1357",
+    "_fini": "0x13f4"
+  }
+}

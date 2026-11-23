@@ -1,0 +1,1526 @@
+{
+  "binary": "CWE-337_01094",
+  "query_name": "cwe_337",
+  "cpg_load_ms": 2301,
+  "query_logic_ms": 180,
+  "cpg_kind": "llvm2cpg",
+  "sinks_searched": "srand, srandom, srand48, srandom_r",
+  "function_addresses": {},
+  "findings": [
+    {
+      "sink_type": "srandom_r",
+      "sink_group": "PRNG_SEED",
+      "sink_ordinal": 1,
+      "sink_code": "srandom_r(seed, buf)",
+      "sink_id": 30064771093,
+      "sink_address": null,
+      "sink_method_full_name": "srandom_r",
+      "in_function": "function_1110",
+      "cwe_tags": [],
+      "seed_arg_id": 68719476757,
+      "seed_arg_code": "seed",
+      "is_literal_seed": false,
+      "is_predictable_tainted": false,
+      "predictable_entry": null,
+      "predictable_source_fn": null,
+      "paths": [
+        [
+          {
+            "id": 111669149703,
+            "label": "PARAM",
+            "code": "seed",
+            "function": "function_1110",
+            "param_order": 1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476757,
+            "label": "IDENTIFIER",
+            "code": "seed",
+            "function": "function_1110",
+            "param_order": -1,
+            "is_predictable": false
+          }
+        ],
+        [
+          {
+            "id": 111669149704,
+            "label": "PARAM",
+            "code": "buf",
+            "function": "function_1110",
+            "param_order": 2,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476758,
+            "label": "IDENTIFIER",
+            "code": "buf",
+            "function": "function_1110",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476757,
+            "label": "IDENTIFIER",
+            "code": "seed",
+            "function": "function_1110",
+            "param_order": -1,
+            "is_predictable": false
+          }
+        ],
+        [
+          {
+            "id": 68719476758,
+            "label": "IDENTIFIER",
+            "code": "buf",
+            "function": "function_1110",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476757,
+            "label": "IDENTIFIER",
+            "code": "seed",
+            "function": "function_1110",
+            "param_order": -1,
+            "is_predictable": false
+          }
+        ]
+      ]
+    },
+    {
+      "sink_type": "srandom_r",
+      "sink_group": "PRNG_SEED",
+      "sink_ordinal": 1,
+      "sink_code": "srandom_r(12345, (random_data*)stack_var_-328)",
+      "sink_id": 30064771142,
+      "sink_address": null,
+      "sink_method_full_name": "srandom_r",
+      "in_function": "function_bad",
+      "cwe_tags": [
+        "CWE-337"
+      ],
+      "seed_arg_id": 90194313235,
+      "seed_arg_code": "12345",
+      "is_literal_seed": true,
+      "is_predictable_tainted": false,
+      "predictable_entry": null,
+      "predictable_source_fn": null,
+      "paths": [
+        [
+          {
+            "id": 90194313235,
+            "label": "LITERAL",
+            "code": "12345",
+            "function": "function_bad",
+            "param_order": -1,
+            "is_predictable": false
+          }
+        ]
+      ]
+    },
+    {
+      "sink_type": "srandom_r",
+      "sink_group": "PRNG_SEED",
+      "sink_ordinal": 1,
+      "sink_code": "srandom_r(tmp11, (random_data*)stack_var_-344)",
+      "sink_id": 30064771191,
+      "sink_address": null,
+      "sink_method_full_name": "srandom_r",
+      "in_function": "function_good",
+      "cwe_tags": [
+        "CWE-337"
+      ],
+      "seed_arg_id": 68719476837,
+      "seed_arg_code": "tmp11",
+      "is_literal_seed": true,
+      "is_predictable_tainted": true,
+      "predictable_entry": "*stack_var_-356",
+      "predictable_source_fn": null,
+      "paths": [
+        [
+          {
+            "id": 90194313242,
+            "label": "LITERAL",
+            "code": "4",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476811,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476815,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771166,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 90194313243,
+            "label": "LITERAL",
+            "code": "1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476811,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476815,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771166,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 90194313239,
+            "label": "LITERAL",
+            "code": "/dev/urandom",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771158,
+            "label": "CALL",
+            "code": "fopen(/dev/urandom, r)",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476807,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476809,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476812,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476811,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476815,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771166,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 90194313240,
+            "label": "LITERAL",
+            "code": "r",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771158,
+            "label": "CALL",
+            "code": "fopen(/dev/urandom, r)",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476807,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476809,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476812,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476811,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476815,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771166,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 90194313241,
+            "label": "LITERAL",
+            "code": "nullptr",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476809,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476812,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476811,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476815,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771166,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 68719476812,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476811,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476815,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771166,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 90194313242,
+            "label": "LITERAL",
+            "code": "4",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476812,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476811,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476815,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771166,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 90194313243,
+            "label": "LITERAL",
+            "code": "1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476812,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476811,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476815,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771166,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 30064771171,
+            "label": "CALL",
+            "code": "getpid()",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476818,
+            "label": "IDENTIFIER",
+            "code": "tmp6",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476820,
+            "label": "IDENTIFIER",
+            "code": "tmp6",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771173,
+            "label": "CALL",
+            "code": "tmp6 ^ tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476819,
+            "label": "IDENTIFIER",
+            "code": "tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476823,
+            "label": "IDENTIFIER",
+            "code": "tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771175,
+            "label": "CALL",
+            "code": "(i64)tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476822,
+            "label": "IDENTIFIER",
+            "code": "tmp8",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476824,
+            "label": "IDENTIFIER",
+            "code": "tmp8",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771177,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 90194313244,
+            "label": "LITERAL",
+            "code": "nullptr",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771169,
+            "label": "CALL",
+            "code": "time(nullptr)",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476817,
+            "label": "IDENTIFIER",
+            "code": "tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476821,
+            "label": "IDENTIFIER",
+            "code": "tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476820,
+            "label": "IDENTIFIER",
+            "code": "tmp6",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771173,
+            "label": "CALL",
+            "code": "tmp6 ^ tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476819,
+            "label": "IDENTIFIER",
+            "code": "tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476823,
+            "label": "IDENTIFIER",
+            "code": "tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771175,
+            "label": "CALL",
+            "code": "(i64)tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476822,
+            "label": "IDENTIFIER",
+            "code": "tmp8",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476824,
+            "label": "IDENTIFIER",
+            "code": "tmp8",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771177,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 68719476821,
+            "label": "IDENTIFIER",
+            "code": "tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476820,
+            "label": "IDENTIFIER",
+            "code": "tmp6",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771173,
+            "label": "CALL",
+            "code": "tmp6 ^ tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476819,
+            "label": "IDENTIFIER",
+            "code": "tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476823,
+            "label": "IDENTIFIER",
+            "code": "tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771175,
+            "label": "CALL",
+            "code": "(i64)tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476822,
+            "label": "IDENTIFIER",
+            "code": "tmp8",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476824,
+            "label": "IDENTIFIER",
+            "code": "tmp8",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771177,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 90194313244,
+            "label": "LITERAL",
+            "code": "nullptr",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771169,
+            "label": "CALL",
+            "code": "time(nullptr)",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476817,
+            "label": "IDENTIFIER",
+            "code": "tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476821,
+            "label": "IDENTIFIER",
+            "code": "tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771173,
+            "label": "CALL",
+            "code": "tmp6 ^ tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476819,
+            "label": "IDENTIFIER",
+            "code": "tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476823,
+            "label": "IDENTIFIER",
+            "code": "tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771175,
+            "label": "CALL",
+            "code": "(i64)tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476822,
+            "label": "IDENTIFIER",
+            "code": "tmp8",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476824,
+            "label": "IDENTIFIER",
+            "code": "tmp8",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771177,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 30064771171,
+            "label": "CALL",
+            "code": "getpid()",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476818,
+            "label": "IDENTIFIER",
+            "code": "tmp6",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476820,
+            "label": "IDENTIFIER",
+            "code": "tmp6",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476821,
+            "label": "IDENTIFIER",
+            "code": "tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771173,
+            "label": "CALL",
+            "code": "tmp6 ^ tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476819,
+            "label": "IDENTIFIER",
+            "code": "tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476823,
+            "label": "IDENTIFIER",
+            "code": "tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771175,
+            "label": "CALL",
+            "code": "(i64)tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476822,
+            "label": "IDENTIFIER",
+            "code": "tmp8",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476824,
+            "label": "IDENTIFIER",
+            "code": "tmp8",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771177,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 68719476820,
+            "label": "IDENTIFIER",
+            "code": "tmp6",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476821,
+            "label": "IDENTIFIER",
+            "code": "tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771173,
+            "label": "CALL",
+            "code": "tmp6 ^ tmp5",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476819,
+            "label": "IDENTIFIER",
+            "code": "tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476823,
+            "label": "IDENTIFIER",
+            "code": "tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771175,
+            "label": "CALL",
+            "code": "(i64)tmp7",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476822,
+            "label": "IDENTIFIER",
+            "code": "tmp8",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476824,
+            "label": "IDENTIFIER",
+            "code": "tmp8",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771177,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771188,
+            "label": "CALL",
+            "code": "*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 30064771189,
+            "label": "CALL",
+            "code": "(i32)*stack_var_-356",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476834,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 30064771192,
+            "label": "CALL",
+            "code": "(random_data*)stack_var_-344",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ],
+        [
+          {
+            "id": 68719476833,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-344",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 68719476838,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-344",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": false
+          },
+          {
+            "id": 30064771192,
+            "label": "CALL",
+            "code": "(random_data*)stack_var_-344",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          },
+          {
+            "id": 68719476837,
+            "label": "IDENTIFIER",
+            "code": "tmp11",
+            "function": "function_good",
+            "param_order": -1,
+            "is_predictable": true
+          }
+        ]
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 23770.604,
+    "cpg_load_ms": 2301,
+    "query_logic_ms": 180,
+    "docker_jvm_overhead_ms": 21289.604
+  }
+}

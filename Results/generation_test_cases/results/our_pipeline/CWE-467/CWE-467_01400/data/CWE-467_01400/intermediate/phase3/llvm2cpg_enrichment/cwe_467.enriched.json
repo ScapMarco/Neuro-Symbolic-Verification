@@ -1,0 +1,38 @@
+{
+  "binary": "CWE-467_01400",
+  "query_name": "cwe_467",
+  "cpg_load_ms": 1205,
+  "query_logic_ms": 13,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-467",
+  "checker_description": "Use of sizeof() on a Pointer Type",
+  "detection_method": "constant-value match on known size-argument position, no taint tracking",
+  "functions_searched": "malloc, alloca, _alloca, strncpy, wcsncpy, stpncpy, wcpncpy, strncat, wcsncat, strncmp, memcpy, wmemcpy, memmove, wmemmove, memcmp, wmemcmp",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/467.html"
+  ],
+  "findings": [],
+  "timing": {
+    "docker_total_ms": 17257.88,
+    "cpg_load_ms": 1205,
+    "query_logic_ms": 13,
+    "docker_jvm_overhead_ms": 16039.88
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1060",
+    "strlen@plt": "0x1070",
+    "__stack_chk_fail@plt": "0x1080",
+    "memcpy@plt": "0x1090",
+    "_start": "0x10a0",
+    "deregister_tm_clones": "0x10d0",
+    "register_tm_clones": "0x1100",
+    "__do_global_dtors_aux": "0x1140",
+    "frame_dummy": "0x1180",
+    "function_bad": "0x1189",
+    "function_good": "0x1334",
+    "main": "0x14df",
+    "_fini": "0x152c"
+  }
+}

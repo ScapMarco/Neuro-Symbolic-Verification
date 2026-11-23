@@ -1,0 +1,75 @@
+{
+  "binary": "CWE-338_03052",
+  "query_name": "cwe_338",
+  "cpg_load_ms": 1288,
+  "query_logic_ms": 19,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-338",
+  "checker_description": "Use of a Cryptographically Weak Pseudo-Random Number Generator",
+  "detection_method": "symbol/call-name presence check: flags any call to a known non-cryptographic PRNG function (rand, random, drand48, lrand48, mrand48, rand_r), independent of seed quality. Also records, per finding, whether the containing function also calls a srand-family seeding function (informational only, not a precondition for the finding).",
+  "sinks_searched": "random, mrand48, lrand48, rand_r, rand, drand48",
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10c0",
+    "putchar@plt": "0x10d0",
+    "fread@plt": "0x10e0",
+    "fclose@plt": "0x10f0",
+    "__stack_chk_fail@plt": "0x1100",
+    "printf@plt": "0x1110",
+    "srand@plt": "0x1120",
+    "time@plt": "0x1130",
+    "fopen@plt": "0x1140",
+    "rand@plt": "0x1150",
+    "_start": "0x1160",
+    "deregister_tm_clones": "0x1190",
+    "register_tm_clones": "0x11c0",
+    "__do_global_dtors_aux": "0x1200",
+    "frame_dummy": "0x1240",
+    "random_fill": "0x1249",
+    "function_bad": "0x12a7",
+    "function_good": "0x133a",
+    "main": "0x144e",
+    "_fini": "0x1474"
+  },
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/338.html",
+    "CWE-338 relationship note: rand()-family functions are not cryptographically strong regardless of seed quality; related to but distinct from CWE-337 (Predictable Seed)"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-338",
+      "finding_type": "weak_prng",
+      "sink_type": "rand",
+      "sink_code": "rand()",
+      "sink_id": 30064771230,
+      "sink_ordinal": 1,
+      "in_function": "function_good",
+      "seed_call_in_function": true,
+      "pattern_only": true,
+      "assembly_function_address": "0x133a",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x13be"
+    },
+    {
+      "cwe": "CWE-338",
+      "finding_type": "weak_prng",
+      "sink_type": "rand",
+      "sink_code": "rand()",
+      "sink_id": 30064771145,
+      "sink_ordinal": 1,
+      "in_function": "random_fill",
+      "seed_call_in_function": false,
+      "pattern_only": true,
+      "assembly_function_address": "0x1249",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1267"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 17967.156,
+    "cpg_load_ms": 1288,
+    "query_logic_ms": 19,
+    "docker_jvm_overhead_ms": 16660.156
+  }
+}

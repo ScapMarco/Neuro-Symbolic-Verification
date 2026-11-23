@@ -1,0 +1,298 @@
+{
+  "binary": "CWE78_OS_Command_Injection__char_environment_popen_42",
+  "query_name": "cwe_78",
+  "cpg_load_ms": 2346,
+  "query_logic_ms": 259,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-78",
+  "checker_description": "Improper Neutralization of Special Elements used in an OS Command (OS Command Injection)",
+  "detection_method": "backward taint walk from command-string/argv-array argument(s) to argv/argc or known input sources",
+  "sinks_searched": "system, popen, execl, execlp, execv, execvp",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_78/index.html",
+    "https://cwe.mitre.org/data/definitions/78.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-78",
+      "sink_type": "popen",
+      "sink_ordinal": 1,
+      "sink_code": "popen(tmp3, w)",
+      "sink_id": 30064771553,
+      "sink_address": null,
+      "sink_method_full_name": "popen",
+      "in_function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313305,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771545,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477190,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771547,
+                "label": "CALL",
+                "code": "(i64)stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477189,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477192,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771549,
+                "label": "CALL",
+                "code": "badSource(tmp1)",
+                "function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477191,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477194,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771551,
+                "label": "CALL",
+                "code": "(i8*)tmp2",
+                "function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477193,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477196,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "CWE78_OS_Command_Injection__char_environment_popen_42_bad",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "CWE78_OS_Command_Injection__char_environment_popen_42_bad"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-78",
+      "sink_type": "popen",
+      "sink_ordinal": 1,
+      "sink_code": "popen(command, modes)",
+      "sink_id": 30064771108,
+      "sink_address": null,
+      "sink_method_full_name": "popen",
+      "in_function": "function_1210",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "function_1210",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149713,
+                "label": "PARAM",
+                "code": "command",
+                "function": "function_1210",
+                "is_external": false
+              },
+              {
+                "id": 68719476781,
+                "label": "IDENTIFIER",
+                "code": "command",
+                "function": "function_1210",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_1210"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-78",
+      "sink_type": "popen",
+      "sink_ordinal": 1,
+      "sink_code": "popen(tmp3, w)",
+      "sink_id": 30064771592,
+      "sink_address": null,
+      "sink_method_full_name": "popen",
+      "in_function": "goodG2B",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "goodG2B",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313312,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771584,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477225,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771586,
+                "label": "CALL",
+                "code": "(i64)stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477224,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477227,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771588,
+                "label": "CALL",
+                "code": "goodG2BSource(tmp1)",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477226,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477229,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771590,
+                "label": "CALL",
+                "code": "(i8*)tmp2",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477228,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477231,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "goodG2B",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "goodG2B"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 27581.105,
+    "cpg_load_ms": 2346,
+    "query_logic_ms": 259,
+    "docker_jvm_overhead_ms": 24976.105
+  }
+}

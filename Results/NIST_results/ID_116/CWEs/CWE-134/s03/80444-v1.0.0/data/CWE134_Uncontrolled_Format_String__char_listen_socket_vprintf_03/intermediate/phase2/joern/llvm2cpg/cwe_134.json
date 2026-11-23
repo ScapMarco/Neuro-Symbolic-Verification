@@ -1,0 +1,1554 @@
+{
+  "binary": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03",
+  "query_name": "cwe_134",
+  "cpg_load_ms": 2258,
+  "query_logic_ms": 597,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-134",
+  "checker_description": "Format string function call (sink presence)",
+  "detection_method": "presence of a format-string sink call; no taint analysis",
+  "sinks_searched": "printf, fprintf, sprintf, snprintf, vprintf, vfprintf, vsprintf, vsnprintf, scanf, __isoc99_scanf, sscanf, __isoc99_sscanf, fscanf, __isoc99_fscanf, vscanf, vsscanf, vfscanf, syslog, vsyslog, warn, warnx, err, errx",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_134/index.html",
+    "https://cwe.mitre.org/data/definitions/134.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-134",
+      "sink_type": "vprintf",
+      "sink_ordinal": 1,
+      "sink_code": "vprintf(tmp21, tmp20)",
+      "sink_id": 30064771582,
+      "sink_address": null,
+      "sink_method_full_name": "vprintf",
+      "in_function": "badVaSinkB",
+      "entry_function": "badVaSinkB",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": true,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313307,
+            "label": "LITERAL",
+            "code": "0",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771601,
+            "label": "CALL",
+            "code": "*stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477255,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477279,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477325,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771679,
+            "label": "CALL",
+            "code": "(i64)stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477324,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477327,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 111669149758,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477236,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 30064771580,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477235,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477238,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313307,
+            "label": "LITERAL",
+            "code": "0",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771601,
+            "label": "CALL",
+            "code": "*stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477325,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771679,
+            "label": "CALL",
+            "code": "(i64)stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477324,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477327,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 111669149758,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477236,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 30064771580,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477235,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477238,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313307,
+            "label": "LITERAL",
+            "code": "0",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771601,
+            "label": "CALL",
+            "code": "*stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477255,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477325,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771679,
+            "label": "CALL",
+            "code": "(i64)stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477324,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477327,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 111669149758,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477236,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 30064771580,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477235,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477238,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313307,
+            "label": "LITERAL",
+            "code": "0",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771601,
+            "label": "CALL",
+            "code": "*stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477304,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477309,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477325,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771679,
+            "label": "CALL",
+            "code": "(i64)stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477324,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477327,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 111669149758,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477236,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 30064771580,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477235,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477238,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313307,
+            "label": "LITERAL",
+            "code": "0",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771601,
+            "label": "CALL",
+            "code": "*stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477255,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477279,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477304,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477309,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477325,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771679,
+            "label": "CALL",
+            "code": "(i64)stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477324,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477327,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 111669149758,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477236,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 30064771580,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477235,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477238,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313307,
+            "label": "LITERAL",
+            "code": "0",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771601,
+            "label": "CALL",
+            "code": "*stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477279,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477325,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771679,
+            "label": "CALL",
+            "code": "(i64)stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477324,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477327,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 111669149758,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477236,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 30064771580,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477235,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477238,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313307,
+            "label": "LITERAL",
+            "code": "0",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771601,
+            "label": "CALL",
+            "code": "*stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477279,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477304,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477309,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477325,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771679,
+            "label": "CALL",
+            "code": "(i64)stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477324,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477327,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 111669149758,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477236,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 30064771580,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477235,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477238,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          }
+        ],
+        [
+          {
+            "id": 90194313307,
+            "label": "LITERAL",
+            "code": "0",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771601,
+            "label": "CALL",
+            "code": "*stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477309,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477325,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 30064771679,
+            "label": "CALL",
+            "code": "(i64)stack_var_-120",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477324,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 68719477327,
+            "label": "IDENTIFIER",
+            "code": "tmp33",
+            "function": "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+            "is_external": false
+          },
+          {
+            "id": 111669149758,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477236,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 30064771580,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477235,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477238,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "badVaSinkB",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "CWE134_Uncontrolled_Format_String__char_listen_socket_vprintf_03_bad",
+          "badVaSinkB"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "sscanf",
+      "sink_ordinal": 1,
+      "sink_code": "sscanf(tmp14, %02x, stack_var_-28)",
+      "sink_id": 30064771345,
+      "sink_address": null,
+      "sink_method_full_name": "sscanf",
+      "in_function": "decodeHexChars",
+      "entry_function": "decodeHexChars",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313269,
+            "label": "LITERAL",
+            "code": "%02x",
+            "function": "decodeHexChars",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "decodeHexChars"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(format)",
+      "sink_id": 30064771097,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "function_1210",
+      "entry_function": "function_1210",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 111669149707,
+            "label": "PARAM",
+            "code": "format",
+            "function": "function_1210",
+            "is_external": false
+          },
+          {
+            "id": 68719476765,
+            "label": "IDENTIFIER",
+            "code": "format",
+            "function": "function_1210",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "function_1210"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "sscanf",
+      "sink_ordinal": 1,
+      "sink_code": "sscanf(s, format)",
+      "sink_id": 30064771110,
+      "sink_address": null,
+      "sink_method_full_name": "sscanf",
+      "in_function": "function_1280",
+      "entry_function": "function_1280",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 111669149718,
+            "label": "PARAM",
+            "code": "format",
+            "function": "function_1280",
+            "is_external": false
+          },
+          {
+            "id": 68719476788,
+            "label": "IDENTIFIER",
+            "code": "format",
+            "function": "function_1280",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "function_1280"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "vprintf",
+      "sink_ordinal": 1,
+      "sink_code": "vprintf(format, arg)",
+      "sink_id": 30064771114,
+      "sink_address": null,
+      "sink_method_full_name": "vprintf",
+      "in_function": "function_12a0",
+      "entry_function": "function_12a0",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 111669149721,
+            "label": "PARAM",
+            "code": "format",
+            "function": "function_12a0",
+            "is_external": false
+          },
+          {
+            "id": 68719476795,
+            "label": "IDENTIFIER",
+            "code": "format",
+            "function": "function_12a0",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "function_12a0"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "vprintf",
+      "sink_ordinal": 1,
+      "sink_code": "vprintf(%s, tmp20)",
+      "sink_id": 30064771738,
+      "sink_address": null,
+      "sink_method_full_name": "vprintf",
+      "in_function": "goodB2G1VaSinkG",
+      "entry_function": "goodB2G1VaSinkG",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313340,
+            "label": "LITERAL",
+            "code": "%s",
+            "function": "goodB2G1VaSinkG",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "goodB2G1VaSinkG"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "vprintf",
+      "sink_ordinal": 1,
+      "sink_code": "vprintf(%s, tmp20)",
+      "sink_id": 30064771894,
+      "sink_address": null,
+      "sink_method_full_name": "vprintf",
+      "in_function": "goodB2G2VaSinkG",
+      "entry_function": "goodB2G2VaSinkG",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313377,
+            "label": "LITERAL",
+            "code": "%s",
+            "function": "goodB2G2VaSinkG",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "goodB2G2VaSinkG"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "vprintf",
+      "sink_ordinal": 1,
+      "sink_code": "vprintf(tmp21, tmp20)",
+      "sink_id": 30064772052,
+      "sink_address": null,
+      "sink_method_full_name": "vprintf",
+      "in_function": "goodG2B1VaSinkB",
+      "entry_function": "goodG2B1VaSinkB",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": true,
+      "caller_paths": [
+        [
+          {
+            "id": 68719477688,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "goodG2B1",
+            "is_external": false
+          },
+          {
+            "id": 30064772073,
+            "label": "CALL",
+            "code": "(i64)stack_var_-120",
+            "function": "goodG2B1",
+            "is_external": false
+          },
+          {
+            "id": 68719477687,
+            "label": "IDENTIFIER",
+            "code": "tmp4",
+            "function": "goodG2B1",
+            "is_external": false
+          },
+          {
+            "id": 68719477691,
+            "label": "IDENTIFIER",
+            "code": "tmp4",
+            "function": "goodG2B1",
+            "is_external": false
+          },
+          {
+            "id": 68719477696,
+            "label": "IDENTIFIER",
+            "code": "tmp4",
+            "function": "goodG2B1",
+            "is_external": false
+          },
+          {
+            "id": 111669149776,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "goodG2B1VaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477668,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "goodG2B1VaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 30064772050,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "goodG2B1VaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477667,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "goodG2B1VaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477670,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "goodG2B1VaSinkB",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "goodG2B1",
+          "goodG2B1VaSinkB"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "vprintf",
+      "sink_ordinal": 1,
+      "sink_code": "vprintf(tmp21, tmp20)",
+      "sink_id": 30064772141,
+      "sink_address": null,
+      "sink_method_full_name": "vprintf",
+      "in_function": "goodG2B2VaSinkB",
+      "entry_function": "goodG2B2VaSinkB",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": true,
+      "caller_paths": [
+        [
+          {
+            "id": 68719477771,
+            "label": "IDENTIFIER",
+            "code": "stack_var_-120",
+            "function": "goodG2B2",
+            "is_external": false
+          },
+          {
+            "id": 30064772162,
+            "label": "CALL",
+            "code": "(i64)stack_var_-120",
+            "function": "goodG2B2",
+            "is_external": false
+          },
+          {
+            "id": 68719477770,
+            "label": "IDENTIFIER",
+            "code": "tmp4",
+            "function": "goodG2B2",
+            "is_external": false
+          },
+          {
+            "id": 68719477774,
+            "label": "IDENTIFIER",
+            "code": "tmp4",
+            "function": "goodG2B2",
+            "is_external": false
+          },
+          {
+            "id": 68719477779,
+            "label": "IDENTIFIER",
+            "code": "tmp4",
+            "function": "goodG2B2",
+            "is_external": false
+          },
+          {
+            "id": 111669149782,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "goodG2B2VaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477751,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "goodG2B2VaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 30064772139,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "goodG2B2VaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477750,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "goodG2B2VaSinkB",
+            "is_external": false
+          },
+          {
+            "id": 68719477753,
+            "label": "IDENTIFIER",
+            "code": "tmp21",
+            "function": "goodG2B2VaSinkB",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "goodG2B2",
+          "goodG2B2VaSinkB"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%02x, tmp3)",
+      "sink_id": 30064771321,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printBytesLine",
+      "entry_function": "printBytesLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313262,
+            "label": "LITERAL",
+            "code": "%02x",
+            "function": "printBytesLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printBytesLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%g\n, tmp3)",
+      "sink_id": 30064771291,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printDoubleLine",
+      "entry_function": "printDoubleLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313256,
+            "label": "LITERAL",
+            "code": "%g\n",
+            "function": "printDoubleLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printDoubleLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%f\n, tmp7)",
+      "sink_id": 30064771217,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printFloatLine",
+      "entry_function": "printFloatLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313240,
+            "label": "LITERAL",
+            "code": "%f\n",
+            "function": "printFloatLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printFloatLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%02x\n, tmp1)",
+      "sink_id": 30064771243,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printHexCharLine",
+      "entry_function": "printHexCharLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313246,
+            "label": "LITERAL",
+            "code": "%02x\n",
+            "function": "printHexCharLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printHexCharLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%02x\n, tmp1)",
+      "sink_id": 30064771278,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printHexUnsignedCharLine",
+      "entry_function": "printHexUnsignedCharLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313255,
+            "label": "LITERAL",
+            "code": "%02x\n",
+            "function": "printHexUnsignedCharLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printHexUnsignedCharLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%d\n, tmp)",
+      "sink_id": 30064771188,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printIntLine",
+      "entry_function": "printIntLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313238,
+            "label": "LITERAL",
+            "code": "%d\n",
+            "function": "printIntLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printIntLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%ld\n, tmp)",
+      "sink_id": 30064771223,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printLongLine",
+      "entry_function": "printLongLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313241,
+            "label": "LITERAL",
+            "code": "%ld\n",
+            "function": "printLongLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printLongLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%ld\n, tmp)",
+      "sink_id": 30064771229,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printLongLongLine",
+      "entry_function": "printLongLongLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313242,
+            "label": "LITERAL",
+            "code": "%ld\n",
+            "function": "printLongLongLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printLongLongLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%hd\n, tmp)",
+      "sink_id": 30064771194,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printShortLine",
+      "entry_function": "printShortLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313239,
+            "label": "LITERAL",
+            "code": "%hd\n",
+            "function": "printShortLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printShortLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%zu\n, arg1)",
+      "sink_id": 30064771233,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printSizeTLine",
+      "entry_function": "printSizeTLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313243,
+            "label": "LITERAL",
+            "code": "%zu\n",
+            "function": "printSizeTLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printSizeTLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%d -- %d\n, tmp3, tmp2)",
+      "sink_id": 30064771305,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printStructLine",
+      "entry_function": "printStructLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313259,
+            "label": "LITERAL",
+            "code": "%d -- %d\n",
+            "function": "printStructLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printStructLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%u\n, tmp)",
+      "sink_id": 30064771270,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printUnsignedLine",
+      "entry_function": "printUnsignedLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313253,
+            "label": "LITERAL",
+            "code": "%u\n",
+            "function": "printUnsignedLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printUnsignedLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%ls\n, stack_var_-24)",
+      "sink_id": 30064771255,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printWcharLine",
+      "entry_function": "printWcharLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313250,
+            "label": "LITERAL",
+            "code": "%ls\n",
+            "function": "printWcharLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printWcharLine"
+        ]
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 26784.604,
+    "cpg_load_ms": 2258,
+    "query_logic_ms": 597,
+    "docker_jvm_overhead_ms": 23929.604
+  }
+}

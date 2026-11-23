@@ -1,0 +1,2623 @@
+{
+    "0": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 0,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "ExtractFileExtension",
+        "status": "error",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-120",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 2.0862,
+        "message": "Got an unsat result",
+        "chain_results": [
+            {
+                "verdict": "ERROR",
+                "message": "Got an unsat result"
+            }
+        ]
+    },
+    "1": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 1,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFiles",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.0688,
+        "sink_arg_flow": null,
+        "chain_results": [
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "GetArgumentFiles",
+                    "FindQuakeFiles"
+                ],
+                "sink_addr": "0x402b6b",
+                "chain_index": 1
+            }
+        ]
+    },
+    "2": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 2,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFiles",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.1756,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "FindQuakeFiles"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "source_fns": null,
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "FindQuakeFiles"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE_UNVERIFIED_ENTRY",
+                "joern_call_chain": [
+                    "FindQuakeFiles"
+                ],
+                "symbolic_execution_call_chain": [
+                    "FindQuakeFiles"
+                ],
+                "sink_addr": "0x402b93",
+                "witness": {
+                    "binary": "harness2",
+                    "strcpy_call": {
+                        "fn": "strcpy",
+                        "buf": "0x7fffffffffe9fe0",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'strcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffe9fe0."
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "syscall_read",
+                        "source_fns": null
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "verdict": "OVERFLOW_UNDETECTED",
+                    "call_chain": [
+                        "FindQuakeFiles"
+                    ]
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "3": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 3,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFiles",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.2521,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "FindQuakeFiles"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "source_fns": null,
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "FindQuakeFiles"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE_UNVERIFIED_ENTRY",
+                "joern_call_chain": [
+                    "FindQuakeFiles"
+                ],
+                "symbolic_execution_call_chain": [
+                    "FindQuakeFiles"
+                ],
+                "sink_addr": "0x402c5f",
+                "witness": {
+                    "binary": "harness2",
+                    "strcpy_call": {
+                        "fn": "strcpy",
+                        "buf": "0x7fffffffffe9fe0",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'strcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffe9fe0."
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "syscall_read",
+                        "source_fns": null
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "verdict": "OVERFLOW_UNDETECTED",
+                    "call_chain": [
+                        "FindQuakeFiles"
+                    ]
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "4": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 4,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesInPak",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-120",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.8239,
+        "sink_arg_flow": null,
+        "chain_results": [
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "FindQuakeFilesInPak"
+                ],
+                "sink_addr": "0x4022ae",
+                "chain_index": 1
+            },
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesInPak"
+                ],
+                "sink_addr": "0x4022ae",
+                "chain_index": 2
+            }
+        ]
+    },
+    "5": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 5,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesInPak",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.4787,
+        "sink_arg_flow": null,
+        "chain_results": [
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "FindQuakeFilesInPak"
+                ],
+                "sink_addr": "0x402517",
+                "chain_index": 1
+            },
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesInPak"
+                ],
+                "sink_addr": "0x402517",
+                "chain_index": 2
+            }
+        ]
+    },
+    "6": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 6,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesInPak",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.4725,
+        "sink_arg_flow": null,
+        "chain_results": [
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "FindQuakeFilesInPak"
+                ],
+                "sink_addr": "0x402531",
+                "chain_index": 1
+            },
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesInPak"
+                ],
+                "sink_addr": "0x402531",
+                "chain_index": 2
+            }
+        ]
+    },
+    "7": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 7,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesInPak",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-120",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.5695,
+        "sink_arg_flow": null,
+        "chain_results": [
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesInPak"
+                ],
+                "sink_addr": "0x40255c",
+                "chain_index": 1
+            },
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "FindQuakeFilesInPak"
+                ],
+                "sink_addr": "0x40255c",
+                "chain_index": 2
+            }
+        ]
+    },
+    "8": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 8,
+        "sink_name": "memcpy",
+        "sink_group": "B",
+        "in_function": "FindQuakeFilesInZip",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            },
+            {
+                "arg_index": 3,
+                "role": "size",
+                "cwe_tags": []
+            }
+        ],
+        "symexec_time_seconds": 0.0697,
+        "sink_arg_flow": null,
+        "chain_results": [
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "FindQuakeFilesInZip"
+                ],
+                "sink_addr": "0x401f85",
+                "chain_index": 1
+            }
+        ]
+    },
+    "9": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 9,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesInZip",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 9.64,
+        "sink_arg_flow": null,
+        "chain_results": [
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "FindQuakeFilesInZip"
+                ],
+                "sink_addr": "0x401f0f",
+                "chain_index": 1
+            },
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesInZip"
+                ],
+                "sink_addr": "0x401f0f",
+                "chain_index": 2
+            }
+        ]
+    },
+    "10": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 10,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesInZip",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 10.0478,
+        "sink_arg_flow": null,
+        "chain_results": [
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "FindQuakeFilesInZip"
+                ],
+                "sink_addr": "0x401f2f",
+                "chain_index": 1
+            },
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesInZip"
+                ],
+                "sink_addr": "0x401f2f",
+                "chain_index": 2
+            }
+        ]
+    },
+    "11": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 11,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesInZip",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 9.8119,
+        "sink_arg_flow": null,
+        "chain_results": [
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFilesInZip"
+                ],
+                "sink_addr": "0x401f4f",
+                "chain_index": 1
+            }
+        ]
+    },
+    "12": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 12,
+        "sink_name": "strcat",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesWithPakFilter",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 10.3358,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "FindQuakeFilesWithPakFilter"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "source_fns": null,
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "FindQuakeFilesWithPakFilter"
+                        ],
+                        [
+                            "FindQuakeFiles",
+                            "FindQuakeFilesWithPakFilter"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE_UNVERIFIED_ENTRY",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "symbolic_execution_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "glob",
+                    "FindQuakeFilesWithPakFilter",
+                    "strcpy",
+                    "FindQuakeFilesWithPakFilter",
+                    "stat",
+                    "FindQuakeFilesWithPakFilter",
+                    "strcpy",
+                    "FindQuakeFilesWithPakFilter",
+                    "AppendPathSeperator",
+                    "strlen",
+                    "AppendPathSeperator",
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "sink_addr": "0x40278b",
+                "witness": {
+                    "binary": "harness2",
+                    "strcat_call": {
+                        "fn": "strcat",
+                        "buf": "0x7fffffffffedfe0",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'strcat' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffedfe0."
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "syscall_read",
+                        "source_fns": null
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "verdict": "OVERFLOW_UNDETECTED",
+                    "call_chain": [
+                        "FindQuakeFilesWithPakFilter"
+                    ]
+                },
+                "chain_index": 1
+            },
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFiles",
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "sink_addr": "0x40278b",
+                "chain_index": 2
+            }
+        ]
+    },
+    "13": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 13,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesWithPakFilter",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.6397,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "FindQuakeFilesWithPakFilter"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "source_fns": null,
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "FindQuakeFilesWithPakFilter"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE_UNVERIFIED_ENTRY",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "symbolic_execution_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "glob",
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "sink_addr": "0x402719",
+                "witness": {
+                    "binary": "harness2",
+                    "strcpy_call": {
+                        "fn": "strcpy",
+                        "buf": "0x7fffffffffedfe0",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'strcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffedfe0."
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "syscall_read",
+                        "source_fns": null
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "verdict": "OVERFLOW_UNDETECTED",
+                    "call_chain": [
+                        "FindQuakeFilesWithPakFilter"
+                    ]
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "14": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 14,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesWithPakFilter",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.9239,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "FindQuakeFilesWithPakFilter"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "source_fns": null,
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "FindQuakeFilesWithPakFilter"
+                        ],
+                        [
+                            "FindQuakeFiles",
+                            "FindQuakeFilesWithPakFilter"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE_UNVERIFIED_ENTRY",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "symbolic_execution_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "glob",
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "sink_addr": "0x40275e",
+                "witness": {
+                    "binary": "harness2",
+                    "strcpy_call": {
+                        "fn": "strcpy",
+                        "buf": "0x7fffffffffedfe0",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'strcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffedfe0."
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "syscall_read",
+                        "source_fns": null
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "verdict": "OVERFLOW_UNDETECTED",
+                    "call_chain": [
+                        "FindQuakeFilesWithPakFilter"
+                    ]
+                },
+                "chain_index": 1
+            },
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "FindQuakeFiles",
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "sink_addr": "0x40275e",
+                "chain_index": 2
+            }
+        ]
+    },
+    "15": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 15,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesWithPakFilter",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.6731,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "FindQuakeFilesWithPakFilter"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "source_fns": null,
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "FindQuakeFilesWithPakFilter"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE_UNVERIFIED_ENTRY",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "symbolic_execution_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "glob",
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "sink_addr": "0x4029ac",
+                "witness": {
+                    "binary": "harness2",
+                    "strcpy_call": {
+                        "fn": "strcpy",
+                        "buf": "0x7fffffffffedfe0",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'strcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffedfe0."
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "syscall_read",
+                        "source_fns": null
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "verdict": "OVERFLOW_UNDETECTED",
+                    "call_chain": [
+                        "FindQuakeFilesWithPakFilter"
+                    ]
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "16": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 16,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesWithPakFilter",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.6394,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "unknown",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "FindQuakeFilesWithPakFilter"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "source_fns": null,
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "FindQuakeFilesWithPakFilter"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE_UNVERIFIED_ENTRY",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "symbolic_execution_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "glob",
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "sink_addr": "0x402a1e",
+                "witness": {
+                    "binary": "harness2",
+                    "strcpy_call": {
+                        "fn": "strcpy",
+                        "buf": "0x7fffffffffedfe0",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'strcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffedfe0."
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "syscall_read",
+                        "source_fns": null
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "verdict": "OVERFLOW_UNDETECTED",
+                    "call_chain": [
+                        "FindQuakeFilesWithPakFilter"
+                    ]
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "17": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 17,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "FindQuakeFilesWithPakFilter",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.6219,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "unknown",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "FindQuakeFilesWithPakFilter"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "source_fns": null,
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "call_chains": [
+                        [
+                            "FindQuakeFilesWithPakFilter"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE_UNVERIFIED_ENTRY",
+                "joern_call_chain": [
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "symbolic_execution_call_chain": [
+                    "FindQuakeFilesWithPakFilter",
+                    "glob",
+                    "FindQuakeFilesWithPakFilter"
+                ],
+                "sink_addr": "0x402a3e",
+                "witness": {
+                    "binary": "harness2",
+                    "strcpy_call": {
+                        "fn": "strcpy",
+                        "buf": "0x7fffffffffedfe0",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'strcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffedfe0."
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "syscall_read",
+                        "source_fns": null
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "verdict": "OVERFLOW_UNDETECTED",
+                    "call_chain": [
+                        "FindQuakeFilesWithPakFilter"
+                    ]
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "18": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 18,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "GetArgumentFiles",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-120",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.5992,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rdi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "GetArgumentFiles"
+                        ]
+                    ]
+                }
+            },
+            {
+                "role": "src",
+                "register": "rsi",
+                "argv_index": 1,
+                "joern_metadata": {
+                    "joern_is_tainted": true,
+                    "external_entry": "argv",
+                    "call_chains": [
+                        [
+                            "GetArgumentFiles"
+                        ],
+                        [
+                            "main",
+                            "GetArgumentFiles"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE",
+                "joern_call_chain": [
+                    "GetArgumentFiles"
+                ],
+                "symbolic_execution_call_chain": [
+                    "_start",
+                    "__libc_start_main",
+                    "main",
+                    "GetArgumentFiles"
+                ],
+                "sink_addr": "0x4014cf",
+                "witness": {
+                    "argc": {
+                        "int": 2,
+                        "status": "SUCCESS"
+                    },
+                    "argv_0": {
+                        "ascii": "harness2",
+                        "status": "SUCCESS"
+                    },
+                    "argv_1": {
+                        "ascii": " ",
+                        "hex": "2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                        "int": 148716436919653970635719915828500891345430585887063779684084352654157669772560460863061074434076504989389429685604913657362208422663585928284315587292695625760108954295750612190267906452441430855744043213685266980879580933103873098089285120980701767309505542300610765363160856914154519836999985723763294627265101920415097620540464094645536326675859400302170665493783485011133439671533826354455943219472599178952776681487977232453836288917981332192420081205649160397286470957370675660639194516796224160215736001988551834411229067257927404361074987372577889253140209309006484054915165399800367838167670868909342376824227112286124305646675045577241047142259301418223981071699384646304705523967986205610672210592290280076029884882674934459416842473002061467827685653626855959041997237144799666778293716851430206634719781373615753861848700584519138032157517725852878448500430243931915962699758910198699646176745701054938122896406882785253328275006005268726025000257624179210154702982235078434965884109685354804838131004270579167126673175749755087738582798412700627273532821715470784905099866464713600987717533175991372052456109733700502189711492335998511001118031407353371211045524266743222519730545618256589206931863290898428566486887534836889915437101087953804524240949086543102601604287170559835857758021130307319392066506881313523736483355857974989705943411421446687587626899694887181630004128940085439777061774454587009718513824785612667951433651784265226311884747409444580645622981257756383314635580921183004580071167433104646522919119609239005330000451452348659774463756511820345163337943980041263830637749429395953336083703470477575542810044738301919276591618344509125863386108812015631258519582406595162208008187293436582724853007789026301159323070698408105802206270015396984254340782744661135183274706444228843053088712329344203471294528390768131568640653681005018639349460169984496064101071905533983931931760611873269377599350872617401957256914895705210138245806769993934613572891215187912352073142759132685111002721227292302141174609796432446980756572892866055906212962318515661971990117056252831428406243697588525495760355943865236394016665131001496735454572228191665748606519540679916877664414016760173806377656920463487936989620390740525145984648763616906989317436027112139742908671701079884309099093889589390888299553135169194142151694111317475325372330664974387622054117386490582528609864112581776264785912287338422769964648071192564425378646663411556798973696084277455095181396700077219023373989170854629235900197758953233530891638064164387159339180341042575830361300812079513055402219101403433753645357261715962631205812442527622997741598326650531778308030461201263428740399704835193229695221691946123067006703404303034638220115608002972703708190789363863370061009184402125640142038983804990720313583254070776718802086964989959277901325840590171683904252701692589023529988712746492993043435039277237985789720972490192486522166793046113443789850104193356543046290886160518437705073681060250156779673335009307167738866721861494960127064508638268738196553226361948367354133436275612546078020787746069125710880035636931310605009191080478321300470894660814047531888744314857126684573523662500517356214485392483258943446852059590954389554432850550139088924066147571349274177835852294151599883621530962148934283519739024496724274100912360869045137610033032350165116005001491019246350141342667443750412376990622282492121794840785767997565014056796158889260468489875975425824540169177125508608680425684017584495455124675626153225438209090808136938283417408611553045570237207738362303023346311379418010049906040887238964110142521298022757325201844785525093772937541169812461483008323817457588633692172700235959880832219956823500242139721418087290803599077861792252014055691692430885932756220426143442762406101940174491173500963896502236862224213325534185123145128601932348488895122389177804194693646363180253299659461910400913166480677498843668476315500774274650073956518483399212031792233122700479143294275212578602243397189764402209294002063896543465965884402507022218527366074644793343067667138419803469739957570322985477907772370211473403264858204095616786096550732469359719983654441331741242237649201458625934044343295095575234055253922493017478045853587348776615374521774091078236465007201563668637560318245519005809740639305812591520513637418157474931961261947098585799685882743606843628107950990232229275724224648604347457034184889048573213303104547384044426285848377315925206741777486045132743708995131883585870183502379453718678010823399380125550614408309534095133813946048382925158017064654651426239557349543453118651988066742151367190058224787521926002192357789089880295129641167362073253518755824509859055545695560068211129196994462873549589968066026623017822310494250635533040966355123177502676133685676540100658565011768349859513801822896298809247811112403511477276741786036959964671242894057555878411333745508352,
+                        "status": "SUCCESS"
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "argv",
+                        "argv_index": 1
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "approaches": {
+                        "symbolic_satisfiability": {
+                            "fired": true,
+                            "case": "A",
+                            "mode": "unbounded",
+                            "buf_size": 1048,
+                            "sym_bytes": 2048,
+                            "size_reg": null,
+                            "source_fn": null,
+                            "sym_kind": null,
+                            "operation_len": 2048,
+                            "operation_len_approach": "sym_bv_size",
+                            "verdict": "OVERFLOW_TRIGGERED"
+                        }
+                    },
+                    "diagnostics": {},
+                    "operation_len": 2048,
+                    "operation_len_approach": "sym_bv_size",
+                    "registers": {
+                        "rdi": 576460752303354640,
+                        "rsi": 576460752303355866,
+                        "rbp": 576460752303355696,
+                        "rdx": 576460752303355866
+                    },
+                    "overflow_witness": {
+                        "argc": {
+                            "int": 2,
+                            "status": "SUCCESS"
+                        },
+                        "argv_0": {
+                            "ascii": "harness2",
+                            "status": "SUCCESS"
+                        },
+                        "argv_1": {
+                            "ascii": " \\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x02\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x04\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x02\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x02\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x02\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x02\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01\\x01",
+                            "hex": "2001010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010102010101010101010101010101010101010101010101010101010101040101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101020101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010102010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010102010101010101010101010101010101010101010101010101010101010101010101010101010201010101010101010101010101010101010101010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                            "int": 148734661973198045877219391308381835082115074929451900245320147305218228310522784448951155448100288874804796037282071122271198889382049603030428861261726593361305046079365287510389262813526288874231266748392826449872335783708420141361109788274939598408440530724912310800092616823090077988940794545543167580038051075062207313876314641715958573774716736012992009938084193771551470730317102558666048114474985526891373835493061543389186023757309516179208367980306715441452805083713490694421135594555635462196154597086834745175250051212248228797883942640638254190548682373872783869137581473991519844030191416809944011919426159726355448331190569479885316878428695940456606559575818394423125218272394047057438224343588354865254888545038007368051574929187478387125213556280486701193840619159155647129614586214131887846543229095541959113873418378005024679733145829430615397096794713682444398380026426735995525965646305397835169128394288877173084659171592578742729049624125435706842141666607920247496463687677400537436028546523808832795906444106675263125689255677925300351090269751883920295690703609958100260555559648132426982885536235005876404048973180932897769146583099267459662171131915215789152147913244987068276270709357309939170732217953274935374532553929531950062684817231273460480702502758962068299292618560682032158823670139796118718892804889650007941557569633195360412479513036126064851109835545094159893252898569082768050108847148808256781463990885082252815150830333171639760621105343346769496043884610827434596807208912199603849194452116902391365409928766275122571771633700354786346522449784990133463720350345291013259961906114513377305173814835937023315963429732386541736163413005260505075178447034471224222234233642970649480430866398375612913932091032736001523202905377319993142290096444353064120754291171550131080445546668334709541109951970601951163393017414757448346760155043549822928870450403888995885158003193667632805563411562735157987616749946622479911916664462932905832361736814432627329198570348307447809139670617333333489507227275615834321723080072486039331001297813834201056064608734331820917877700604524220147040455242180722813794866992572569154054692493426566980441191954759394380024905431281450147796361682385384720062841354291541201802352449336388530861689305681953150710752689771126108935618766232644589441137582002984177790407943110302655195185317902295494470881368055390676142952014291745154637733434685916098016460012109970597905007093494818683244528188744911012758164575432561960896799468481283626944924935997159199761409850788702940580222757991278899552958150688252490724060385535860288309560491791709539571495944544393227305372130271510366723090035552488867661917452377257647714723893607983009588356350052618257918304845991635842453905997283478310242823350110128401592416268397551620572768538947624569186044376823783249791024457988031608722931175453272799724224033556861041425056240084368105182531131494728008303901441150299460154607088828874277484173485309831720312338453847799491565860035325607665160489028831026821207126652448812203762951549598643848062100669455077977110515747110674198672961552662820070764214221952335944163666820538775644161490922786433620997908162732395964808478741204524475815373500350633335177562065401940336664093217399315834927393760208508583697191666148890318135716593389782222019185506261300801084483352378345327484936056563109052332873492325911389004403202632585185199993564526451296852920211636158116874546279153493534467963266314171305536129801008119847014765187560391483190847188572114678092478476655339050016869601094699375035371767702455477692483871052680664503508229121495494218754435955847011492946379879956875142626971280649233691197061646423855055642855445155806879526853819944428754911509186784028347130507151166952393848172841847556012288852231324982026518756420141679345872425079619472123722653441025986540338283230346339510379594769815015524997401071900274386276183645308995075600958890005332742982785169509670770091695732340751726399774733768147320603005993312515721316982629610596596665334499706728069332700168080877531995892935519412104752463573197943491279449719408305534145677339723372498706695665744045003825825450606648659913491018755906937872910284241291587476606022482099008104489201972050875203537554713017754388302973162702462984350583603719975821383666287462746221685685608626206672132120531268186276720860528342283143515648941867562459259644195291045714030882226367968113279940365516340801759665338983830937244072944248213300317323151793295803174795670549960550951758540822817890794792400380970500318545876329237187840712262226172962488754834940121546647329542957306546768940804103857750318805324944124416803751025293168760882219256307446732050579060681795094036657264505890087788404148863948943653551979844978524013468848276445584917910658761914178438264985029492351577603662370248944791006048163919556799112401902385236176798176657917431875089989632,
+                            "status": "SUCCESS"
+                        },
+                        "payload_argv_index": 1
+                    },
+                    "call_chain": [
+                        "GetArgumentFiles"
+                    ],
+                    "aggregated_verdict": {
+                        "final_verdict": "OVERFLOW_TRIGGERED",
+                        "verdict_tier": 1,
+                        "verdict_tier_label": "SOUND \u2014 direct satisfiability query on symbolic input",
+                        "verdict_source": "symbolic_satisfiability",
+                        "verdict_assumption": null,
+                        "verdict_conflict": null,
+                        "heuristic_advisory": null,
+                        "canary_undetected": false
+                    }
+                },
+                "chain_index": 1
+            },
+            {
+                "verdict": "REACHABLE",
+                "joern_call_chain": [
+                    "main",
+                    "GetArgumentFiles"
+                ],
+                "symbolic_execution_call_chain": [
+                    "_start",
+                    "__libc_start_main",
+                    "main",
+                    "GetArgumentFiles"
+                ],
+                "sink_addr": "0x4014cf",
+                "witness": {
+                    "argc": {
+                        "int": 3,
+                        "status": "SUCCESS"
+                    },
+                    "argv_0": {
+                        "ascii": "harness2",
+                        "status": "SUCCESS"
+                    },
+                    "argv_1": {
+                        "ascii": " ",
+                        "hex": "2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                        "int": 148716436919653970635719915828500891345430585887063779684084352654157669772560460863061074434076504989389429685604913657362208422663585928284315587292695625760108954295750612190267906452441430855744043213685266980879580933103873098089285120980701767309505542300610765363160856914154519836999985723763294627265101920415097620540464094645536326675859400302170665493783485011133439671533826354455943219472599178952776681487977232453836288917981332192420081205649160397286470957370675660639194516796224160215736001988551834411229067257927404361074987372577889253140209309006484054915165399800367838167670868909342376824227112286124305646675045577241047142259301418223981071699384646304705523967986205610672210592290280076029884882674934459416842473002061467827685653626855959041997237144799666778293716851430206634719781373615753861848700584519138032157517725852878448500430243931915962699758910198699646176745701054938122896406882785253328275006005268726025000257624179210154702982235078434965884109685354804838131004270579167126673175749755087738582798412700627273532821715470784905099866464713600987717533175991372052456109733700502189711492335998511001118031407353371211045524266743222519730545618256589206931863290898428566486887534836889915437101087953804524240949086543102601604287170559835857758021130307319392066506881313523736483355857974989705943411421446687587626899694887181630004128940085439777061774454587009718513824785612667951433651784265226311884747409444580645622981257756383314635580921183004580071167433104646522919119609239005330000451452348659774463756511820345163337943980041263830637749429395953336083703470477575542810044738301919276591618344509125863386108812015631258519582406595162208008187293436582724853007789026301159323070698408105802206270015396984254340782744661135183274706444228843053088712329344203471294528390768131568640653681005018639349460169984496064101071905533983931931760611873269377599350872617401957256914895705210138245806769993934613572891215187912352073142759132685111002721227292302141174609796432446980756572892866055906212962318515661971990117056252831428406243697588525495760355943865236394016665131001496735454572228191665748606519540679916877664414016760173806377656920463487936989620390740525145984648763616906989317436027112139742908671701079884309099093889589390888299553135169194142151694111317475325372330664974387622054117386490582528609864112581776264785912287338422769964648071192564425378646663411556798973696084277455095181396700077219023373989170854629235900197758953233530891638064164387159339180341042575830361300812079513055402219101403433753645357261715962631205812442527622997741598326650531778308030461201263428740399704835193229695221691946123067006703404303034638220115608002972703708190789363863370061009184402125640142038983804990720313583254070776718802086964989959277901325840590171683904252701692589023529988712746492993043435039277237985789720972490192486522166793046113443789850104193356543046290886160518437705073681060250156779673335009307167738866721861494960127064508638268738196553226361948367354133436275612546078020787746069125710880035636931310605009191080478321300470894660814047531888744314857126684573523662500517356214485392483258943446852059590954389554432850550139088924066147571349274177835852294151599883621530962148934283519739024496724274100912360869045137610033032350165116005001491019246350141342667443750412376990622282492121794840785767997565014056796158889260468489875975425824540169177125508608680425684017584495455124675626153225438209090808136938283417408611553045570237207738362303023346311379418010049906040887238964110142521298022757325201844785525093772937541169812461483008323817457588633692172700235959880832219956823500242139721418087290803599077861792252014055691692430885932756220426143442762406101940174491173500963896502236862224213325534185123145128601932348488895122389177804194693646363180253299659461910400913166480677498843668476315500774274650073956518483399212031792233122700479143294275212578602243397189764402209294002063896543465965884402507022218527366074644793343067667138419803469739957570322985477907772370211473403264858204095616786096550732469359719983654441331741242237649201458625934044343295095575234055253922493017478045853587348776615374521774091078236465007201563668637560318245519005809740639305812591520513637418157474931961261947098585799685882743606843628107950990232229275724224648604347457034184889048573213303104547384044426285848377315925206741777486045132743708995131883585870183502379453718678010823399380125550614408309534095133813946048382925158017064654651426239557349543453118651988066742151367190058224787521926002192357789089880295129641167362073253518755824509859055545695560068211129196994462873549589968066026623017822310494250635533040966355123177502676133685676540100658565011768349859513801822896298809247811112403511477276741786036959964671242894057555878411333745508352,
+                        "status": "SUCCESS"
+                    },
+                    "argv_2": {
+                        "ascii": "",
+                        "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                        "int": 0,
+                        "status": "SUCCESS"
+                    }
+                },
+                "sink_tracked_arg": {
+                    "sink_arg_role": "src",
+                    "sink_arg_index": 2,
+                    "register": "rsi",
+                    "input_source": {
+                        "kind": "argv",
+                        "argv_index": 2
+                    }
+                },
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "approaches": {
+                        "symbolic_satisfiability": {
+                            "fired": true,
+                            "case": "A",
+                            "mode": "unbounded",
+                            "buf_size": 1048,
+                            "sym_bytes": 2048,
+                            "size_reg": null,
+                            "source_fn": null,
+                            "sym_kind": null,
+                            "operation_len": 2048,
+                            "operation_len_approach": "sym_bv_size",
+                            "verdict": "OVERFLOW_TRIGGERED"
+                        }
+                    },
+                    "diagnostics": {},
+                    "operation_len": 2048,
+                    "operation_len_approach": "sym_bv_size",
+                    "registers": {
+                        "rdi": 576460752303352576,
+                        "rsi": 576460752303353810,
+                        "rbp": 576460752303353632,
+                        "rdx": 576460752303353810
+                    },
+                    "overflow_witness": {
+                        "argc": {
+                            "int": 3,
+                            "status": "SUCCESS"
+                        },
+                        "argv_0": {
+                            "ascii": "harness2",
+                            "status": "SUCCESS"
+                        },
+                        "argv_1": {
+                            "ascii": " ",
+                            "hex": "2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                            "int": 148716436919653970635719915828500891345430585887063779684084352654157669772560460863061074434076504989389429685604913657362208422663585928284315587292695625760108954295750612190267906452441430855744043213685266980879580933103873098089285120980701767309505542300610765363160856914154519836999985723763294627265101920415097620540464094645536326675859400302170665493783485011133439671533826354455943219472599178952776681487977232453836288917981332192420081205649160397286470957370675660639194516796224160215736001988551834411229067257927404361074987372577889253140209309006484054915165399800367838167670868909342376824227112286124305646675045577241047142259301418223981071699384646304705523967986205610672210592290280076029884882674934459416842473002061467827685653626855959041997237144799666778293716851430206634719781373615753861848700584519138032157517725852878448500430243931915962699758910198699646176745701054938122896406882785253328275006005268726025000257624179210154702982235078434965884109685354804838131004270579167126673175749755087738582798412700627273532821715470784905099866464713600987717533175991372052456109733700502189711492335998511001118031407353371211045524266743222519730545618256589206931863290898428566486887534836889915437101087953804524240949086543102601604287170559835857758021130307319392066506881313523736483355857974989705943411421446687587626899694887181630004128940085439777061774454587009718513824785612667951433651784265226311884747409444580645622981257756383314635580921183004580071167433104646522919119609239005330000451452348659774463756511820345163337943980041263830637749429395953336083703470477575542810044738301919276591618344509125863386108812015631258519582406595162208008187293436582724853007789026301159323070698408105802206270015396984254340782744661135183274706444228843053088712329344203471294528390768131568640653681005018639349460169984496064101071905533983931931760611873269377599350872617401957256914895705210138245806769993934613572891215187912352073142759132685111002721227292302141174609796432446980756572892866055906212962318515661971990117056252831428406243697588525495760355943865236394016665131001496735454572228191665748606519540679916877664414016760173806377656920463487936989620390740525145984648763616906989317436027112139742908671701079884309099093889589390888299553135169194142151694111317475325372330664974387622054117386490582528609864112581776264785912287338422769964648071192564425378646663411556798973696084277455095181396700077219023373989170854629235900197758953233530891638064164387159339180341042575830361300812079513055402219101403433753645357261715962631205812442527622997741598326650531778308030461201263428740399704835193229695221691946123067006703404303034638220115608002972703708190789363863370061009184402125640142038983804990720313583254070776718802086964989959277901325840590171683904252701692589023529988712746492993043435039277237985789720972490192486522166793046113443789850104193356543046290886160518437705073681060250156779673335009307167738866721861494960127064508638268738196553226361948367354133436275612546078020787746069125710880035636931310605009191080478321300470894660814047531888744314857126684573523662500517356214485392483258943446852059590954389554432850550139088924066147571349274177835852294151599883621530962148934283519739024496724274100912360869045137610033032350165116005001491019246350141342667443750412376990622282492121794840785767997565014056796158889260468489875975425824540169177125508608680425684017584495455124675626153225438209090808136938283417408611553045570237207738362303023346311379418010049906040887238964110142521298022757325201844785525093772937541169812461483008323817457588633692172700235959880832219956823500242139721418087290803599077861792252014055691692430885932756220426143442762406101940174491173500963896502236862224213325534185123145128601932348488895122389177804194693646363180253299659461910400913166480677498843668476315500774274650073956518483399212031792233122700479143294275212578602243397189764402209294002063896543465965884402507022218527366074644793343067667138419803469739957570322985477907772370211473403264858204095616786096550732469359719983654441331741242237649201458625934044343295095575234055253922493017478045853587348776615374521774091078236465007201563668637560318245519005809740639305812591520513637418157474931961261947098585799685882743606843628107950990232229275724224648604347457034184889048573213303104547384044426285848377315925206741777486045132743708995131883585870183502379453718678010823399380125550614408309534095133813946048382925158017064654651426239557349543453118651988066742151367190058224787521926002192357789089880295129641167362073253518755824509859055545695560068211129196994462873549589968066026623017822310494250635533040966355123177502676133685676540100658565011768349859513801822896298809247811112403511477276741786036959964671242894057555878411333745508352,
+                            "status": "SUCCESS"
+                        },
+                        "argv_2": {
+                            "ascii": "",
+                            "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                            "int": 0,
+                            "status": "SUCCESS"
+                        },
+                        "payload_argv_index": 1
+                    },
+                    "call_chain": [
+                        "main",
+                        "GetArgumentFiles"
+                    ],
+                    "aggregated_verdict": {
+                        "final_verdict": "OVERFLOW_TRIGGERED",
+                        "verdict_tier": 1,
+                        "verdict_tier_label": "SOUND \u2014 direct satisfiability query on symbolic input",
+                        "verdict_source": "symbolic_satisfiability",
+                        "verdict_assumption": null,
+                        "verdict_conflict": null,
+                        "heuristic_advisory": null,
+                        "canary_undetected": false
+                    }
+                },
+                "chain_index": 2
+            }
+        ]
+    },
+    "19": {
+        "binary": "harness2",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 19,
+        "sink_name": "strcpy",
+        "sink_group": "A",
+        "in_function": "GetArgumentFiles",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787",
+            "CWE-125",
+            "CWE-126"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            },
+            {
+                "arg_index": 2,
+                "role": "src",
+                "cwe_tags": [
+                    "CWE-125",
+                    "CWE-126"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.3099,
+        "sink_arg_flow": null,
+        "chain_results": [
+            {
+                "verdict": "UNREACHABLE",
+                "joern_call_chain": [
+                    "main",
+                    "GetArgumentFiles"
+                ],
+                "sink_addr": "0x401570",
+                "chain_index": 1
+            }
+        ]
+    },
+    "final_aggregation_verdict": {
+        "0": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "ExtractFileExtension",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-120",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 2.0862,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "1": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFiles",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.0688,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "2": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFiles",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.1756,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "3": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFiles",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.2521,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "4": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesInPak",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-120",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.8239,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "5": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesInPak",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.4787,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "6": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesInPak",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.4725,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "7": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesInPak",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-120",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.5695,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "8": {
+            "sink_name": "memcpy",
+            "sink_group": "B",
+            "in_function": "FindQuakeFilesInZip",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                },
+                {
+                    "arg_index": 3,
+                    "role": "size",
+                    "cwe_tags": []
+                }
+            ],
+            "symexec_time_seconds": 0.0697,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "9": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesInZip",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 9.64,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "10": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesInZip",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 10.0478,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "11": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesInZip",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 9.8119,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "12": {
+            "sink_name": "strcat",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesWithPakFilter",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 10.3358,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "13": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesWithPakFilter",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.6397,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "14": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesWithPakFilter",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.9239,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "15": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesWithPakFilter",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.6731,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "16": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesWithPakFilter",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.6394,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "17": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "FindQuakeFilesWithPakFilter",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.6219,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "18": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "GetArgumentFiles",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-120",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.5992,
+            "verdicts": {
+                "final_verdict": "OVERFLOW_TRIGGERED",
+                "verdict_tier": 1,
+                "verdict_tier_label": "SOUND \u2014 direct satisfiability query on symbolic input",
+                "verdict_source": "symbolic_satisfiability",
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": false,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": 2048,
+                "buf_size": 1048,
+                "overflow_margin": null
+            }
+        },
+        "19": {
+            "sink_name": "strcpy",
+            "sink_group": "A",
+            "in_function": "GetArgumentFiles",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787",
+                "CWE-125",
+                "CWE-126"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                },
+                {
+                    "arg_index": 2,
+                    "role": "src",
+                    "cwe_tags": [
+                        "CWE-125",
+                        "CWE-126"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.3099,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        }
+    },
+    "joern_execution_time_ms": 0,
+    "query_name": "cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json",
+    "initial_count_findings": 20,
+    "status": "completed"
+}

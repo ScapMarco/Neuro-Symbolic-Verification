@@ -1,0 +1,700 @@
+{
+  "binary": "CWE134_Uncontrolled_Format_String__char_console_snprintf_44",
+  "query_name": "cwe_134",
+  "cpg_load_ms": 1744,
+  "query_logic_ms": 302,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-134",
+  "checker_description": "Format string function call (sink presence)",
+  "detection_method": "presence of a format-string sink call; no taint analysis",
+  "sinks_searched": "printf, fprintf, sprintf, snprintf, vprintf, vfprintf, vsprintf, vsnprintf, scanf, __isoc99_scanf, sscanf, __isoc99_sscanf, fscanf, __isoc99_fscanf, vscanf, vsscanf, vfscanf, syslog, vsyslog, warn, warnx, err, errx",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_134/index.html",
+    "https://cwe.mitre.org/data/definitions/134.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-134",
+      "sink_type": "snprintf",
+      "sink_ordinal": 1,
+      "sink_code": "snprintf((i8*)stack_var_-120, 99, tmp1)",
+      "sink_id": 30064771522,
+      "sink_address": null,
+      "sink_method_full_name": "snprintf",
+      "in_function": "badSink",
+      "entry_function": "badSink",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 111669149740,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "badSink",
+            "is_external": false
+          },
+          {
+            "id": 68719477162,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "badSink",
+            "is_external": false
+          },
+          {
+            "id": 30064771520,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "badSink",
+            "is_external": false
+          },
+          {
+            "id": 68719477161,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "badSink",
+            "is_external": false
+          },
+          {
+            "id": 68719477165,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "badSink",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "badSink"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "sscanf",
+      "sink_ordinal": 1,
+      "sink_code": "sscanf(tmp14, %02x, stack_var_-28)",
+      "sink_id": 30064771324,
+      "sink_address": null,
+      "sink_method_full_name": "sscanf",
+      "in_function": "decodeHexChars",
+      "entry_function": "decodeHexChars",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313269,
+            "label": "LITERAL",
+            "code": "%02x",
+            "function": "decodeHexChars",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "decodeHexChars"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(format)",
+      "sink_id": 30064771091,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "function_1160",
+      "entry_function": "function_1160",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 111669149700,
+            "label": "PARAM",
+            "code": "format",
+            "function": "function_1160",
+            "is_external": false
+          },
+          {
+            "id": 68719476752,
+            "label": "IDENTIFIER",
+            "code": "format",
+            "function": "function_1160",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "function_1160"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "snprintf",
+      "sink_ordinal": 1,
+      "sink_code": "snprintf(s, maxlen, format)",
+      "sink_id": 30064771093,
+      "sink_address": null,
+      "sink_method_full_name": "snprintf",
+      "in_function": "function_1170",
+      "entry_function": "function_1170",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 111669149703,
+            "label": "PARAM",
+            "code": "format",
+            "function": "function_1170",
+            "is_external": false
+          },
+          {
+            "id": 68719476757,
+            "label": "IDENTIFIER",
+            "code": "format",
+            "function": "function_1170",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "function_1170"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "sscanf",
+      "sink_ordinal": 1,
+      "sink_code": "sscanf(s, format)",
+      "sink_id": 30064771104,
+      "sink_address": null,
+      "sink_method_full_name": "sscanf",
+      "in_function": "function_11d0",
+      "entry_function": "function_11d0",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 111669149713,
+            "label": "PARAM",
+            "code": "format",
+            "function": "function_11d0",
+            "is_external": false
+          },
+          {
+            "id": 68719476777,
+            "label": "IDENTIFIER",
+            "code": "format",
+            "function": "function_11d0",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "function_11d0"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "snprintf",
+      "sink_ordinal": 1,
+      "sink_code": "snprintf((i8*)stack_var_-120, 99, %s, tmp1)",
+      "sink_id": 30064771651,
+      "sink_address": null,
+      "sink_method_full_name": "snprintf",
+      "in_function": "goodB2GSink",
+      "entry_function": "goodB2GSink",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313336,
+            "label": "LITERAL",
+            "code": "%s",
+            "function": "goodB2GSink",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "goodB2GSink"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "snprintf",
+      "sink_ordinal": 1,
+      "sink_code": "snprintf((i8*)stack_var_-120, 99, tmp1)",
+      "sink_id": 30064771606,
+      "sink_address": null,
+      "sink_method_full_name": "snprintf",
+      "in_function": "goodG2BSink",
+      "entry_function": "goodG2BSink",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 111669149741,
+            "label": "PARAM",
+            "code": "arg1",
+            "function": "goodG2BSink",
+            "is_external": false
+          },
+          {
+            "id": 68719477231,
+            "label": "IDENTIFIER",
+            "code": "arg1",
+            "function": "goodG2BSink",
+            "is_external": false
+          },
+          {
+            "id": 30064771604,
+            "label": "CALL",
+            "code": "(i8*)arg1",
+            "function": "goodG2BSink",
+            "is_external": false
+          },
+          {
+            "id": 68719477230,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "goodG2BSink",
+            "is_external": false
+          },
+          {
+            "id": 68719477234,
+            "label": "IDENTIFIER",
+            "code": "tmp1",
+            "function": "goodG2BSink",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "goodG2BSink"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%02x, tmp3)",
+      "sink_id": 30064771300,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printBytesLine",
+      "entry_function": "printBytesLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313262,
+            "label": "LITERAL",
+            "code": "%02x",
+            "function": "printBytesLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printBytesLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%g\n, tmp3)",
+      "sink_id": 30064771270,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printDoubleLine",
+      "entry_function": "printDoubleLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313256,
+            "label": "LITERAL",
+            "code": "%g\n",
+            "function": "printDoubleLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printDoubleLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%f\n, tmp7)",
+      "sink_id": 30064771196,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printFloatLine",
+      "entry_function": "printFloatLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313240,
+            "label": "LITERAL",
+            "code": "%f\n",
+            "function": "printFloatLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printFloatLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%02x\n, tmp1)",
+      "sink_id": 30064771222,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printHexCharLine",
+      "entry_function": "printHexCharLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313246,
+            "label": "LITERAL",
+            "code": "%02x\n",
+            "function": "printHexCharLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printHexCharLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%02x\n, tmp1)",
+      "sink_id": 30064771257,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printHexUnsignedCharLine",
+      "entry_function": "printHexUnsignedCharLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313255,
+            "label": "LITERAL",
+            "code": "%02x\n",
+            "function": "printHexUnsignedCharLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printHexUnsignedCharLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%d\n, tmp)",
+      "sink_id": 30064771167,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printIntLine",
+      "entry_function": "printIntLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313238,
+            "label": "LITERAL",
+            "code": "%d\n",
+            "function": "printIntLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printIntLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%ld\n, tmp)",
+      "sink_id": 30064771202,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printLongLine",
+      "entry_function": "printLongLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313241,
+            "label": "LITERAL",
+            "code": "%ld\n",
+            "function": "printLongLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printLongLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%ld\n, tmp)",
+      "sink_id": 30064771208,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printLongLongLine",
+      "entry_function": "printLongLongLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313242,
+            "label": "LITERAL",
+            "code": "%ld\n",
+            "function": "printLongLongLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printLongLongLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%hd\n, tmp)",
+      "sink_id": 30064771173,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printShortLine",
+      "entry_function": "printShortLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313239,
+            "label": "LITERAL",
+            "code": "%hd\n",
+            "function": "printShortLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printShortLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%zu\n, arg1)",
+      "sink_id": 30064771212,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printSizeTLine",
+      "entry_function": "printSizeTLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313243,
+            "label": "LITERAL",
+            "code": "%zu\n",
+            "function": "printSizeTLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printSizeTLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%d -- %d\n, tmp3, tmp2)",
+      "sink_id": 30064771284,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printStructLine",
+      "entry_function": "printStructLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313259,
+            "label": "LITERAL",
+            "code": "%d -- %d\n",
+            "function": "printStructLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printStructLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%u\n, tmp)",
+      "sink_id": 30064771249,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printUnsignedLine",
+      "entry_function": "printUnsignedLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313253,
+            "label": "LITERAL",
+            "code": "%u\n",
+            "function": "printUnsignedLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printUnsignedLine"
+        ]
+      ]
+    },
+    {
+      "cwe": "CWE-134",
+      "sink_type": "printf",
+      "sink_ordinal": 1,
+      "sink_code": "printf(%ls\n, stack_var_-24)",
+      "sink_id": 30064771234,
+      "sink_address": null,
+      "sink_method_full_name": "printf",
+      "in_function": "printWcharLine",
+      "entry_function": "printWcharLine",
+      "entry_kind": "unknown",
+      "external_entry": null,
+      "is_inter_proc": false,
+      "caller_paths": [
+        [
+          {
+            "id": 90194313250,
+            "label": "LITERAL",
+            "code": "%ls\n",
+            "function": "printWcharLine",
+            "is_external": false
+          }
+        ]
+      ],
+      "all_call_chains": [
+        [
+          "printWcharLine"
+        ]
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 25392.731,
+    "cpg_load_ms": 1744,
+    "query_logic_ms": 302,
+    "docker_jvm_overhead_ms": 23346.731
+  }
+}

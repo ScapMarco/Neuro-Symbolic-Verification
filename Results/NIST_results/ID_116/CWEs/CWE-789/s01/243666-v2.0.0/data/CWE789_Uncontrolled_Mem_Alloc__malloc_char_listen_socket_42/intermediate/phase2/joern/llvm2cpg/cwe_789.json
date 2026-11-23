@@ -1,0 +1,396 @@
+{
+  "binary": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42",
+  "query_name": "cwe_789",
+  "execution_time_ms": 634,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-789",
+  "checker_description": "Memory Allocation with Excessive Size Value",
+  "detection_method": "constant size arguments checked directly against a heap threshold; non-constant size arguments backward-walked for external taint and checked for the absence of a reachable comparison operator",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "heap_threshold": 1000000,
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_789/index.html",
+    "https://cwe.mitre.org/data/definitions/789.html"
+  ],
+  "known_limitations": [
+    "stack allocation (alloca) is out of scope for v1; only heap allocator calls (malloc/xmalloc/calloc/realloc) are checked; cwe_checker's stack_threshold config value has no equivalent here",
+    "heap_threshold is a single fixed value (1000000) reused from cwe_checker's default config for all sinks; not independently tuned per sink",
+    "constant_excessive_size is checked only when the argument resolves directly to a LITERAL node at the call site; a constant value reached through a variable assignment one level removed is not currently walked back to and would fall through to the tainted/unbounded path instead, likely showing no finding since it is neither tainted nor a direct literal",
+    "tainted_unbounded relies on comparisonOperatorNames (<operator>.lessThan, lessEqualsThan, greaterThan, greaterEqualsThan) as the only recognized bounds-check signal; this exact operator name set has not been empirically confirmed against this toolchain's actual output for comparison expressions, unlike the multiplication operator name which was confirmed in CWE-190",
+    "a bounds check anywhere on the backward path is treated as sufficient to suppress taintedUnbounded, regardless of whether that check's branch actually guards the call site (no CFG/dominance analysis); this may under-flag or over-suppress relative to true reachability",
+    "calloc's two size arguments are evaluated independently; no combined-product excessive check is performed when neither factor alone exceeds threshold but their product does",
+    "no argument-value correlation or per-branch precision beyond presence/absence of a comparison operator on the path",
+    "xmalloc presence has not been empirically tested"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-789",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp5)",
+      "sink_id": 30064771628,
+      "sink_address": null,
+      "in_function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+      "vulnerable": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 68719477278,
+          "arg_code": "tmp5",
+          "arg_label": "IDENTIFIER",
+          "constant_value": null,
+          "constant_excessive": false,
+          "is_tainted": false,
+          "has_bounds_check": false,
+          "tainted_unbounded": false,
+          "entry_function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313326,
+                "label": "LITERAL",
+                "code": "0",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771614,
+                "label": "CALL",
+                "code": "badSource(0)",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477263,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477265,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477276,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771626,
+                "label": "CALL",
+                "code": "(i32)tmp",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477275,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477278,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313327,
+                "label": "LITERAL",
+                "code": "4294967296",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477265,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477276,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771626,
+                "label": "CALL",
+                "code": "(i32)tmp",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477275,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477278,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_listen_socket_42_bad",
+                "is_external": false
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-789",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp1)",
+      "sink_id": 30064771797,
+      "sink_address": null,
+      "in_function": "goodB2G",
+      "vulnerable": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 68719477426,
+          "arg_code": "tmp1",
+          "arg_label": "IDENTIFIER",
+          "constant_value": null,
+          "constant_excessive": false,
+          "is_tainted": false,
+          "has_bounds_check": false,
+          "tainted_unbounded": false,
+          "entry_function": "goodB2G",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313376,
+                "label": "LITERAL",
+                "code": "0",
+                "function": "goodB2G",
+                "is_external": false
+              },
+              {
+                "id": 30064771779,
+                "label": "CALL",
+                "code": "goodB2GSource(0)",
+                "function": "goodB2G",
+                "is_external": false
+              },
+              {
+                "id": 68719477406,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodB2G",
+                "is_external": false
+              },
+              {
+                "id": 68719477408,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodB2G",
+                "is_external": false
+              },
+              {
+                "id": 30064771781,
+                "label": "CALL",
+                "code": "(i32)tmp",
+                "function": "goodB2G",
+                "is_external": false
+              },
+              {
+                "id": 68719477407,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "goodB2G",
+                "is_external": false
+              },
+              {
+                "id": 68719477421,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "goodB2G",
+                "is_external": false
+              },
+              {
+                "id": 68719477426,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "goodB2G",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313381,
+                "label": "LITERAL",
+                "code": "100",
+                "function": "goodB2G",
+                "is_external": false
+              },
+              {
+                "id": 68719477421,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "goodB2G",
+                "is_external": false
+              },
+              {
+                "id": 68719477426,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "goodB2G",
+                "is_external": false
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-789",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp5)",
+      "sink_id": 30064771672,
+      "sink_address": null,
+      "in_function": "goodG2B",
+      "vulnerable": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 68719477315,
+          "arg_code": "tmp5",
+          "arg_label": "IDENTIFIER",
+          "constant_value": null,
+          "constant_excessive": false,
+          "is_tainted": false,
+          "has_bounds_check": false,
+          "tainted_unbounded": false,
+          "entry_function": "goodG2B",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313339,
+                "label": "LITERAL",
+                "code": "0",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771658,
+                "label": "CALL",
+                "code": "goodG2BSource(0)",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477300,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477302,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477313,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771670,
+                "label": "CALL",
+                "code": "(i32)tmp",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477312,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477315,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "goodG2B",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313340,
+                "label": "LITERAL",
+                "code": "4294967296",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477302,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477313,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771670,
+                "label": "CALL",
+                "code": "(i32)tmp",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477312,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477315,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "goodG2B",
+                "is_external": false
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

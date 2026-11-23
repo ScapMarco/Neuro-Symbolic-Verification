@@ -1,0 +1,225 @@
+{
+  "binary": "gpt4o_mini-37640",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1022,
+  "query_logic_ms": 87,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(size)",
+      "sink_id": 30064771091,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "function_10e0",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "function_10e0",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149701,
+                "label": "PARAM",
+                "code": "size",
+                "function": "function_10e0",
+                "is_external": false
+              },
+              {
+                "id": 68719476753,
+                "label": "IDENTIFIER",
+                "code": "size",
+                "function": "function_10e0",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_10e0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(160)",
+      "sink_id": 30064771132,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "initialize_grid",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "initialize_grid",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313232,
+                "label": "LITERAL",
+                "code": "160",
+                "function": "initialize_grid",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "initialize_grid"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(20)",
+      "sink_id": 30064771149,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "initialize_grid",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "initialize_grid",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313236,
+                "label": "LITERAL",
+                "code": "20",
+                "function": "initialize_grid",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "initialize_grid"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(160)",
+      "sink_id": 30064771353,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "update_grid",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "update_grid",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313276,
+                "label": "LITERAL",
+                "code": "160",
+                "function": "update_grid",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "update_grid"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(20)",
+      "sink_id": 30064771365,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "update_grid",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "update_grid",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313279,
+                "label": "LITERAL",
+                "code": "20",
+                "function": "update_grid",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "update_grid"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 12833.575,
+    "cpg_load_ms": 1022,
+    "query_logic_ms": 87,
+    "docker_jvm_overhead_ms": 11724.575
+  }
+}

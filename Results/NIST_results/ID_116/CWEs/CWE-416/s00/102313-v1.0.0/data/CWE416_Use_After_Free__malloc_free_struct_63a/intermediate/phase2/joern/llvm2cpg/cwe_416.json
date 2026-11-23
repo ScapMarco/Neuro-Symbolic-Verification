@@ -1,0 +1,55 @@
+{
+  "binary": "CWE416_Use_After_Free__malloc_free_struct_63a",
+  "query_name": "cwe_416",
+  "cpg_load_ms": 2489,
+  "query_logic_ms": 224,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-416",
+  "checker_description": "Use After Free",
+  "detection_method": "same-function-scoped backward-walk origin correlation: for each deallocation call, resolve the freed argument's origin (first PARAM/LOCAL node reached via reachingDefIn walk, or the return value of a non-operator call if reached first, not following into caller). For each later NON-DEALLOC call (by node id) in the same function, resolve its argument origins the same way. A match on origin node id after a free call flags use_after_free. Reuse candidates that are themselves a dealloc-sink call are excluded entirely - that pattern is CWE-415 (double free), handled by a separate dedicated query.",
+  "sinks_searched": "free, realloc, reallocarray",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/416.html",
+    "https://github.com/fkie-cad/cwe_checker (CWE416 config, deallocation_symbols)"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-416",
+      "finding_type": "use_after_free",
+      "sink_type": "cwe416_use_after_free__malloc_free_struct_63b_badsink",
+      "sink_code": "CWE416_Use_After_Free__malloc_free_struct_63b_badSink(stack_var_-32)",
+      "sink_id": 30064771565,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "CWE416_Use_After_Free__malloc_free_struct_63_bad",
+      "free_type": "free",
+      "free_code": "free(tmp11)",
+      "free_id": 30064771564,
+      "free_ordinal": 1,
+      "origin_id": 30064771520,
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-416",
+      "finding_type": "use_after_free",
+      "sink_type": "cwe416_use_after_free__malloc_free_struct_63b_goodb2gsink",
+      "sink_code": "CWE416_Use_After_Free__malloc_free_struct_63b_goodB2GSink(stack_var_-32)",
+      "sink_id": 30064771686,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "goodB2G",
+      "free_type": "free",
+      "free_code": "free(tmp11)",
+      "free_id": 30064771685,
+      "free_ordinal": 1,
+      "origin_id": 30064771641,
+      "pattern_only": true
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 25077.923,
+    "cpg_load_ms": 2489,
+    "query_logic_ms": 224,
+    "docker_jvm_overhead_ms": 22364.923
+  }
+}

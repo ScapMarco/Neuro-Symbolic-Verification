@@ -1,0 +1,3699 @@
+{
+  "binary": "gpt4o_mini-17185",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 939,
+  "query_logic_ms": 549,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "realloc",
+      "sink_ordinal": 1,
+      "sink_code": "realloc(tmp9, tmp10)",
+      "sink_id": 30064771203,
+      "sink_method_full_name": "realloc",
+      "in_function": "appendToFileData",
+      "pattern_match": true,
+      "assembly_function_address": "0x137b",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x13d8",
+      "args": [
+        {
+          "arg_index": 2,
+          "pattern_only": true,
+          "tainted_operand": true,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771195,
+              "operator_code": "tmp5 * 2",
+              "operands_tainted": true
+            }
+          ],
+          "entry_function": "appendToFileData",
+          "entry_kind": "input_source",
+          "external_entry": "stack_var_-536",
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 68719476931,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476935,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771270,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476910,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476911,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476931,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476935,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771270,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719477006,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477008,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 111669149733,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476903,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771239,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771238,
+                "label": "CALL",
+                "code": "open((i8*)arg1, 0)",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476902,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476905,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476910,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476911,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476931,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476935,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771270,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719477006,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477008,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 111669149733,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476903,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771239,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771238,
+                "label": "CALL",
+                "code": "open((i8*)arg1, 0)",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476902,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476905,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476910,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771249,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476909,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476913,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476915,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476923,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771261,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476935,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771270,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476935,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771270,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476911,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476910,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771270,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476931,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476935,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771270,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476910,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476911,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771249,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476909,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476913,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476915,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476923,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771261,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719477006,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477008,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 111669149733,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476903,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771239,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771238,
+                "label": "CALL",
+                "code": "open((i8*)arg1, 0)",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476902,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476905,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476910,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476911,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771249,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476909,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476913,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476915,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476923,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771261,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719477006,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477008,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 111669149733,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476903,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771239,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771238,
+                "label": "CALL",
+                "code": "open((i8*)arg1, 0)",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476902,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476905,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476910,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771270,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719477006,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477008,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 111669149733,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476903,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771239,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771238,
+                "label": "CALL",
+                "code": "open((i8*)arg1, 0)",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476902,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476905,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476910,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476911,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476931,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476935,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771270,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719477006,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477008,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-280",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 111669149733,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476903,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771239,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771238,
+                "label": "CALL",
+                "code": "open((i8*)arg1, 0)",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476902,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476905,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 68719476910,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476935,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771270,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476910,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476911,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476931,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476935,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771270,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476911,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476910,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476934,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476935,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771270,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476933,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476911,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-536",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476910,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771249,
+                "label": "CALL",
+                "code": "read(tmp1, stack_var_-536, 512)",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476909,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476913,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476915,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476923,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771261,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771265,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 30064771266,
+                "label": "CALL",
+                "code": "(i64)*.reg2mem",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476927,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "recoverFile",
+                "is_external": true
+              },
+              {
+                "id": 111669149731,
+                "label": "PARAM",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476844,
+                "label": "IDENTIFIER",
+                "code": "arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771180,
+                "label": "CALL",
+                "code": "*tmp1 + arg3",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476842,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476853,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476852,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476859,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771195,
+                "label": "CALL",
+                "code": "tmp5 * 2",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476858,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476860,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476865,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "(i32)tmp8",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476864,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476868,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "appendToFileData",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "recoverFile",
+              "appendToFileData"
+            ],
+            [
+              "main",
+              "recoverFile",
+              "appendToFileData"
+            ],
+            [
+              "appendToFileData"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(24)",
+      "sink_id": 30064771151,
+      "sink_method_full_name": "malloc",
+      "in_function": "createFileData",
+      "pattern_match": false,
+      "assembly_function_address": "0x1329",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x133e",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "createFileData",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313232,
+                "label": "LITERAL",
+                "code": "24",
+                "function": "createFileData",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "createFileData"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(tmp3)",
+      "sink_id": 30064771157,
+      "sink_method_full_name": "malloc",
+      "in_function": "createFileData",
+      "pattern_match": false,
+      "assembly_function_address": "0x1329",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x134e",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "createFileData",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313246,
+                "label": "LITERAL",
+                "code": "0",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 30064771247,
+                "label": "CALL",
+                "code": "&0",
+                "function": "recoverFile",
+                "is_external": false
+              },
+              {
+                "id": 111669149728,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "createFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476814,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "createFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771149,
+                "label": "CALL",
+                "code": "(i64)arg1",
+                "function": "createFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476813,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "createFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476819,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "createFileData",
+                "is_external": false
+              },
+              {
+                "id": 30064771155,
+                "label": "CALL",
+                "code": "(i32)tmp",
+                "function": "createFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476818,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "createFileData",
+                "is_external": false
+              },
+              {
+                "id": 68719476821,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "createFileData",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "recoverFile",
+              "createFileData"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 12990.345,
+    "cpg_load_ms": 939,
+    "query_logic_ms": 549,
+    "docker_jvm_overhead_ms": 11502.345
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1130",
+    "free@plt": "0x1140",
+    "puts@plt": "0x1150",
+    "fclose@plt": "0x1160",
+    "__stack_chk_fail@plt": "0x1170",
+    "printf@plt": "0x1180",
+    "close@plt": "0x1190",
+    "read@plt": "0x11a0",
+    "memcpy@plt": "0x11b0",
+    "malloc@plt": "0x11c0",
+    "realloc@plt": "0x11d0",
+    "open@plt": "0x11e0",
+    "fopen@plt": "0x11f0",
+    "perror@plt": "0x1200",
+    "__isoc99_scanf@plt": "0x1210",
+    "exit@plt": "0x1220",
+    "fwrite@plt": "0x1230",
+    "_start": "0x1240",
+    "deregister_tm_clones": "0x1270",
+    "register_tm_clones": "0x12a0",
+    "__do_global_dtors_aux": "0x12e0",
+    "frame_dummy": "0x1320",
+    "createFileData": "0x1329",
+    "appendToFileData": "0x137b",
+    "freeFileData": "0x1424",
+    "recoverFile": "0x1459",
+    "printFileOptions": "0x15f6",
+    "main": "0x162e",
+    "_fini": "0x170c"
+  }
+}

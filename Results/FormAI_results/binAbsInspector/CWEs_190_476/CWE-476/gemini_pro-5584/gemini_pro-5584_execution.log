@@ -1,0 +1,80 @@
+CMD RUN: docker run --rm -v /home/marcos/Projects/Results/raw_data_FormAI/binaries:/data/input:ro --entrypoint analyzeHeadless bai /tmp tmp -deleteProject -overwrite -import /data/input/gemini_pro-5584 -postScript BinAbsInspector.java @@-all -json -timeout 600000
+SYS RETURN CODE: 0
+
+INFO  Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /root/.ghidra/.ghidra_10.4_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /root/.ghidra/.ghidra_10.4_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (533 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (SSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (ApplicationTrustManagerFactory)  
+INFO  HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-agent-frida/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Python/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Extensions/BinAbsInspector/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-agent-dbgmodel-traceloader/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating temporary project: /tmp/tmp (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/tmp (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /tmp/tmp (HeadlessAnalyzer)  
+INFO  IMPORTING: /data/input/gemini_pro-5584 (HeadlessAnalyzer)  
+INFO  Starting cache cleanup: /tmp/root-Ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Using Loader: Executable and Linking Format (ELF) (AutoImporter)  
+INFO  Using Language/Compiler: x86:LE:64:default:gcc (AutoImporter)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: /data/input/gemini_pro-5584 (HeadlessAnalyzer)  
+INFO  DWARF external debug information found: ExternalDebugInfo [filename=null, crc=0, hash=5ee289fabdb0cea16b9954bc711e692f93f76d1c] (ExternalDebugFilesService)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  Packed database cache: /tmp/root-Ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib_64 (ApplyDataArchiveAnalyzer)  
+INFO  REPORT: Analysis succeeded for file: /data/input/gemini_pro-5584 (HeadlessAnalyzer)  
+INFO  SCRIPT: /opt/ghidra/Ghidra/Extensions/BinAbsInspector/ghidra_scripts/BinAbsInspector.java (HeadlessAnalyzer)  
+Loaded config: Config{z3TimeOut=1000, isDebug=false, isOutputJson=true, K=50, callStringK=3, checkers=[CWE367, CWE190, CWE134, CWE426, CWE467, CWE78, CWE676], entryAddress='null', timeout=600000, isEnableZ3=true, z3Tactics=[], externalMapPath=null}
+{"timestamp":"2026-08-04T20:14:03","level":"WARN","logger":"CWE","message":"CWE119: Heap Out-of-Bound when Call to realloc for chunk allocated at 001011e8, when access @ 001012d1 [ 00101731 (main) ]"}
+{"timestamp":"2026-08-04T20:14:03","level":"WARN","logger":"CWE","message":"CWE119: Heap Out-of-Bound when Call to realloc for chunk allocated at 00101207, when access @ 0010136f [ 001017b3 (main) ]"}
+{"timestamp":"2026-08-04T20:14:03","level":"WARN","logger":"CWE","message":"CWE119: Heap Out-of-Bound when Call to realloc for chunk allocated at 00101227, when access @ 00101417 [ 00101812 (main) ]"}
+{"timestamp":"2026-08-04T20:14:16","level":"WARN","logger":"CWE","message":"CWE125: Heap Out-of-Bound Read for chunk allocated at 001012d1, when access @ 001014d6 [ 00101825 (main) ]"}
+{"timestamp":"2026-08-04T20:14:16","level":"WARN","logger":"CWE","message":"CWE125: Heap Out-of-Bound Read for chunk allocated at 001012d1, when access @ 001014d9 [ 00101825 (main) ]"}
+{"timestamp":"2026-08-04T20:14:16","level":"WARN","logger":"CWE","message":"CWE125: Heap Out-of-Bound Read for chunk allocated at 001012d1, when access @ 001014e5 [ 00101825 (main) ]"}
+{"timestamp":"2026-08-04T20:14:16","level":"WARN","logger":"CWE","message":"CWE125: Heap Out-of-Bound Read for chunk allocated at 001012d1, when access @ 001014e9 [ 00101825 (main) ]"}
+{"timestamp":"2026-08-04T20:14:31","level":"WARN","logger":"CWE","message":"CWE125: Heap Out-of-Bound Read for chunk allocated at 0010136f, when access @ 0010155f [ 00101825 (main) ]"}
+{"timestamp":"2026-08-04T20:14:31","level":"WARN","logger":"CWE","message":"CWE125: Heap Out-of-Bound Read for chunk allocated at 0010136f, when access @ 00101562 [ 00101825 (main) ]"}
+{"timestamp":"2026-08-04T20:14:31","level":"WARN","logger":"CWE","message":"CWE125: Heap Out-of-Bound Read for chunk allocated at 0010136f, when access @ 0010156e [ 00101825 (main) ]"}
+{"timestamp":"2026-08-04T20:14:31","level":"WARN","logger":"CWE","message":"CWE125: Heap Out-of-Bound Read for chunk allocated at 0010136f, when access @ 00101572 [ 00101825 (main) ]"}
+{"timestamp":"2026-08-04T20:14:31","level":"WARN","logger":"CWE","message":"CWE125: Heap Out-of-Bound Read for chunk allocated at 0010136f, when access @ 0010157e [ 00101825 (main) ]"}
+{"timestamp":"2026-08-04T20:15:48","level":"WARN","logger":"CWE","message":"CWE125: Heap Out-of-Bound Read for chunk allocated at 00101417, when access @ 001015f1 [ 00101825 (main) ]"}
+{"timestamp":"2026-08-04T20:15:48","level":"WARN","logger":"CWE","message":"CWE125: Heap Out-of-Bound Read for chunk allocated at 00101417, when access @ 001015f4 [ 00101825 (main) ]"}
+{"timestamp":"2026-08-04T20:15:48","level":"WARN","logger":"CWE","message":"CWE125: Heap Out-of-Bound Read for chunk allocated at 00101417, when access @ 00101600 [ 00101825 (main) ]"}
+{"timestamp":"2026-08-04T20:15:50","level":"WARN","logger":"CWE","message":"CWE190: (Integer Overflow or Wraparound) Potential overflow due to multiplication before call to malloc @ 001012d1"}
+{"timestamp":"2026-08-04T20:15:50","level":"WARN","logger":"CWE","message":"CWE190: (Integer Overflow or Wraparound) Potential overflow due to multiplication before call to malloc @ 0010136f"}
+{"timestamp":"2026-08-04T20:15:50","level":"WARN","logger":"CWE","message":"CWE190: (Integer Overflow or Wraparound) Potential overflow due to multiplication before call to malloc @ 00101417"}
+INFO  ANALYZING changes made by post scripts: /data/input/gemini_pro-5584 (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: /data/input/gemini_pro-5584 (HeadlessAnalyzer)  
+INFO  REPORT: Save succeeded for: /gemini_pro-5584 (tmp:/gemini_pro-5584) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+
+--- CONTAINER STDERR ---
+openjdk version "17.0.19" 2026-04-21
+OpenJDK Runtime Environment Temurin-17.0.19+10 (build 17.0.19+10)
+OpenJDK 64-Bit Server VM Temurin-17.0.19+10 (build 17.0.19+10, mixed mode)

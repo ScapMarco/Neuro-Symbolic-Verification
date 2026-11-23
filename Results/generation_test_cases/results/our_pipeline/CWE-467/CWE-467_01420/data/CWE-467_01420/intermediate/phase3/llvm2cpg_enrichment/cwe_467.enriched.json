@@ -1,0 +1,54 @@
+{
+  "binary": "CWE-467_01420",
+  "query_name": "cwe_467",
+  "cpg_load_ms": 1221,
+  "query_logic_ms": 9,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-467",
+  "checker_description": "Use of sizeof() on a Pointer Type",
+  "detection_method": "constant-value match on known size-argument position, no taint tracking",
+  "functions_searched": "malloc, alloca, _alloca, strncpy, wcsncpy, stpncpy, wcpncpy, strncat, wcsncat, strncmp, memcpy, wmemcpy, memmove, wmemmove, memcmp, wmemcmp",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/467.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-467",
+      "call_id": 30064771128,
+      "in_function": "function_bad",
+      "callee_name": "wcpncpy",
+      "size_arg_index": 3,
+      "size_arg_value": "8",
+      "code": "wcpncpy((i32*)stack_var_-424, tmp1, 8)",
+      "address": null,
+      "sink_type": "wcpncpy",
+      "sink_code": "wcpncpy((i32*)stack_var_-424, tmp1, 8)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11b5"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 18274.253,
+    "cpg_load_ms": 1221,
+    "query_logic_ms": 9,
+    "docker_jvm_overhead_ms": 17044.253
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1050",
+    "__stack_chk_fail@plt": "0x1060",
+    "wcpncpy@plt": "0x1070",
+    "_start": "0x1080",
+    "deregister_tm_clones": "0x10b0",
+    "register_tm_clones": "0x10e0",
+    "__do_global_dtors_aux": "0x1120",
+    "frame_dummy": "0x1160",
+    "function_bad": "0x1169",
+    "function_good": "0x11d1",
+    "main": "0x122b",
+    "_fini": "0x1278"
+  }
+}

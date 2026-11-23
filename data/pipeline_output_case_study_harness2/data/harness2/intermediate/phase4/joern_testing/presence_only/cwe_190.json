@@ -1,0 +1,935 @@
+{
+  "binary": "harness2",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1038,
+  "query_logic_ms": 1673,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp35)",
+      "sink_id": 30064772360,
+      "sink_method_full_name": "malloc",
+      "in_function": "FindQuakeFilesInPak",
+      "pattern_match": true,
+      "assembly_function_address": "0x207a",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x21ae",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064772352,
+              "operator_code": "tmp32 * 4294967296",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "FindQuakeFilesInPak",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 68719477839,
+                "label": "IDENTIFIER",
+                "code": "local1",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772264,
+                "label": "CALL",
+                "code": "*local1",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477838,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477917,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772348,
+                "label": "CALL",
+                "code": "(i64)tmp5",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477916,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477919,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772350,
+                "label": "CALL",
+                "code": "LittleLong(tmp31)",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477918,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477921,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772352,
+                "label": "CALL",
+                "code": "tmp32 * 4294967296",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477920,
+                "label": "IDENTIFIER",
+                "code": "sext8",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477923,
+                "label": "IDENTIFIER",
+                "code": "sext8",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772354,
+                "label": "CALL",
+                "code": "sext8 >> 32",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477922,
+                "label": "IDENTIFIER",
+                "code": "tmp33",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477925,
+                "label": "IDENTIFIER",
+                "code": "tmp33",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772356,
+                "label": "CALL",
+                "code": "(i32)tmp33",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477924,
+                "label": "IDENTIFIER",
+                "code": "tmp34",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477927,
+                "label": "IDENTIFIER",
+                "code": "tmp34",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772358,
+                "label": "CALL",
+                "code": "tmp34 && -64",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477926,
+                "label": "IDENTIFIER",
+                "code": "tmp35",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477929,
+                "label": "IDENTIFIER",
+                "code": "tmp35",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "FindQuakeFilesInPak"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(tmp47)",
+      "sink_id": 30064772391,
+      "sink_method_full_name": "malloc",
+      "in_function": "FindQuakeFilesInPak",
+      "pattern_match": true,
+      "assembly_function_address": "0x207a",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x224f",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064772352,
+              "operator_code": "tmp32 * 4294967296",
+              "operands_tainted": false
+            },
+            {
+              "operator_id": 30064772389,
+              "operator_code": ".tr * 128",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "FindQuakeFilesInPak",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 68719477839,
+                "label": "IDENTIFIER",
+                "code": "local1",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772264,
+                "label": "CALL",
+                "code": "*local1",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477838,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477917,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772348,
+                "label": "CALL",
+                "code": "(i64)tmp5",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477916,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477919,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772350,
+                "label": "CALL",
+                "code": "LittleLong(tmp31)",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477918,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477921,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772352,
+                "label": "CALL",
+                "code": "tmp32 * 4294967296",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477920,
+                "label": "IDENTIFIER",
+                "code": "sext8",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477923,
+                "label": "IDENTIFIER",
+                "code": "sext8",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772354,
+                "label": "CALL",
+                "code": "sext8 >> 32",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477922,
+                "label": "IDENTIFIER",
+                "code": "tmp33",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477925,
+                "label": "IDENTIFIER",
+                "code": "tmp33",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477940,
+                "label": "IDENTIFIER",
+                "code": "tmp33",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772369,
+                "label": "CALL",
+                "code": "tmp33 / 64",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477939,
+                "label": "IDENTIFIER",
+                "code": "tmp40",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477942,
+                "label": "IDENTIFIER",
+                "code": "tmp40",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477963,
+                "label": "IDENTIFIER",
+                "code": "tmp40",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772387,
+                "label": "CALL",
+                "code": "(i32)tmp40",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477962,
+                "label": "IDENTIFIER",
+                "code": ".tr",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477965,
+                "label": "IDENTIFIER",
+                "code": ".tr",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772389,
+                "label": "CALL",
+                "code": ".tr * 128",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477964,
+                "label": "IDENTIFIER",
+                "code": "tmp47",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477967,
+                "label": "IDENTIFIER",
+                "code": "tmp47",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "FindQuakeFilesInPak"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 3,
+      "sink_code": "malloc(tmp77)",
+      "sink_id": 30064772475,
+      "sink_method_full_name": "malloc",
+      "in_function": "FindQuakeFilesInPak",
+      "pattern_match": true,
+      "assembly_function_address": "0x207a",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x235d",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064772352,
+              "operator_code": "tmp32 * 4294967296",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "FindQuakeFilesInPak",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 68719477839,
+                "label": "IDENTIFIER",
+                "code": "local1",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772264,
+                "label": "CALL",
+                "code": "*local1",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477838,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477917,
+                "label": "IDENTIFIER",
+                "code": "tmp5",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772348,
+                "label": "CALL",
+                "code": "(i64)tmp5",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477916,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477919,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772350,
+                "label": "CALL",
+                "code": "LittleLong(tmp31)",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477918,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477921,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772352,
+                "label": "CALL",
+                "code": "tmp32 * 4294967296",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477920,
+                "label": "IDENTIFIER",
+                "code": "sext8",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477923,
+                "label": "IDENTIFIER",
+                "code": "sext8",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772354,
+                "label": "CALL",
+                "code": "sext8 >> 32",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719477922,
+                "label": "IDENTIFIER",
+                "code": "tmp33",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719478050,
+                "label": "IDENTIFIER",
+                "code": "tmp33",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772471,
+                "label": "CALL",
+                "code": "(i32)tmp33",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719478049,
+                "label": "IDENTIFIER",
+                "code": "tmp76",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719478052,
+                "label": "IDENTIFIER",
+                "code": "tmp76",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 30064772473,
+                "label": "CALL",
+                "code": "tmp76 && -128",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719478051,
+                "label": "IDENTIFIER",
+                "code": "tmp77",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              },
+              {
+                "id": 68719478054,
+                "label": "IDENTIFIER",
+                "code": "tmp77",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "FindQuakeFilesInPak"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 4,
+      "sink_code": "malloc(24848)",
+      "sink_id": 30064772582,
+      "sink_method_full_name": "malloc",
+      "in_function": "FindQuakeFilesInPak",
+      "pattern_match": false,
+      "assembly_function_address": "0x207a",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x24cf",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "FindQuakeFilesInPak",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313492,
+                "label": "LITERAL",
+                "code": "24848",
+                "function": "FindQuakeFilesInPak",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "FindQuakeFilesInPak"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(24848)",
+      "sink_id": 30064772105,
+      "sink_method_full_name": "malloc",
+      "in_function": "FindQuakeFilesInZip",
+      "pattern_match": false,
+      "assembly_function_address": "0x1d75",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1eb8",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "FindQuakeFilesInZip",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313393,
+                "label": "LITERAL",
+                "code": "24848",
+                "function": "FindQuakeFilesInZip",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "FindQuakeFilesInZip"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(24848)",
+      "sink_id": 30064772986,
+      "sink_method_full_name": "malloc",
+      "in_function": "FindQuakeFilesWithPakFilter",
+      "pattern_match": false,
+      "assembly_function_address": "0x2645",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x29b6",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "FindQuakeFilesWithPakFilter",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313558,
+                "label": "LITERAL",
+                "code": "24848",
+                "function": "FindQuakeFilesWithPakFilter",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "FindQuakeFilesWithPakFilter"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(248)",
+      "sink_id": 30064773796,
+      "sink_method_full_name": "malloc",
+      "in_function": "unzOpen",
+      "pattern_match": false,
+      "assembly_function_address": "0x32ae",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x357f",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "unzOpen",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313707,
+                "label": "LITERAL",
+                "code": "248",
+                "function": "unzOpen",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "unzOpen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc((i32)&0)",
+      "sink_id": 30064773525,
+      "sink_method_full_name": "malloc",
+      "in_function": "unzlocal_SearchCentralDir",
+      "pattern_match": false,
+      "assembly_function_address": "0x30d2",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x313d",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "unzlocal_SearchCentralDir",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313651,
+                "label": "LITERAL",
+                "code": "0",
+                "function": "unzlocal_SearchCentralDir",
+                "is_external": false
+              },
+              {
+                "id": 30064773526,
+                "label": "CALL",
+                "code": "&0",
+                "function": "unzlocal_SearchCentralDir",
+                "is_external": false
+              },
+              {
+                "id": 30064773527,
+                "label": "CALL",
+                "code": "(i32)&0",
+                "function": "unzlocal_SearchCentralDir",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "unzlocal_SearchCentralDir"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 9422.539,
+    "cpg_load_ms": 1038,
+    "query_logic_ms": 1673,
+    "docker_jvm_overhead_ms": 6711.539
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x11c0",
+    "globfree@plt": "0x11d0",
+    "free@plt": "0x11e0",
+    "strcasecmp@plt": "0x11f0",
+    "strcpy@plt": "0x1200",
+    "toupper@plt": "0x1210",
+    "puts@plt": "0x1220",
+    "fread@plt": "0x1230",
+    "fclose@plt": "0x1240",
+    "strlen@plt": "0x1250",
+    "__stack_chk_fail@plt": "0x1260",
+    "printf@plt": "0x1270",
+    "fputs@plt": "0x1280",
+    "memset@plt": "0x1290",
+    "ftell@plt": "0x12a0",
+    "stat@plt": "0x12b0",
+    "memcpy@plt": "0x12c0",
+    "malloc@plt": "0x12d0",
+    "fflush@plt": "0x12e0",
+    "fseek@plt": "0x12f0",
+    "memmove@plt": "0x1300",
+    "vsprintf@plt": "0x1310",
+    "fopen@plt": "0x1320",
+    "strcat@plt": "0x1330",
+    "glob@plt": "0x1340",
+    "exit@plt": "0x1350",
+    "_start": "0x1360",
+    "deregister_tm_clones": "0x1390",
+    "register_tm_clones": "0x13c0",
+    "__do_global_dtors_aux": "0x1400",
+    "frame_dummy": "0x1440",
+    "GetArgumentFiles": "0x1449",
+    "main": "0x1678",
+    "QuakeFileExtensionType": "0x16d5",
+    "QuakeFileType": "0x1757",
+    "StringContains": "0x1800",
+    "FileFilter": "0x190b",
+    "FindQuakeFilesInZip": "0x1d75",
+    "FindQuakeFilesInPak": "0x207a",
+    "FindQuakeFilesWithPakFilter": "0x2645",
+    "FindQuakeFiles": "0x2b1c",
+    "ConvertPath": "0x2ca9",
+    "AppendPathSeperator": "0x2ce8",
+    "Error": "0x2d74",
+    "Warning": "0x2e71",
+    "ExtractFileExtension": "0x2f79",
+    "LittleLong": "0x2ff0",
+    "unzlocal_getShort": "0x3000",
+    "unzlocal_getLong": "0x306a",
+    "unzlocal_SearchCentralDir": "0x30d2",
+    "unzOpen": "0x32ae",
+    "unzClose": "0x370d",
+    "unzGetGlobalInfo": "0x3778",
+    "unzlocal_DosDateToTmuDate": "0x37bc",
+    "unzlocal_GetCurrentFileInfoInternal": "0x3858",
+    "unzGetCurrentFileInfo": "0x4017",
+    "unzGoToFirstFile": "0x4078",
+    "unzGoToNextFile": "0x4119",
+    "unzCloseCurrentFile": "0x4226",
+    "inflate_blocks_reset": "0x42ef",
+    "inflate_blocks_free": "0x43f7",
+    "inflate_codes_free": "0x4486",
+    "inflateEnd": "0x44b9",
+    "Log_Close": "0x4550",
+    "Log_UnifyEndOfLine": "0x45d3",
+    "Log_Write": "0x4695",
+    "_fini": "0x47b4"
+  }
+}

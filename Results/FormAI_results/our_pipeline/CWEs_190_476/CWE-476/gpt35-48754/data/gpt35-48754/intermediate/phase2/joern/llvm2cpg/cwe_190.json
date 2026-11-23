@@ -1,0 +1,22 @@
+{
+  "binary": "gpt35-48754",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1044,
+  "query_logic_ms": 29,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [],
+  "timing": {
+    "docker_total_ms": 13569.999,
+    "cpg_load_ms": 1044,
+    "query_logic_ms": 29,
+    "docker_jvm_overhead_ms": 12496.999
+  }
+}

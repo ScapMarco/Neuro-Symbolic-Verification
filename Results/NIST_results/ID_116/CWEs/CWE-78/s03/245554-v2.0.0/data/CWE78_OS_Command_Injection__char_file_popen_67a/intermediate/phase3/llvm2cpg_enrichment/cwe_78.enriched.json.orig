@@ -1,0 +1,410 @@
+{
+  "binary": "CWE78_OS_Command_Injection__char_file_popen_67a",
+  "query_name": "cwe_78",
+  "cpg_load_ms": 2239,
+  "query_logic_ms": 359,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-78",
+  "checker_description": "Improper Neutralization of Special Elements used in an OS Command (OS Command Injection)",
+  "detection_method": "backward taint walk from command-string/argv-array argument(s) to argv/argc or known input sources",
+  "sinks_searched": "system, popen, execl, execlp, execv, execvp",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_78/index.html",
+    "https://cwe.mitre.org/data/definitions/78.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-78",
+      "sink_type": "popen",
+      "sink_ordinal": 1,
+      "sink_code": "popen(tmp, w)",
+      "sink_id": 30064771631,
+      "sink_method_full_name": "popen",
+      "in_function": "CWE78_OS_Command_Injection__char_file_popen_67b_badSink",
+      "tainted": false,
+      "assembly_function_address": "0x1c30",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1c59",
+      "args": [
+        {
+          "arg_index": 1,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "CWE78_OS_Command_Injection__char_file_popen_67b_badSink",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313302,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771529,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477173,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771531,
+                "label": "CALL",
+                "code": "(i64)stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477172,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477205,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 111669149745,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477249,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 30064771629,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477248,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477251,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_badSink",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313302,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771529,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477173,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771531,
+                "label": "CALL",
+                "code": "(i64)stack_var_-120",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477172,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477189,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477205,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+                "is_external": false
+              },
+              {
+                "id": 111669149745,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477249,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 30064771629,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477248,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477251,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_badSink",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "CWE78_OS_Command_Injection__char_file_popen_67_bad",
+              "CWE78_OS_Command_Injection__char_file_popen_67b_badSink"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-78",
+      "sink_type": "popen",
+      "sink_ordinal": 1,
+      "sink_code": "popen(tmp, w)",
+      "sink_id": 30064771648,
+      "sink_method_full_name": "popen",
+      "in_function": "CWE78_OS_Command_Injection__char_file_popen_67b_goodG2BSink",
+      "tainted": false,
+      "assembly_function_address": "0x1c78",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1ca1",
+      "args": [
+        {
+          "arg_index": 1,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "CWE78_OS_Command_Injection__char_file_popen_67b_goodG2BSink",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313316,
+                "label": "LITERAL",
+                "code": "2126700",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771580,
+                "label": "CALL",
+                "code": "*stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477217,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 30064771582,
+                "label": "CALL",
+                "code": "(i64)stack_var_-120",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477216,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477224,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 68719477229,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 111669149746,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477266,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 30064771646,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477265,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477268,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE78_OS_Command_Injection__char_file_popen_67b_goodG2BSink",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "goodG2B",
+              "CWE78_OS_Command_Injection__char_file_popen_67b_goodG2BSink"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 26196.511,
+    "cpg_load_ms": 2239,
+    "query_logic_ms": 359,
+    "docker_jvm_overhead_ms": 23598.511
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1140",
+    "puts@plt": "0x1150",
+    "iswxdigit@plt": "0x1160",
+    "fclose@plt": "0x1170",
+    "strlen@plt": "0x1180",
+    "__stack_chk_fail@plt": "0x1190",
+    "printf@plt": "0x11a0",
+    "pclose@plt": "0x11b0",
+    "srand@plt": "0x11c0",
+    "fgets@plt": "0x11d0",
+    "__isoc99_swscanf@plt": "0x11e0",
+    "time@plt": "0x11f0",
+    "wprintf@plt": "0x1200",
+    "__isoc99_sscanf@plt": "0x1210",
+    "popen@plt": "0x1220",
+    "fopen@plt": "0x1230",
+    "rand@plt": "0x1240",
+    "__ctype_b_loc@plt": "0x1250",
+    "_start": "0x1260",
+    "deregister_tm_clones": "0x1290",
+    "register_tm_clones": "0x12c0",
+    "__do_global_dtors_aux": "0x1300",
+    "frame_dummy": "0x1340",
+    "printLine": "0x1349",
+    "printWLine": "0x136f",
+    "printIntLine": "0x13a4",
+    "printShortLine": "0x13cf",
+    "printFloatLine": "0x13fe",
+    "printLongLine": "0x1439",
+    "printLongLongLine": "0x1467",
+    "printSizeTLine": "0x1495",
+    "printHexCharLine": "0x14c3",
+    "printWcharLine": "0x14f1",
+    "printUnsignedLine": "0x154e",
+    "printHexUnsignedCharLine": "0x1579",
+    "printDoubleLine": "0x15a7",
+    "printStructLine": "0x15d8",
+    "printBytesLine": "0x160e",
+    "decodeHexChars": "0x1674",
+    "decodeHexWChars": "0x177b",
+    "globalReturnsTrue": "0x185d",
+    "globalReturnsFalse": "0x186c",
+    "globalReturnsTrueOrFalse": "0x187b",
+    "good1": "0x189d",
+    "good2": "0x18a8",
+    "good3": "0x18b3",
+    "good4": "0x18be",
+    "good5": "0x18c9",
+    "good6": "0x18d4",
+    "good7": "0x18df",
+    "good8": "0x18ea",
+    "good9": "0x18f5",
+    "bad1": "0x1900",
+    "bad2": "0x190b",
+    "bad3": "0x1916",
+    "bad4": "0x1921",
+    "bad5": "0x192c",
+    "bad6": "0x1937",
+    "bad7": "0x1942",
+    "bad8": "0x194d",
+    "bad9": "0x1958",
+    "CWE78_OS_Command_Injection__char_file_popen_67_bad": "0x1963",
+    "goodG2B": "0x1acf",
+    "CWE78_OS_Command_Injection__char_file_popen_67_good": "0x1ba0",
+    "main": "0x1bb5",
+    "CWE78_OS_Command_Injection__char_file_popen_67b_badSink": "0x1c30",
+    "CWE78_OS_Command_Injection__char_file_popen_67b_goodG2BSink": "0x1c78",
+    "_fini": "0x1cc0"
+  }
+}

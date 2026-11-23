@@ -1,0 +1,21 @@
+rm -r build
+mkdir -p build/testcasesupport/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcasesupport/io.c  -o build/testcasesupport/io.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_44.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_44.o
+gcc -I src/testcasesupport -DINCLUDEMAIN build/testcasesupport/io.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s04/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_44.o  -o build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_44
+--- Binary built: /work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_44 ---
+/work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_44: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=05e5f3efa7b30e0f9747d08d526aa6783bf7c9ca, for GNU/Linux 3.2.0, not stripped
+[vuln] Binary      : /work/build/CWE121_Stack_Based_Buffer_Overflow__CWE805_int64_t_alloca_memcpy_44
+[vuln] Report path : /results/vuln_report.json
+[vuln] !! ABORT (SIGABRT via syscall 234) in state 0
+[vuln] Workspace   : /results/mcore_2m1l9c5j
+[vuln] Control-flow issues : 0
+[vuln] Crash states        : 0
+[vuln] Abort states        : 1
+[vuln] Total issues        : 1
+[vuln] Report written to   : /results/vuln_report.json
+
+--- STDERR ---
+/vuln_analysis.py:47: ManticoreDeprecationWarning: `ManticoreBase.verbosity` is deprecated. Use utils.log.set_verbosity instead.
+  m.verbosity(1)

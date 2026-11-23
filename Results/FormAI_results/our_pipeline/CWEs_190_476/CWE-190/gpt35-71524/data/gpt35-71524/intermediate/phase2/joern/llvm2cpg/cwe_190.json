@@ -1,0 +1,275 @@
+{
+  "binary": "gpt35-71524",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1267,
+  "query_logic_ms": 212,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp2)",
+      "sink_id": 30064771281,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "convert_to_ascii",
+      "pattern_match": true,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771279,
+              "operator_code": "*stack_var_-88 * 8",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "convert_to_ascii",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313254,
+                "label": "LITERAL",
+                "code": "8",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 30064771278,
+                "label": "CALL",
+                "code": "*stack_var_-88",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 30064771279,
+                "label": "CALL",
+                "code": "*stack_var_-88 * 8",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 68719476929,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "convert_to_ascii",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313254,
+                "label": "LITERAL",
+                "code": "8",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 30064771279,
+                "label": "CALL",
+                "code": "*stack_var_-88 * 8",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 68719476929,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 68719476932,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "convert_to_ascii",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "convert_to_ascii"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(tmp6)",
+      "sink_id": 30064771300,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "convert_to_ascii",
+      "pattern_match": true,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771293,
+              "operator_code": "*stack_var_-84 * 3",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "convert_to_ascii",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313258,
+                "label": "LITERAL",
+                "code": "3",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 30064771292,
+                "label": "CALL",
+                "code": "*stack_var_-84",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 30064771293,
+                "label": "CALL",
+                "code": "*stack_var_-84 * 3",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "convert_to_ascii",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313258,
+                "label": "LITERAL",
+                "code": "3",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 30064771293,
+                "label": "CALL",
+                "code": "*stack_var_-84 * 3",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 68719476939,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "convert_to_ascii",
+                "is_external": false
+              },
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "convert_to_ascii",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "convert_to_ascii"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(size)",
+      "sink_id": 30064771096,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "function_1160",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "function_1160",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149706,
+                "label": "PARAM",
+                "code": "size",
+                "function": "function_1160",
+                "is_external": false
+              },
+              {
+                "id": 68719476762,
+                "label": "IDENTIFIER",
+                "code": "size",
+                "function": "function_1160",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_1160"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 13509.03,
+    "cpg_load_ms": 1267,
+    "query_logic_ms": 212,
+    "docker_jvm_overhead_ms": 12030.03
+  }
+}

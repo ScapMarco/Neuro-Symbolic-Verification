@@ -1,0 +1,335 @@
+{
+  "binary": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_04",
+  "query_name": "cwe_789",
+  "execution_time_ms": 550,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-789",
+  "checker_description": "Memory Allocation with Excessive Size Value",
+  "detection_method": "constant size arguments checked directly against a heap threshold; non-constant size arguments backward-walked for external taint and checked for the absence of a reachable comparison operator",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "heap_threshold": 1000000,
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_789/index.html",
+    "https://cwe.mitre.org/data/definitions/789.html"
+  ],
+  "known_limitations": [
+    "stack allocation (alloca) is out of scope for v1; only heap allocator calls (malloc/xmalloc/calloc/realloc) are checked; cwe_checker's stack_threshold config value has no equivalent here",
+    "heap_threshold is a single fixed value (1000000) reused from cwe_checker's default config for all sinks; not independently tuned per sink",
+    "constant_excessive_size is checked only when the argument resolves directly to a LITERAL node at the call site; a constant value reached through a variable assignment one level removed is not currently walked back to and would fall through to the tainted/unbounded path instead, likely showing no finding since it is neither tainted nor a direct literal",
+    "tainted_unbounded relies on comparisonOperatorNames (<operator>.lessThan, lessEqualsThan, greaterThan, greaterEqualsThan) as the only recognized bounds-check signal; this exact operator name set has not been empirically confirmed against this toolchain's actual output for comparison expressions, unlike the multiplication operator name which was confirmed in CWE-190",
+    "a bounds check anywhere on the backward path is treated as sufficient to suppress taintedUnbounded, regardless of whether that check's branch actually guards the call site (no CFG/dominance analysis); this may under-flag or over-suppress relative to true reachability",
+    "calloc's two size arguments are evaluated independently; no combined-product excessive check is performed when neither factor alone exceeds threshold but their product does",
+    "no argument-value correlation or per-branch precision beyond presence/absence of a comparison operator on the path",
+    "xmalloc presence has not been empirically tested"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-789",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp)",
+      "sink_id": 30064771523,
+      "in_function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_04_bad",
+      "vulnerable": false,
+      "assembly_function_address": "0x1903",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1942",
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 68719477157,
+          "arg_code": "tmp",
+          "arg_label": "IDENTIFIER",
+          "constant_value": null,
+          "constant_excessive": false,
+          "is_tainted": false,
+          "has_bounds_check": false,
+          "tainted_unbounded": false,
+          "entry_function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_04_bad",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 30064771519,
+                "label": "CALL",
+                "code": "rand()",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_04_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477153,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_04_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477155,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_04_bad",
+                "is_external": false
+              },
+              {
+                "id": 68719477157,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_04_bad",
+                "is_external": false
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-789",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp)",
+      "sink_id": 30064771559,
+      "in_function": "goodB2G1",
+      "vulnerable": false,
+      "assembly_function_address": "0x1998",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x19ef",
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 68719477185,
+          "arg_code": "tmp",
+          "arg_label": "IDENTIFIER",
+          "constant_value": null,
+          "constant_excessive": false,
+          "is_tainted": false,
+          "has_bounds_check": false,
+          "tainted_unbounded": false,
+          "entry_function": "goodB2G1",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 30064771553,
+                "label": "CALL",
+                "code": "rand()",
+                "function": "goodB2G1",
+                "is_external": false
+              },
+              {
+                "id": 68719477179,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodB2G1",
+                "is_external": false
+              },
+              {
+                "id": 68719477181,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodB2G1",
+                "is_external": false
+              },
+              {
+                "id": 68719477185,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodB2G1",
+                "is_external": false
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-789",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp)",
+      "sink_id": 30064771595,
+      "in_function": "goodB2G2",
+      "vulnerable": false,
+      "assembly_function_address": "0x1a45",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1a8b",
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 68719477213,
+          "arg_code": "tmp",
+          "arg_label": "IDENTIFIER",
+          "constant_value": null,
+          "constant_excessive": false,
+          "is_tainted": false,
+          "has_bounds_check": false,
+          "tainted_unbounded": false,
+          "entry_function": "goodB2G2",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 30064771589,
+                "label": "CALL",
+                "code": "rand()",
+                "function": "goodB2G2",
+                "is_external": false
+              },
+              {
+                "id": 68719477207,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodB2G2",
+                "is_external": false
+              },
+              {
+                "id": 68719477209,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodB2G2",
+                "is_external": false
+              },
+              {
+                "id": 68719477213,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "goodB2G2",
+                "is_external": false
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-789",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(20)",
+      "sink_id": 30064771625,
+      "in_function": "goodG2B1",
+      "vulnerable": false,
+      "assembly_function_address": "0x1ae1",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1b2e",
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 90194313327,
+          "arg_code": "20",
+          "arg_label": "LITERAL",
+          "constant_value": 20,
+          "constant_excessive": false,
+          "is_tainted": false,
+          "has_bounds_check": false,
+          "tainted_unbounded": false,
+          "entry_function": "goodG2B1",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": []
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-789",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(20)",
+      "sink_id": 30064771647,
+      "in_function": "goodG2B2",
+      "vulnerable": false,
+      "assembly_function_address": "0x1b84",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1bc0",
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 90194313334,
+          "arg_code": "20",
+          "arg_label": "LITERAL",
+          "constant_value": 20,
+          "constant_excessive": false,
+          "is_tainted": false,
+          "has_bounds_check": false,
+          "tainted_unbounded": false,
+          "entry_function": "goodG2B2",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": []
+        }
+      ]
+    }
+  ],
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1110",
+    "free@plt": "0x1120",
+    "puts@plt": "0x1130",
+    "iswxdigit@plt": "0x1140",
+    "__stack_chk_fail@plt": "0x1150",
+    "printf@plt": "0x1160",
+    "srand@plt": "0x1170",
+    "__isoc99_swscanf@plt": "0x1180",
+    "time@plt": "0x1190",
+    "malloc@plt": "0x11a0",
+    "wprintf@plt": "0x11b0",
+    "__isoc99_sscanf@plt": "0x11c0",
+    "exit@plt": "0x11d0",
+    "rand@plt": "0x11e0",
+    "__ctype_b_loc@plt": "0x11f0",
+    "_start": "0x1200",
+    "deregister_tm_clones": "0x1230",
+    "register_tm_clones": "0x1260",
+    "__do_global_dtors_aux": "0x12a0",
+    "frame_dummy": "0x12e0",
+    "printLine": "0x12e9",
+    "printWLine": "0x130f",
+    "printIntLine": "0x1344",
+    "printShortLine": "0x136f",
+    "printFloatLine": "0x139e",
+    "printLongLine": "0x13d9",
+    "printLongLongLine": "0x1407",
+    "printSizeTLine": "0x1435",
+    "printHexCharLine": "0x1463",
+    "printWcharLine": "0x1491",
+    "printUnsignedLine": "0x14ee",
+    "printHexUnsignedCharLine": "0x1519",
+    "printDoubleLine": "0x1547",
+    "printStructLine": "0x1578",
+    "printBytesLine": "0x15ae",
+    "decodeHexChars": "0x1614",
+    "decodeHexWChars": "0x171b",
+    "globalReturnsTrue": "0x17fd",
+    "globalReturnsFalse": "0x180c",
+    "globalReturnsTrueOrFalse": "0x181b",
+    "good1": "0x183d",
+    "good2": "0x1848",
+    "good3": "0x1853",
+    "good4": "0x185e",
+    "good5": "0x1869",
+    "good6": "0x1874",
+    "good7": "0x187f",
+    "good8": "0x188a",
+    "good9": "0x1895",
+    "bad1": "0x18a0",
+    "bad2": "0x18ab",
+    "bad3": "0x18b6",
+    "bad4": "0x18c1",
+    "bad5": "0x18cc",
+    "bad6": "0x18d7",
+    "bad7": "0x18e2",
+    "bad8": "0x18ed",
+    "bad9": "0x18f8",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_04_bad": "0x1903",
+    "goodB2G1": "0x1998",
+    "goodB2G2": "0x1a45",
+    "goodG2B1": "0x1ae1",
+    "goodG2B2": "0x1b84",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_04_good": "0x1c16",
+    "main": "0x1c49",
+    "_fini": "0x1cc4"
+  }
+}

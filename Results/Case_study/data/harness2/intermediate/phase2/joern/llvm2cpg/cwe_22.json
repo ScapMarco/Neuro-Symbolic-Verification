@@ -1,0 +1,21 @@
+{
+  "binary": "harness2",
+  "query_name": "cwe_22",
+  "cpg_load_ms": 1108,
+  "query_logic_ms": 2078,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-22",
+  "checker_description": "Path Traversal",
+  "detection_method": "same-function backward taint walk from external input sources to the path/filename argument(s) of file-operation sinks (fopen/open/openat/unlink/remove/rename/chmod/chown/stat/lstat). A finding is emitted when a path argument's backward reaching-def chain, within the same function only, includes an externally-tainted node.",
+  "sinks_searched": "openat, stat, open, rename, unlink, remove, lstat, chmod, fopen, chown",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/22.html"
+  ],
+  "findings": [],
+  "timing": {
+    "docker_total_ms": 8552.897,
+    "cpg_load_ms": 1108,
+    "query_logic_ms": 2078,
+    "docker_jvm_overhead_ms": 5366.897
+  }
+}

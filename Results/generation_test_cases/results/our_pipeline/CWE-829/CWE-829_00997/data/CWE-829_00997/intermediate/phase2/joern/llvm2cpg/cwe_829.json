@@ -1,0 +1,55 @@
+{
+  "binary": "CWE-829_00997",
+  "query_name": "cwe_829",
+  "cpg_load_ms": 1363,
+  "query_logic_ms": 6,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-829",
+  "checker_description": "Inclusion of Functionality from Untrusted Sphere",
+  "detection_method": "Pure symbol presence check against dynamic code inclusion APIs (dlopen, system, popen).",
+  "sinks_searched": "dlopen, system, popen",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/829.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-829",
+      "finding_type": "inclusion_of_untrusted_functionality",
+      "sink_type": "popen",
+      "sink_code": "popen(command, modes)",
+      "sink_id": 30064771093,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_10f0",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-829",
+      "finding_type": "inclusion_of_untrusted_functionality",
+      "sink_type": "popen",
+      "sink_code": "popen((i8*)stack_var_-1304, r)",
+      "sink_id": 30064771139,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_bad",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-829",
+      "finding_type": "inclusion_of_untrusted_functionality",
+      "sink_type": "popen",
+      "sink_code": "popen((i8*)stack_var_-1304, r)",
+      "sink_id": 30064771184,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 15638.634,
+    "cpg_load_ms": 1363,
+    "query_logic_ms": 6,
+    "docker_jvm_overhead_ms": 14269.634
+  }
+}

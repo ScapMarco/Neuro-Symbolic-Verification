@@ -1,0 +1,17 @@
+rm -r build
+mkdir -p build/testcasesupport/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcasesupport/io.c  -o build/testcasesupport/io.o
+mkdir -p build/testcases/CWE121_Stack_Based_Buffer_Overflow/s08/
+gcc -I src/testcasesupport -DINCLUDEMAIN -c src/testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_18.c  -o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_18.o
+gcc -I src/testcasesupport -DINCLUDEMAIN build/testcasesupport/io.o build/testcases/CWE121_Stack_Based_Buffer_Overflow/s08/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_18.o  -o build/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_18
+--- Binary built: /work/build/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_18 ---
+/work/build/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_18: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=f65955c97bafdfab03da25d2888047064ed61f0d, for GNU/Linux 3.2.0, not stripped
+2026-07-11 18:51:44,324: [23] m.n.manticore:[34mINFO:[0m Loading program /work/build/CWE121_Stack_Based_Buffer_Overflow__dest_char_alloca_cat_18
+2026-07-11 18:51:44,659: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb2866:	66 0f c6 c3 02	shufpd	xmm0, xmm3, 2
+2026-07-11 18:51:44,842: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb31a4:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 18:51:44,885: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 18:51:45,214: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffb661e:	66 0f c6 c1 02	shufpd	xmm0, xmm1, 2
+2026-07-11 18:51:45,369: [23] m.n.c.abstractcpu:[33mWARNING:[0m Unimplemented instruction: 0x00007ffffffce343:	f3 48 0f 1e c8	rdsspq	rax
+2026-07-11 18:52:00,132: [23] m.c.manticore:[34mINFO:[0m Generated testcase No. 0 - Invalid memory access (mode:r) <4343434343434343>
+2026-07-11 18:52:00,223: [23] m.c.manticore:[34mINFO:[0m Results in /results/mcore_vh4cky6k
+2026-07-11 18:52:00,223: [23] m.c.manticore:[34mINFO:[0m Total time: 15.815673112869263

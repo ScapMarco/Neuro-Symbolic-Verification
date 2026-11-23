@@ -1,0 +1,203 @@
+CMD RUN: docker run --rm -v /home/marcos/Projects/Results/raw_data_FormAI/binaries:/data/input:ro --entrypoint analyzeHeadless bai /tmp tmp -deleteProject -overwrite -import /data/input/gpt35-37839 -postScript BinAbsInspector.java @@-all -json -timeout 600000
+SYS RETURN CODE: 0
+
+INFO  Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /root/.ghidra/.ghidra_10.4_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /root/.ghidra/.ghidra_10.4_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (626 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (SSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (ApplicationTrustManagerFactory)  
+INFO  HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-agent-frida/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Python/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Extensions/BinAbsInspector/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-agent-dbgmodel-traceloader/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating temporary project: /tmp/tmp (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/tmp (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /tmp/tmp (HeadlessAnalyzer)  
+INFO  IMPORTING: /data/input/gpt35-37839 (HeadlessAnalyzer)  
+INFO  Starting cache cleanup: /tmp/root-Ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Using Loader: Executable and Linking Format (ELF) (AutoImporter)  
+INFO  Using Language/Compiler: x86:LE:64:default:gcc (AutoImporter)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: /data/input/gpt35-37839 (HeadlessAnalyzer)  
+INFO  DWARF external debug information found: ExternalDebugInfo [filename=null, crc=0, hash=3c5e8480b2fcf40de0dc62ee2a73e7a870645097] (ExternalDebugFilesService)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  Packed database cache: /tmp/root-Ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib_64 (ApplyDataArchiveAnalyzer)  
+INFO  REPORT: Analysis succeeded for file: /data/input/gpt35-37839 (HeadlessAnalyzer)  
+INFO  SCRIPT: /opt/ghidra/Ghidra/Extensions/BinAbsInspector/ghidra_scripts/BinAbsInspector.java (HeadlessAnalyzer)  
+Loaded config: Config{z3TimeOut=1000, isDebug=false, isOutputJson=true, K=50, callStringK=3, checkers=[CWE467, CWE78, CWE676, CWE367, CWE190, CWE134, CWE426], entryAddress='null', timeout=600000, isEnableZ3=true, z3Tactics=[], externalMapPath=null}
+{"timestamp":"2026-08-04T18:47:00","level":"ERROR","logger":"BinAbsInspector","message":"Could not find signature for __isoc99_fscanf at 00101317"}
+{"timestamp":"2026-08-04T18:47:03","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 001013ba"}
+{"timestamp":"2026-08-04T18:47:03","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 001013c3"}
+{"timestamp":"2026-08-04T18:47:03","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 001013c6"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 00101420"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 00101429"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 0010143f"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 00101442"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 00101445"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 00101472"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 00101475"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 00101478"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 0010147b"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 001014a6"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 001014a9"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 001014ac"}
+{"timestamp":"2026-08-04T18:47:06","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"load_ppm()\" @ 001014af"}
+{"timestamp":"2026-08-04T18:47:07","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101741"}
+{"timestamp":"2026-08-04T18:47:07","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010174a"}
+{"timestamp":"2026-08-04T18:47:07","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010174d"}
+{"timestamp":"2026-08-04T18:47:10","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001017ae"}
+{"timestamp":"2026-08-04T18:47:10","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001017b7"}
+{"timestamp":"2026-08-04T18:47:10","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001017d2"}
+{"timestamp":"2026-08-04T18:47:15","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001017ef"}
+{"timestamp":"2026-08-04T18:47:15","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001017f2"}
+{"timestamp":"2026-08-04T18:47:15","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001017f5"}
+{"timestamp":"2026-08-04T18:47:15","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101809"}
+{"timestamp":"2026-08-04T18:47:15","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101812"}
+{"timestamp":"2026-08-04T18:47:15","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010181a"}
+{"timestamp":"2026-08-04T18:47:15","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010181d"}
+{"timestamp":"2026-08-04T18:47:15","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101820"}
+{"timestamp":"2026-08-04T18:47:23","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010183f"}
+{"timestamp":"2026-08-04T18:47:23","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101842"}
+{"timestamp":"2026-08-04T18:47:23","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101845"}
+{"timestamp":"2026-08-04T18:47:23","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101848"}
+{"timestamp":"2026-08-04T18:47:23","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010185a"}
+{"timestamp":"2026-08-04T18:47:23","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101863"}
+{"timestamp":"2026-08-04T18:47:23","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010186b"}
+{"timestamp":"2026-08-04T18:47:23","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010186e"}
+{"timestamp":"2026-08-04T18:47:23","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101871"}
+{"timestamp":"2026-08-04T18:47:23","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101874"}
+{"timestamp":"2026-08-04T18:47:32","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010188d"}
+{"timestamp":"2026-08-04T18:47:32","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101890"}
+{"timestamp":"2026-08-04T18:47:32","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101893"}
+{"timestamp":"2026-08-04T18:47:32","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101896"}
+{"timestamp":"2026-08-04T18:47:32","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001018a8"}
+{"timestamp":"2026-08-04T18:47:32","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001018b1"}
+{"timestamp":"2026-08-04T18:47:32","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001018b9"}
+{"timestamp":"2026-08-04T18:47:32","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001018bc"}
+{"timestamp":"2026-08-04T18:47:32","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001018bf"}
+{"timestamp":"2026-08-04T18:47:32","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001018c2"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001017c2"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001018dc"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001018e5"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001018ed"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001018f0"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001018f3"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101909"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101912"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010191a"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010191d"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101920"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101931"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010193a"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101942"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101945"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101948"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010194f"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101960"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101969"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101971"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101974"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101977"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101988"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101991"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 00101999"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010199c"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 0010199f"}
+{"timestamp":"2026-08-04T18:47:39","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"compress_image()\" @ 001019a6"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 001015f0"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 001015f9"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 0010160f"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 00101612"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 00101615"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 00101642"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 00101645"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 00101648"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 0010164b"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 00101676"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 00101679"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 0010167c"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"save_ppm()\" @ 0010167f"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101a4b"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101a54"}
+{"timestamp":"2026-08-04T18:47:43","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101a57"}
+{"timestamp":"2026-08-04T18:47:46","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101ab9"}
+{"timestamp":"2026-08-04T18:47:46","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101ac2"}
+{"timestamp":"2026-08-04T18:47:46","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101aca"}
+{"timestamp":"2026-08-04T18:47:46","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101acd"}
+{"timestamp":"2026-08-04T18:47:46","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101ad0"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101af6"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101aff"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b07"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b0a"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b0d"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b1e"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b27"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b2c"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b34"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b37"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b3a"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b3e"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b52"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b5b"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b63"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b66"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b69"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b7a"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b83"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b88"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b90"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b93"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b96"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b9a"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101b9e"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101baf"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101bb8"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101bc0"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101bc3"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101bc6"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101bd7"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101be0"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101be5"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101bed"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101bf0"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101bf3"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101bf7"}
+{"timestamp":"2026-08-04T18:47:47","level":"WARN","logger":"CWE","message":"CWE190: Potential Integer Overflow due to tainted input from source of __isoc99_fscanf(load_ppm[0, 0, 101c51]) at inside of \"decompress_image()\" @ 00101bfb"}
+{"timestamp":"2026-08-04T18:47:49","level":"WARN","logger":"CWE","message":"CWE190: (Integer Overflow or Wraparound) Potential overflow due to multiplication before call to malloc @ 001013cc"}
+{"timestamp":"2026-08-04T18:47:49","level":"WARN","logger":"CWE","message":"CWE190: (Integer Overflow or Wraparound) Potential overflow due to multiplication before call to malloc @ 00101753"}
+{"timestamp":"2026-08-04T18:47:49","level":"WARN","logger":"CWE","message":"CWE190: (Integer Overflow or Wraparound) Potential overflow due to multiplication before call to malloc @ 00101a5d"}
+INFO  ANALYZING changes made by post scripts: /data/input/gpt35-37839 (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: /data/input/gpt35-37839 (HeadlessAnalyzer)  
+INFO  REPORT: Save succeeded for: /gpt35-37839 (tmp:/gpt35-37839) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+
+--- CONTAINER STDERR ---
+openjdk version "17.0.19" 2026-04-21
+OpenJDK Runtime Environment Temurin-17.0.19+10 (build 17.0.19+10)
+OpenJDK 64-Bit Server VM Temurin-17.0.19+10 (build 17.0.19+10, mixed mode)

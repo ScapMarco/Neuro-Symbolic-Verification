@@ -1,0 +1,21 @@
+{
+  "binary": "harness2",
+  "query_name": "cwe_785",
+  "cpg_load_ms": 1117,
+  "query_logic_ms": 2,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-785",
+  "checker_description": "Path Manipulation without Maximum-Sized Buffer",
+  "detection_method": "Pure symbol presence check against famously unsafe path manipulation APIs (realpath, getwd). Detection mechanism is independent of taint-flow or argument analysis.",
+  "sinks_searched": "realpath, getwd",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/785.html"
+  ],
+  "findings": [],
+  "timing": {
+    "docker_total_ms": 5921.328,
+    "cpg_load_ms": 1117,
+    "query_logic_ms": 2,
+    "docker_jvm_overhead_ms": 4802.328
+  }
+}

@@ -1,0 +1,680 @@
+{
+  "binary": "falcon180b-68192",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1106,
+  "query_logic_ms": 596,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp32)",
+      "sink_id": 30064771352,
+      "sink_method_full_name": "malloc",
+      "in_function": "main",
+      "pattern_match": true,
+      "assembly_function_address": "0x134d",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x14fb",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": true,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771348,
+              "operator_code": "tmp29 * tmp30",
+              "operands_tainted": true
+            },
+            {
+              "operator_id": 30064771344,
+              "operator_code": "*stack_var_-180 * 4294967296",
+              "operands_tainted": true
+            },
+            {
+              "operator_id": 30064771339,
+              "operator_code": "*stack_var_-176 * 4294967296",
+              "operands_tainted": true
+            }
+          ],
+          "entry_function": "main",
+          "entry_kind": "argv",
+          "external_entry": "tmp30",
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 68719477001,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477000,
+                "label": "IDENTIFIER",
+                "code": "tmp29",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771348,
+                "label": "CALL",
+                "code": "tmp29 * tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476999,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477003,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771350,
+                "label": "CALL",
+                "code": "(i32)tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477002,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477005,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "main",
+                "is_external": true
+              }
+            ],
+            [
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-180",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476961,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-180",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "*stack_var_-180",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771343,
+                "label": "CALL",
+                "code": "*stack_var_-180",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771344,
+                "label": "CALL",
+                "code": "*stack_var_-180 * 4294967296",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476995,
+                "label": "IDENTIFIER",
+                "code": "sext2",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476998,
+                "label": "IDENTIFIER",
+                "code": "sext2",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771346,
+                "label": "CALL",
+                "code": "sext2 >> 32",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476997,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477001,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771348,
+                "label": "CALL",
+                "code": "tmp29 * tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476999,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477003,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771350,
+                "label": "CALL",
+                "code": "(i32)tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477002,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477005,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "main",
+                "is_external": true
+              }
+            ],
+            [
+              {
+                "id": 68719476937,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-180",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476961,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-180",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "*stack_var_-180",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771343,
+                "label": "CALL",
+                "code": "*stack_var_-180",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771344,
+                "label": "CALL",
+                "code": "*stack_var_-180 * 4294967296",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476995,
+                "label": "IDENTIFIER",
+                "code": "sext2",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476998,
+                "label": "IDENTIFIER",
+                "code": "sext2",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771346,
+                "label": "CALL",
+                "code": "sext2 >> 32",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476997,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477001,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477000,
+                "label": "IDENTIFIER",
+                "code": "tmp29",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771348,
+                "label": "CALL",
+                "code": "tmp29 * tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476999,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477003,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771350,
+                "label": "CALL",
+                "code": "(i32)tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477002,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477005,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "main",
+                "is_external": true
+              }
+            ],
+            [
+              {
+                "id": 68719476940,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-176",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476980,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-176",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771327,
+                "label": "CALL",
+                "code": "*stack_var_-176",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771338,
+                "label": "CALL",
+                "code": "*stack_var_-176",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771339,
+                "label": "CALL",
+                "code": "*stack_var_-176 * 4294967296",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476991,
+                "label": "IDENTIFIER",
+                "code": "sext",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476994,
+                "label": "IDENTIFIER",
+                "code": "sext",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771341,
+                "label": "CALL",
+                "code": "sext >> 32",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476993,
+                "label": "IDENTIFIER",
+                "code": "tmp29",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477000,
+                "label": "IDENTIFIER",
+                "code": "tmp29",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771348,
+                "label": "CALL",
+                "code": "tmp29 * tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476999,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477003,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771350,
+                "label": "CALL",
+                "code": "(i32)tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477002,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477005,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "main",
+                "is_external": true
+              }
+            ],
+            [
+              {
+                "id": 68719476940,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-176",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476980,
+                "label": "IDENTIFIER",
+                "code": "stack_var_-176",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771327,
+                "label": "CALL",
+                "code": "*stack_var_-176",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771338,
+                "label": "CALL",
+                "code": "*stack_var_-176",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771339,
+                "label": "CALL",
+                "code": "*stack_var_-176 * 4294967296",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476991,
+                "label": "IDENTIFIER",
+                "code": "sext",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476994,
+                "label": "IDENTIFIER",
+                "code": "sext",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771341,
+                "label": "CALL",
+                "code": "sext >> 32",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476993,
+                "label": "IDENTIFIER",
+                "code": "tmp29",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477000,
+                "label": "IDENTIFIER",
+                "code": "tmp29",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477001,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771348,
+                "label": "CALL",
+                "code": "tmp29 * tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476999,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477003,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771350,
+                "label": "CALL",
+                "code": "(i32)tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477002,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477005,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "main",
+                "is_external": true
+              }
+            ],
+            [
+              {
+                "id": 68719477000,
+                "label": "IDENTIFIER",
+                "code": "tmp29",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477001,
+                "label": "IDENTIFIER",
+                "code": "tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771348,
+                "label": "CALL",
+                "code": "tmp29 * tmp30",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476999,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477003,
+                "label": "IDENTIFIER",
+                "code": "tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771350,
+                "label": "CALL",
+                "code": "(i32)tmp31",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477002,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477005,
+                "label": "IDENTIFIER",
+                "code": "tmp32",
+                "function": "main",
+                "is_external": true
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 14426.799,
+    "cpg_load_ms": 1106,
+    "query_logic_ms": 596,
+    "docker_jvm_overhead_ms": 12724.799
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10d0",
+    "puts@plt": "0x10e0",
+    "fclose@plt": "0x10f0",
+    "__stack_chk_fail@plt": "0x1100",
+    "printf@plt": "0x1110",
+    "malloc@plt": "0x1120",
+    "fopen@plt": "0x1130",
+    "__isoc99_scanf@plt": "0x1140",
+    "sprintf@plt": "0x1150",
+    "exit@plt": "0x1160",
+    "fwrite@plt": "0x1170",
+    "_start": "0x1180",
+    "deregister_tm_clones": "0x11b0",
+    "register_tm_clones": "0x11e0",
+    "__do_global_dtors_aux": "0x1220",
+    "frame_dummy": "0x1260",
+    "mandelbrot": "0x1269",
+    "main": "0x134d",
+    "_fini": "0x172c"
+  }
+}

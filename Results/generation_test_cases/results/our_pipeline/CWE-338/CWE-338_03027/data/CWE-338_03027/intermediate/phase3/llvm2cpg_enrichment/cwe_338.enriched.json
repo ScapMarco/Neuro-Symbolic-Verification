@@ -1,0 +1,58 @@
+{
+  "binary": "CWE-338_03027",
+  "query_name": "cwe_338",
+  "cpg_load_ms": 1529,
+  "query_logic_ms": 18,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-338",
+  "checker_description": "Use of a Cryptographically Weak Pseudo-Random Number Generator",
+  "detection_method": "symbol/call-name presence check: flags any call to a known non-cryptographic PRNG function (rand, random, drand48, lrand48, mrand48, rand_r), independent of seed quality. Also records, per finding, whether the containing function also calls a srand-family seeding function (informational only, not a precondition for the finding).",
+  "sinks_searched": "random, mrand48, lrand48, rand_r, rand, drand48",
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1090",
+    "__stack_chk_fail@plt": "0x10a0",
+    "printf@plt": "0x10b0",
+    "close@plt": "0x10c0",
+    "read@plt": "0x10d0",
+    "open@plt": "0x10e0",
+    "rand@plt": "0x10f0",
+    "_start": "0x1100",
+    "deregister_tm_clones": "0x1130",
+    "register_tm_clones": "0x1160",
+    "__do_global_dtors_aux": "0x11a0",
+    "frame_dummy": "0x11e0",
+    "my_drand48": "0x11e9",
+    "function_bad": "0x121d",
+    "function_good": "0x1278",
+    "main": "0x1309",
+    "_fini": "0x132c"
+  },
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/338.html",
+    "CWE-338 relationship note: rand()-family functions are not cryptographically strong regardless of seed quality; related to but distinct from CWE-337 (Predictable Seed)"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-338",
+      "finding_type": "weak_prng",
+      "sink_type": "rand",
+      "sink_code": "rand()",
+      "sink_id": 30064771134,
+      "sink_ordinal": 1,
+      "in_function": "my_drand48",
+      "seed_call_in_function": false,
+      "pattern_only": true,
+      "assembly_function_address": "0x11e9",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11f9"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 17309.301,
+    "cpg_load_ms": 1529,
+    "query_logic_ms": 18,
+    "docker_jvm_overhead_ms": 15762.301
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "binary": "CWE-732_00440",
+  "query_name": "cwe_732",
+  "cpg_load_ms": 1017,
+  "query_logic_ms": 7,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-732",
+  "checker_description": "Incorrect Permission Assignment for Critical Resource",
+  "detection_method": "Pure symbol presence check against file creation and permission modification APIs (open, creat, chmod, fchmod). Detection mechanism is independent of argument evaluation.",
+  "sinks_searched": "open, creat, chmod, fchmod",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/732.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-732",
+      "finding_type": "incorrect_permission_assignment",
+      "sink_type": "fchmod",
+      "sink_code": "fchmod(fd, mode)",
+      "sink_id": 30064771086,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_1090",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-732",
+      "finding_type": "incorrect_permission_assignment",
+      "sink_type": "open",
+      "sink_code": "open(file, oflag)",
+      "sink_id": 30064771088,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_10a0",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-732",
+      "finding_type": "incorrect_permission_assignment",
+      "sink_type": "open",
+      "sink_code": "open(vulnerable_file.txt, 65)",
+      "sink_id": 30064771129,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_bad",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-732",
+      "finding_type": "incorrect_permission_assignment",
+      "sink_type": "fchmod",
+      "sink_code": "fchmod(tmp, 511)",
+      "sink_id": 30064771135,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_bad",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-732",
+      "finding_type": "incorrect_permission_assignment",
+      "sink_type": "open",
+      "sink_code": "open(safe_file.txt, 65)",
+      "sink_id": 30064771144,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-732",
+      "finding_type": "incorrect_permission_assignment",
+      "sink_type": "fchmod",
+      "sink_code": "fchmod(tmp, 384)",
+      "sink_id": 30064771150,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16676.031,
+    "cpg_load_ms": 1017,
+    "query_logic_ms": 7,
+    "docker_jvm_overhead_ms": 15652.031
+  }
+}

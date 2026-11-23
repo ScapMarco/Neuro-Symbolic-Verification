@@ -1,0 +1,67 @@
+{
+  "binary": "CWE-676_01363",
+  "query_name": "cwe_676",
+  "cpg_load_ms": 1327,
+  "query_logic_ms": 19,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-676",
+  "checker_description": "Use of Potentially Dangerous Function",
+  "detection_method": "name-match enumeration, no taint tracking",
+  "functions_searched": "strcpy, strncpy, stpcpy, stpncpy, wcscpy, wcsncpy, wcpcpy, wcpncpy, strcat, strncat, wcscat, wcsncat, sprintf, vsprintf, snprintf, vsnprintf, swprintf, vswprintf, scanf, sscanf, fscanf, vscanf, vsscanf, vfscanf, wscanf, swscanf, gets, memcpy, memmove, memset, memcmp, alloca, _alloca, wmemcpy, wmemmove, wmemset, wmemcmp, strlen, strtok, strtok_r, wcslen, wcstok, realpath, getwd, gethostbyname, gethostbyaddr, wctomb, wcrtomb, wcstombs, wcsrtombs, wcsnrtombs, __strcpy_chk, __strncpy_chk, __strcat_chk, __strncat_chk, __sprintf_chk, __vsprintf_chk, __snprintf_chk, __vsnprintf_chk, __memcpy_chk, __memmove_chk, __memset_chk, __gets_chk",
+  "sources": [
+    "https://github.com/intel/safestringlib/wiki/SDL-List-of-Banned-Functions",
+    "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)",
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_676/index.html",
+    "https://cwe.mitre.org/data/definitions/676.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771089,
+      "in_function": "function_10b0",
+      "callee_name": "wctomb",
+      "category": "conversion",
+      "note": "Can over-read or under-allocate without proper bounds",
+      "code": "wctomb(s, wchar)",
+      "address": null,
+      "sink_type": "wctomb",
+      "sink_code": "wctomb(s, wchar)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771133,
+      "in_function": "function_bad",
+      "callee_name": "wctomb",
+      "category": "conversion",
+      "note": "Can over-read or under-allocate without proper bounds",
+      "code": "wctomb((i8*)stack_var_-26, tmp1)",
+      "address": null,
+      "sink_type": "wctomb",
+      "sink_code": "wctomb((i8*)stack_var_-26, tmp1)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771156,
+      "in_function": "function_good",
+      "callee_name": "wctomb",
+      "category": "conversion",
+      "note": "Can over-read or under-allocate without proper bounds",
+      "code": "wctomb((i8*)stack_var_-26, tmp1)",
+      "address": null,
+      "sink_type": "wctomb",
+      "sink_code": "wctomb((i8*)stack_var_-26, tmp1)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 17726.517,
+    "cpg_load_ms": 1327,
+    "query_logic_ms": 19,
+    "docker_jvm_overhead_ms": 16380.517
+  }
+}

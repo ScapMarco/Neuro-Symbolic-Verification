@@ -1,0 +1,22 @@
+{
+  "binary": "harness2",
+  "query_name": "cwe_367",
+  "cpg_load_ms": 1089,
+  "query_logic_ms": 4,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-367",
+  "checker_description": "Time-of-check Time-of-use (TOCTOU) Race Condition",
+  "detection_method": "per-function call-id-sort check that a check call (access/stat) precedes a use call (open) in the same function; no taint tracking, no CFG traversal, no interprocedural analysis",
+  "sinks_searched": "access, open, stat",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_367/index.html",
+    "https://cwe.mitre.org/data/definitions/367.html"
+  ],
+  "findings": [],
+  "timing": {
+    "docker_total_ms": 6532.82,
+    "cpg_load_ms": 1089,
+    "query_logic_ms": 4,
+    "docker_jvm_overhead_ms": 5439.82
+  }
+}

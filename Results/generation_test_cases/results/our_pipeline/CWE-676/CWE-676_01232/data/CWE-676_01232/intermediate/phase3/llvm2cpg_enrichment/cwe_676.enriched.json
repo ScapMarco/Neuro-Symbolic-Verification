@@ -1,0 +1,73 @@
+{
+  "binary": "CWE-676_01232",
+  "query_name": "cwe_676",
+  "cpg_load_ms": 1378,
+  "query_logic_ms": 21,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-676",
+  "checker_description": "Use of Potentially Dangerous Function",
+  "detection_method": "name-match enumeration, no taint tracking",
+  "functions_searched": "strcpy, strncpy, stpcpy, stpncpy, wcscpy, wcsncpy, wcpcpy, wcpncpy, strcat, strncat, wcscat, wcsncat, sprintf, vsprintf, snprintf, vsnprintf, swprintf, vswprintf, scanf, sscanf, fscanf, vscanf, vsscanf, vfscanf, wscanf, swscanf, gets, memcpy, memmove, memset, memcmp, alloca, _alloca, wmemcpy, wmemmove, wmemset, wmemcmp, strlen, strtok, strtok_r, wcslen, wcstok, realpath, getwd, gethostbyname, gethostbyaddr, wctomb, wcrtomb, wcstombs, wcsrtombs, wcsnrtombs, __strcpy_chk, __strncpy_chk, __strcat_chk, __strncat_chk, __sprintf_chk, __vsprintf_chk, __snprintf_chk, __vsnprintf_chk, __memcpy_chk, __memmove_chk, __memset_chk, __gets_chk",
+  "sources": [
+    "https://github.com/intel/safestringlib/wiki/SDL-List-of-Banned-Functions",
+    "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)",
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_676/index.html",
+    "https://cwe.mitre.org/data/definitions/676.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771128,
+      "in_function": "function_bad",
+      "callee_name": "vsprintf",
+      "category": "printf",
+      "note": "No bounds checking on output buffer",
+      "code": "vsprintf((i8*)stack_var_-120, tmp1, 0)",
+      "address": null,
+      "sink_type": "vsprintf",
+      "sink_code": "vsprintf((i8*)stack_var_-120, tmp1, 0)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11a4"
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771189,
+      "in_function": "function_good",
+      "callee_name": "vsprintf",
+      "category": "printf",
+      "note": "No bounds checking on output buffer",
+      "code": "vsprintf((i8*)stack_var_-296, tmp21, tmp20)",
+      "address": null,
+      "sink_type": "vsprintf",
+      "sink_code": "vsprintf((i8*)stack_var_-296, tmp21, tmp20)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x11c5",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x127c"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 18433.093,
+    "cpg_load_ms": 1378,
+    "query_logic_ms": 21,
+    "docker_jvm_overhead_ms": 17034.093
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1050",
+    "__stack_chk_fail@plt": "0x1060",
+    "vsprintf@plt": "0x1070",
+    "_start": "0x1080",
+    "deregister_tm_clones": "0x10b0",
+    "register_tm_clones": "0x10e0",
+    "__do_global_dtors_aux": "0x1120",
+    "frame_dummy": "0x1160",
+    "function_bad": "0x1169",
+    "function_good": "0x11c5",
+    "main": "0x12a6",
+    "_fini": "0x12f4"
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "binary": "gemini_pro-39555",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 950,
+  "query_logic_ms": 153,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(16)",
+      "sink_id": 30064771179,
+      "sink_method_full_name": "malloc",
+      "in_function": "readCSVRow",
+      "pattern_match": false,
+      "assembly_function_address": "0x1289",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1336",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "readCSVRow",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313247,
+                "label": "LITERAL",
+                "code": "16",
+                "function": "readCSVRow",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "readCSVRow"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(tmp14)",
+      "sink_id": 30064771190,
+      "sink_method_full_name": "malloc",
+      "in_function": "readCSVRow",
+      "pattern_match": true,
+      "assembly_function_address": "0x1289",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1360",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771188,
+              "operator_code": "*stack_var_-1088.0.lcssa.reg2mem * 8",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "readCSVRow",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 30064771175,
+                "label": "CALL",
+                "code": "*stack_var_-1088.06.reg2mem",
+                "function": "readCSVRow",
+                "is_external": false
+              },
+              {
+                "id": 30064771166,
+                "label": "CALL",
+                "code": "*stack_var_-1088.06.reg2mem",
+                "function": "readCSVRow",
+                "is_external": false
+              },
+              {
+                "id": 30064771167,
+                "label": "CALL",
+                "code": "*stack_var_-1088.06.reg2mem + 1",
+                "function": "readCSVRow",
+                "is_external": false
+              },
+              {
+                "id": 68719476813,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "readCSVRow",
+                "is_external": false
+              },
+              {
+                "id": 68719476820,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "readCSVRow",
+                "is_external": false
+              },
+              {
+                "id": 68719476822,
+                "label": "IDENTIFIER",
+                "code": "tmp8",
+                "function": "readCSVRow",
+                "is_external": false
+              },
+              {
+                "id": 30064771177,
+                "label": "CALL",
+                "code": "*stack_var_-1088.0.lcssa.reg2mem",
+                "function": "readCSVRow",
+                "is_external": false
+              },
+              {
+                "id": 30064771183,
+                "label": "CALL",
+                "code": "*stack_var_-1088.0.lcssa.reg2mem",
+                "function": "readCSVRow",
+                "is_external": false
+              },
+              {
+                "id": 30064771187,
+                "label": "CALL",
+                "code": "*stack_var_-1088.0.lcssa.reg2mem",
+                "function": "readCSVRow",
+                "is_external": false
+              },
+              {
+                "id": 30064771188,
+                "label": "CALL",
+                "code": "*stack_var_-1088.0.lcssa.reg2mem * 8",
+                "function": "readCSVRow",
+                "is_external": false
+              },
+              {
+                "id": 68719476829,
+                "label": "IDENTIFIER",
+                "code": "tmp14",
+                "function": "readCSVRow",
+                "is_external": false
+              },
+              {
+                "id": 68719476832,
+                "label": "IDENTIFIER",
+                "code": "tmp14",
+                "function": "readCSVRow",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "readCSVRow"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 12313.707,
+    "cpg_load_ms": 950,
+    "query_logic_ms": 153,
+    "docker_jvm_overhead_ms": 11210.707
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10e0",
+    "free@plt": "0x10f0",
+    "putchar@plt": "0x1100",
+    "fclose@plt": "0x1110",
+    "__stack_chk_fail@plt": "0x1120",
+    "printf@plt": "0x1130",
+    "fgets@plt": "0x1140",
+    "malloc@plt": "0x1150",
+    "fopen@plt": "0x1160",
+    "perror@plt": "0x1170",
+    "strtok@plt": "0x1180",
+    "strdup@plt": "0x1190",
+    "_start": "0x11a0",
+    "deregister_tm_clones": "0x11d0",
+    "register_tm_clones": "0x1200",
+    "__do_global_dtors_aux": "0x1240",
+    "frame_dummy": "0x1280",
+    "readCSVRow": "0x1289",
+    "freeCSVRow": "0x141a",
+    "main": "0x1471",
+    "_fini": "0x1564"
+  }
+}

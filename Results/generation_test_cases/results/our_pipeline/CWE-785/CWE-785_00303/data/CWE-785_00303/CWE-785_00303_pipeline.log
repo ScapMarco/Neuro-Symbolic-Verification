@@ -1,0 +1,171 @@
+[PIPELINE] START CWE-785_00303
+[CWE]     CWE-785
+[QUERIES] ['cwe_785']
+
+[#] Phase 1: Binary Transformation (Lifting, IRs, and CPGs)
+
+
+[*] Stage 0: RetDec
+Running phase: Unpacking ( 0.04s )
+No matching plugins found for 'GCC 13.3.0'
+No matching plugins found for 'GCC 4.7.0'
+No matching plugins found for 'GCC 4.6.3'
+Running phase: Initialization ( 0.05s )
+Running phase: Providers initialization ( 0.06s )
+Running phase: Input binary to LLVM IR decoding ( 0.10s )
+Running phase: LLVM ( 0.10s )
+Running phase: x86 address spaces optimization ( 0.10s )
+Running phase: x87 fpu register analysis ( 0.10s )
+Running phase: Main function identification optimization ( 0.10s )
+Running phase: Libgcc idioms optimization ( 0.10s )
+Running phase: LLVM instruction optimization ( 0.10s )
+Running phase: Conditional branch optimization ( 0.10s )
+Running phase: Syscalls optimization ( 0.10s )
+Running phase: Stack optimization ( 0.10s )
+Running phase: Constants optimization ( 0.11s )
+Running phase: Function parameters and returns optimization ( 0.11s )
+Running phase: LLVM instruction optimization using RDA ( 0.11s )
+Running phase: LLVM instruction optimization ( 0.11s )
+Running phase: Simple types recovery optimization ( 0.11s )
+Running phase: Disassembly generation ( 0.11s )
+Running phase: Assembly mapping instruction removal ( 0.11s )
+Running phase: C++ class hierarchy optimization ( 0.11s )
+Running phase: Selected functions optimization ( 0.11s )
+Running phase: Unreachable functions optimization ( 0.11s )
+Running phase: LLVM instruction optimization ( 0.11s )
+Running phase: Make all registers local ( 0.11s )
+Running phase: Value protection optimization ( 0.11s )
+Running phase: LLVM ( 0.11s )
+Running phase: LLVM instruction optimization ( 0.14s )
+Running phase: Simple types recovery optimization ( 0.14s )
+Running phase: Stack pointer operations optimization ( 0.14s )
+Running phase: Instruction idioms optimization ( 0.14s )
+Running phase: LLVM ( 0.14s )
+Running phase: LLVM instruction optimization ( 0.14s )
+Running phase: Instruction idioms optimization ( 0.14s )
+Running phase: Phi removal ( 0.14s )
+Running phase: LLVM ( 0.14s )
+Running phase: Value protection optimization ( 0.15s )
+Running phase: Generate the current LLVM IR ( 0.15s )
+Running phase: Generate the current bitcode ( 0.15s )
+Running phase: LLVM IR -> HLL ( 0.15s )
+Running phase: initialization ( 0.15s )
+ -> loading the input config ( 0.15s )
+ -> creating the used HLL writer [c] ( 0.15s )
+ -> creating the used alias analysis [simple] ( 0.15s )
+ -> creating the used call info obtainer [optim] ( 0.15s )
+ -> creating the used evaluator of arithmetical expressions [c] ( 0.15s )
+ -> creating the used variable names generator [fruit] ( 0.15s )
+ -> creating the used variable renamer [readable] ( 0.15s )
+ -> creating the used semantics [libc,gcc-general,win-api] ( 0.15s )
+Running phase: conversion of LLVM IR into BIR ( 0.15s )
+ -> converting global variables ( 0.15s )
+ -> converting function _init ( 0.15s )
+ -> converting function function_1070 ( 0.15s )
+ -> converting function function_1080 ( 0.15s )
+ -> converting function function_1090 ( 0.15s )
+ -> converting function function_10a0 ( 0.15s )
+ -> converting function function_10b0 ( 0.15s )
+ -> converting function _start ( 0.15s )
+ -> converting function deregister_tm_clones ( 0.15s )
+ -> converting function register_tm_clones ( 0.15s )
+ -> converting function __do_global_dtors_aux ( 0.15s )
+ -> converting function frame_dummy ( 0.15s )
+ -> converting function function_bad ( 0.15s )
+ -> converting function function_good ( 0.15s )
+ -> converting function main ( 0.15s )
+ -> converting function _fini ( 0.15s )
+Running phase: removing functions from standard libraries ( 0.15s )
+Running phase: removing code that is not reachable in a CFG ( 0.15s )
+Running phase: signed/unsigned types fixing ( 0.15s )
+Running phase: converting LLVM intrinsic functions to standard functions ( 0.15s )
+Running phase: obtaining debug information ( 0.15s )
+Running phase: alias analysis [simple] ( 0.15s )
+Running phase: optimizations ( 0.15s )
+ -> running GotoStmtOptimizer ( 0.15s )
+ -> running RemoveUselessCastsOptimizer ( 0.15s )
+ -> running UnusedGlobalVarOptimizer ( 0.15s )
+ -> running DeadLocalAssignOptimizer ( 0.15s )
+ -> running SimpleCopyPropagationOptimizer ( 0.15s )
+ -> running CopyPropagationOptimizer ( 0.15s )
+ -> running SimplifyArithmExprOptimizer ( 0.15s )
+ -> running IfStructureOptimizer ( 0.15s )
+ -> running LoopLastContinueOptimizer ( 0.15s )
+ -> running PreWhileTrueLoopConvOptimizer ( 0.15s )
+ -> running WhileTrueToForLoopOptimizer ( 0.15s )
+ -> running WhileTrueToWhileCondOptimizer ( 0.15s )
+ -> running IfBeforeLoopOptimizer ( 0.15s )
+ -> running LLVMIntrinsicsOptimizer ( 0.15s )
+ -> running VoidReturnOptimizer ( 0.15s )
+ -> running BreakContinueReturnOptimizer ( 0.15s )
+ -> running BitShiftOptimizer ( 0.15s )
+ -> running DerefAddressOptimizer ( 0.15s )
+ -> running EmptyArrayToStringOptimizer ( 0.15s )
+ -> running BitOpToLogOpOptimizer ( 0.15s )
+ -> running SimplifyArithmExprOptimizer ( 0.15s )
+ -> running UnusedGlobalVarOptimizer ( 0.15s )
+ -> running DeadLocalAssignOptimizer ( 0.15s )
+ -> running SimpleCopyPropagationOptimizer ( 0.15s )
+ -> running CopyPropagationOptimizer ( 0.15s )
+ -> running SelfAssignOptimizer ( 0.15s )
+ -> running VarDefForLoopOptimizer ( 0.15s )
+ -> running VarDefStmtOptimizer ( 0.15s )
+ -> running EmptyStmtOptimizer ( 0.15s )
+ -> running GotoStmtOptimizer ( 0.15s )
+ -> running SimplifyArithmExprOptimizer ( 0.15s )
+ -> running DeadCodeOptimizer ( 0.15s )
+ -> running DerefToArrayIndexOptimizer ( 0.16s )
+ -> running IfToSwitchOptimizer ( 0.16s )
+ -> running CCastOptimizer ( 0.16s )
+ -> running CArrayArgOptimizer ( 0.16s )
+Running phase: variable renaming [readable] ( 0.16s )
+Running phase: converting constants to symbolic names ( 0.16s )
+Running phase: module validation ( 0.16s )
+ -> running BreakOutsideLoopValidator ( 0.16s )
+ -> running NoGlobalVarDefValidator ( 0.16s )
+ -> running ReturnValidator ( 0.16s )
+Running phase: emission of the target code [c] ( 0.16s )
+Running phase: finalization ( 0.16s )
+Running phase: cleanup ( 0.16s )
+
+[*] Stage 1.1: CPG Generation (LLVM2CPG)
+[2026-08-09 18:13:49.450] [llvm2cpg] [info] More details: /tmp/llvm2cpg-31547a.log
+[2026-08-09 18:13:49.451] [llvm2cpg] [info] Loading /input/CWE-785_00303.bc
+[2026-08-09 18:13:49.451] [llvm2cpg] [warning] There is no debug information. Recompile your code with '-g'.
+[2026-08-09 18:13:49.452] [llvm2cpg] [info] Start type deduplication
+[2026-08-09 18:13:49.452] [llvm2cpg] [info] Finish type deduplication
+[2026-08-09 18:13:49.452] [llvm2cpg] [info] Emitting CPG 1/1
+[2026-08-09 18:13:49.453] [llvm2cpg] [info] Serializing CPG
+[2026-08-09 18:13:49.453] [llvm2cpg] [info] Saving CPG on disk
+[2026-08-09 18:13:49.455] [llvm2cpg] [info] CPG is successfully saved on disk: /output/cpg_CWE-785_00303_llvm2cpg.bin.zip
+[2026-08-09 18:13:49.455] [llvm2cpg] [info] Shutting down
+
+[*] Stage 1.9: Assembly Extraction (objdump)
+[*] Rich symbol map created: 16 functions with assembly.
+
+[+] Phase 1 complete. Artifacts in: /home/marcos/Projects/Results/generation_test_cases/results/CWE-785/CWE-785_00303/data/CWE-785_00303/intermediate/phase1
+
+[#] Phase 2: Static Analysis over Phase 1 results
+
+
+[*] Stage 2.1: Running Joern queries on LLVM-based CPG
+Joern Engine | Query: cwe_785 | Target: CWE-785_00303
+Total sink sites: 3
+Target Binary   : CWE-785_00303
+Applied Query   : cwe_785
+
+[+] Phase 2 complete. Findings in: /home/marcos/Projects/Results/generation_test_cases/results/CWE-785/CWE-785_00303/data/CWE-785_00303/intermediate/phase2
+
+[#] Phase 3: Merging and Improving Results
+
+[*] Stage 3.1.1: Healing Symbols for CWE-785_00303
+[*] Stage 3.1.2: Injecting IR Context from CWE-785_00303.ll
+
+[+] Phase 3 complete. Merged data in: /home/marcos/Projects/Results/generation_test_cases/results/CWE-785/CWE-785_00303/data/CWE-785_00303/intermediate/phase3
+
+==================================================
+PHASE 4: SYMBOLIC EXECUTION SKIPPED
+Use the --run-symexec flag to enable verification.
+==================================================
+[PIPELINE] END -> True
+[TIME] 18.39s

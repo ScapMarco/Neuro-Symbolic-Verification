@@ -1,0 +1,252 @@
+{
+    "0": {
+        "binary": "CWE-119_04176",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 0,
+        "sink_name": "scanf",
+        "sink_group": "A",
+        "in_function": "function_bad",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "unknown",
+                "cwe_tags": []
+            },
+            {
+                "arg_index": 2,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.1109,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rsi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "function_bad"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE",
+                "joern_call_chain": [
+                    "function_bad"
+                ],
+                "symbolic_execution_call_chain": [
+                    "_start",
+                    "__libc_start_main",
+                    "main",
+                    "function_bad"
+                ],
+                "sink_addr": "0x40116b",
+                "witness": {
+                    "binary": "CWE-119_04176",
+                    "scanf_call": {
+                        "fn": "scanf",
+                        "buf": "0x7fffffffffeff46",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'scanf' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffeff46.",
+                        "fd": 4202500
+                    }
+                },
+                "sink_tracked_arg": null,
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "verdict": "OVERFLOW_UNDETECTED",
+                    "call_chain": [
+                        "function_bad"
+                    ]
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "1": {
+        "binary": "CWE-119_04176",
+        "cpg_kind": "llvm2cpg",
+        "finding_index": 1,
+        "sink_name": "scanf",
+        "sink_group": "A",
+        "in_function": "function_good",
+        "status": "analyzed",
+        "cwe_tags": [
+            "CWE-119",
+            "CWE-787"
+        ],
+        "args_cwe_summary": [
+            {
+                "arg_index": 1,
+                "role": "unknown",
+                "cwe_tags": []
+            },
+            {
+                "arg_index": 2,
+                "role": "dst",
+                "cwe_tags": [
+                    "CWE-787"
+                ]
+            }
+        ],
+        "symexec_time_seconds": 0.2024,
+        "sink_arg_flow": [
+            {
+                "role": "dst",
+                "register": "rsi",
+                "joern_metadata": {
+                    "joern_is_tainted": false,
+                    "external_entry": null,
+                    "dst_kind": "stack",
+                    "is_inter_proc": false,
+                    "call_chains": [
+                        [
+                            "function_good"
+                        ]
+                    ]
+                }
+            }
+        ],
+        "chain_results": [
+            {
+                "verdict": "REACHABLE",
+                "joern_call_chain": [
+                    "function_good"
+                ],
+                "symbolic_execution_call_chain": [
+                    "_start",
+                    "__libc_start_main",
+                    "main",
+                    "function_bad",
+                    "__isoc99_scanf",
+                    "function_bad",
+                    "main",
+                    "function_good"
+                ],
+                "sink_addr": "0x401199",
+                "witness": {
+                    "binary": "CWE-119_04176",
+                    "scanf_call": {
+                        "fn": "scanf",
+                        "buf": "0x7fffffffffeff46",
+                        "status": "SUCCESS (source-is-sink)",
+                        "note": "'scanf' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffeff46.",
+                        "fd": 4202500
+                    }
+                },
+                "sink_tracked_arg": null,
+                "prior_vulnerability_detected": false,
+                "overflow_result": {
+                    "verdict": "OVERFLOW_UNDETECTED",
+                    "call_chain": [
+                        "function_good"
+                    ]
+                },
+                "chain_index": 1
+            }
+        ]
+    },
+    "final_aggregation_verdict": {
+        "0": {
+            "sink_name": "scanf",
+            "sink_group": "A",
+            "in_function": "function_bad",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "unknown",
+                    "cwe_tags": []
+                },
+                {
+                    "arg_index": 2,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.1109,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        },
+        "1": {
+            "sink_name": "scanf",
+            "sink_group": "A",
+            "in_function": "function_good",
+            "cwe_tags": [
+                "CWE-119",
+                "CWE-787"
+            ],
+            "args_cwe_summary": [
+                {
+                    "arg_index": 1,
+                    "role": "unknown",
+                    "cwe_tags": []
+                },
+                {
+                    "arg_index": 2,
+                    "role": "dst",
+                    "cwe_tags": [
+                        "CWE-787"
+                    ]
+                }
+            ],
+            "symexec_time_seconds": 0.2024,
+            "verdicts": {
+                "final_verdict": null,
+                "verdict_tier": null,
+                "verdict_tier_label": null,
+                "verdict_source": null,
+                "verdict_assumption": null,
+                "verdict_conflict": null,
+                "heuristic_advisory": null,
+                "canary_undetected": null,
+                "canary_note": null,
+                "heuristic_strategies": null
+            },
+            "verdict_evidence": {
+                "operation_len": null,
+                "buf_size": null,
+                "overflow_margin": null
+            }
+        }
+    },
+    "joern_execution_time_ms": 0,
+    "query_name": "cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json",
+    "initial_count_findings": 2,
+    "status": "completed"
+}

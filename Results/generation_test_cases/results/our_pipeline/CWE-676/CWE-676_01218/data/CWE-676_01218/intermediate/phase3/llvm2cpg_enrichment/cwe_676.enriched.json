@@ -1,0 +1,74 @@
+{
+  "binary": "CWE-676_01218",
+  "query_name": "cwe_676",
+  "cpg_load_ms": 1308,
+  "query_logic_ms": 14,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-676",
+  "checker_description": "Use of Potentially Dangerous Function",
+  "detection_method": "name-match enumeration, no taint tracking",
+  "functions_searched": "strcpy, strncpy, stpcpy, stpncpy, wcscpy, wcsncpy, wcpcpy, wcpncpy, strcat, strncat, wcscat, wcsncat, sprintf, vsprintf, snprintf, vsnprintf, swprintf, vswprintf, scanf, sscanf, fscanf, vscanf, vsscanf, vfscanf, wscanf, swscanf, gets, memcpy, memmove, memset, memcmp, alloca, _alloca, wmemcpy, wmemmove, wmemset, wmemcmp, strlen, strtok, strtok_r, wcslen, wcstok, realpath, getwd, gethostbyname, gethostbyaddr, wctomb, wcrtomb, wcstombs, wcsrtombs, wcsnrtombs, __strcpy_chk, __strncpy_chk, __strcat_chk, __strncat_chk, __sprintf_chk, __vsprintf_chk, __snprintf_chk, __vsnprintf_chk, __memcpy_chk, __memmove_chk, __memset_chk, __gets_chk",
+  "sources": [
+    "https://github.com/intel/safestringlib/wiki/SDL-List-of-Banned-Functions",
+    "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)",
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_676/index.html",
+    "https://cwe.mitre.org/data/definitions/676.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771131,
+      "in_function": "function_bad",
+      "callee_name": "wctomb",
+      "category": "conversion",
+      "note": "Can over-read or under-allocate without proper bounds",
+      "code": "wctomb((i8*)stack_var_-26, tmp1)",
+      "address": null,
+      "sink_type": "wctomb",
+      "sink_code": "wctomb((i8*)stack_var_-26, tmp1)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11b7"
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771168,
+      "in_function": "function_good",
+      "callee_name": "wctomb",
+      "category": "conversion",
+      "note": "Can over-read or under-allocate without proper bounds",
+      "code": "wctomb((i8*)stack_var_-26, tmp4)",
+      "address": null,
+      "sink_type": "wctomb",
+      "sink_code": "wctomb((i8*)stack_var_-26, tmp4)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1202",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x123e"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 18569.947,
+    "cpg_load_ms": 1308,
+    "query_logic_ms": 14,
+    "docker_jvm_overhead_ms": 17247.947
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1060",
+    "__stack_chk_fail@plt": "0x1070",
+    "printf@plt": "0x1080",
+    "wctomb@plt": "0x1090",
+    "_start": "0x10a0",
+    "deregister_tm_clones": "0x10d0",
+    "register_tm_clones": "0x1100",
+    "__do_global_dtors_aux": "0x1140",
+    "frame_dummy": "0x1180",
+    "function_bad": "0x1189",
+    "function_good": "0x1202",
+    "main": "0x1289",
+    "_fini": "0x12d4"
+  }
+}

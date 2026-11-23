@@ -1,0 +1,312 @@
+{
+  "binary": "gemini_pro-3267",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 936,
+  "query_logic_ms": 219,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(size)",
+      "sink_id": 30064771094,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "function_1130",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "function_1130",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149702,
+                "label": "PARAM",
+                "code": "size",
+                "function": "function_1130",
+                "is_external": false
+              },
+              {
+                "id": 68719476756,
+                "label": "IDENTIFIER",
+                "code": "size",
+                "function": "function_1130",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_1130"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp2)",
+      "sink_id": 30064771174,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "generatePassword",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "generatePassword",
+          "entry_kind": "unknown",
+          "external_entry": "*stack_var_-32 && 4294967295",
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313262,
+                "label": "LITERAL",
+                "code": "4294967295",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 30064771313,
+                "label": "CALL",
+                "code": "*stack_var_-32 && 4294967295",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476958,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476961,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 111669149712,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 68719476822,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 30064771166,
+                "label": "CALL",
+                "code": "(i32)arg1",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 68719476821,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 68719476828,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 30064771172,
+                "label": "CALL",
+                "code": "tmp + 1",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 68719476827,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 68719476830,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "generatePassword",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313262,
+                "label": "LITERAL",
+                "code": "4294967295",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 30064771312,
+                "label": "CALL",
+                "code": "*stack_var_-32",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771313,
+                "label": "CALL",
+                "code": "*stack_var_-32 && 4294967295",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476958,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719476961,
+                "label": "IDENTIFIER",
+                "code": "tmp4",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 111669149712,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 68719476822,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 30064771166,
+                "label": "CALL",
+                "code": "(i32)arg1",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 68719476821,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 68719476828,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 30064771172,
+                "label": "CALL",
+                "code": "tmp + 1",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 68719476827,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 68719476830,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "generatePassword",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313236,
+                "label": "LITERAL",
+                "code": "1",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 30064771172,
+                "label": "CALL",
+                "code": "tmp + 1",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 68719476827,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "generatePassword",
+                "is_external": false
+              },
+              {
+                "id": 68719476830,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "generatePassword",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main",
+              "generatePassword"
+            ],
+            [
+              "generatePassword"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 13997.62,
+    "cpg_load_ms": 936,
+    "query_logic_ms": 219,
+    "docker_jvm_overhead_ms": 12842.62
+  }
+}

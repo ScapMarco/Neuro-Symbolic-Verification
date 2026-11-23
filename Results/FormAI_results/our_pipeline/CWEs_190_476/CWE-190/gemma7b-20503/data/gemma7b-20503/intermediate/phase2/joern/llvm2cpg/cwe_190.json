@@ -1,0 +1,244 @@
+{
+  "binary": "gemma7b-20503",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 899,
+  "query_logic_ms": 122,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "realloc",
+      "sink_ordinal": 1,
+      "sink_code": "realloc(tmp4, tmp3)",
+      "sink_id": 30064771144,
+      "sink_address": null,
+      "sink_method_full_name": "realloc",
+      "in_function": "add_medicine",
+      "pattern_match": true,
+      "args": [
+        {
+          "arg_index": 2,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771138,
+              "operator_code": "*tmp1 * 160",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "add_medicine",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313234,
+                "label": "LITERAL",
+                "code": "160",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 30064771140,
+                "label": "CALL",
+                "code": "tmp2 + 160",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 68719476788,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 68719476794,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "add_medicine",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313233,
+                "label": "LITERAL",
+                "code": "160",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 30064771137,
+                "label": "CALL",
+                "code": "*tmp1",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 30064771138,
+                "label": "CALL",
+                "code": "*tmp1 * 160",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 68719476786,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 68719476789,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 30064771140,
+                "label": "CALL",
+                "code": "tmp2 + 160",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 68719476788,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 68719476794,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "add_medicine",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313233,
+                "label": "LITERAL",
+                "code": "160",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 30064771138,
+                "label": "CALL",
+                "code": "*tmp1 * 160",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 68719476786,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 68719476789,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 30064771140,
+                "label": "CALL",
+                "code": "tmp2 + 160",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 68719476788,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "add_medicine",
+                "is_external": false
+              },
+              {
+                "id": 68719476794,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "add_medicine",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "add_medicine"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "realloc",
+      "sink_ordinal": 1,
+      "sink_code": "realloc(ptr, size)",
+      "sink_id": 30064771092,
+      "sink_address": null,
+      "sink_method_full_name": "realloc",
+      "in_function": "function_1100",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 2,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "function_1100",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149703,
+                "label": "PARAM",
+                "code": "size",
+                "function": "function_1100",
+                "is_external": false
+              },
+              {
+                "id": 68719476755,
+                "label": "IDENTIFIER",
+                "code": "size",
+                "function": "function_1100",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_1100"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 12340.774,
+    "cpg_load_ms": 899,
+    "query_logic_ms": 122,
+    "docker_jvm_overhead_ms": 11319.774
+  }
+}

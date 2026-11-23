@@ -1,0 +1,99 @@
+{
+  "binary": "CWE-250_00897",
+  "query_name": "cwe_250",
+  "cpg_load_ms": 997,
+  "query_logic_ms": 2,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-250",
+  "checker_description": "Execution with Unnecessary Privileges",
+  "detection_method": "Pure symbol presence check against privilege management APIs (setuid, setgid, chroot, etc.).",
+  "sinks_searched": "setresuid, setegid, chroot, setgid, setuid, setresgid, seteuid",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/250.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid(0)",
+      "sink_id": 30064771125,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_bad",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid(0)",
+      "sink_id": 30064771129,
+      "sink_ordinal": 2,
+      "sink_address": null,
+      "in_function": "function_bad",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid((i64)&0)",
+      "sink_id": 30064771133,
+      "sink_ordinal": 3,
+      "sink_address": null,
+      "in_function": "function_bad",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid((i64)&0)",
+      "sink_id": 30064771142,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid(0)",
+      "sink_id": 30064771148,
+      "sink_ordinal": 2,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid((i64)&0)",
+      "sink_id": 30064771150,
+      "sink_ordinal": 3,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "seteuid",
+      "sink_code": "seteuid((i64)&0)",
+      "sink_id": 30064771156,
+      "sink_ordinal": 4,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16745.552,
+    "cpg_load_ms": 997,
+    "query_logic_ms": 2,
+    "docker_jvm_overhead_ms": 15746.552
+  }
+}

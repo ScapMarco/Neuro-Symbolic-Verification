@@ -1,0 +1,63 @@
+{
+  "binary": "gpt35-71499",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 778,
+  "query_logic_ms": 7,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771160,
+      "in_function": "recoverData",
+      "callee_name": "malloc",
+      "assigned_var": "tmp8",
+      "deref_type": "call_arg",
+      "deref_code": "memset(tmp8, 0, tmp7)",
+      "code": "malloc(tmp7)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(tmp7)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1269",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1310"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 10381.034,
+    "cpg_load_ms": 778,
+    "query_logic_ms": 7,
+    "docker_jvm_overhead_ms": 9596.034
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10d0",
+    "free@plt": "0x10e0",
+    "fread@plt": "0x10f0",
+    "fclose@plt": "0x1100",
+    "printf@plt": "0x1110",
+    "rewind@plt": "0x1120",
+    "memset@plt": "0x1130",
+    "ftell@plt": "0x1140",
+    "malloc@plt": "0x1150",
+    "fseek@plt": "0x1160",
+    "fopen@plt": "0x1170",
+    "_start": "0x1180",
+    "deregister_tm_clones": "0x11b0",
+    "register_tm_clones": "0x11e0",
+    "__do_global_dtors_aux": "0x1220",
+    "frame_dummy": "0x1260",
+    "recoverData": "0x1269",
+    "main": "0x1375",
+    "_fini": "0x13d4"
+  }
+}

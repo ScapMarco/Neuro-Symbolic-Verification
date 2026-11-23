@@ -1,0 +1,301 @@
+{
+  "binary": "falcon2-11B-2784",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1137,
+  "query_logic_ms": 74,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(28)",
+      "sink_id": 30064771154,
+      "sink_method_full_name": "malloc",
+      "in_function": "add_net",
+      "pattern_match": false,
+      "assembly_function_address": "0x11cc",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11ea",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "add_net",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313237,
+                "label": "LITERAL",
+                "code": "28",
+                "function": "add_net",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "add_net"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "realloc",
+      "sink_ordinal": 1,
+      "sink_code": "realloc(tmp22, tmp19)",
+      "sink_id": 30064771213,
+      "sink_method_full_name": "realloc",
+      "in_function": "add_net",
+      "pattern_match": true,
+      "assembly_function_address": "0x11cc",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1269",
+      "args": [
+        {
+          "arg_index": 2,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771202,
+              "operator_code": "*(i32*)rdi * 28",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "add_net",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313248,
+                "label": "LITERAL",
+                "code": "28",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 30064771204,
+                "label": "CALL",
+                "code": "tmp18 + 28",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 68719476840,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 68719476850,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "add_net",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313247,
+                "label": "LITERAL",
+                "code": "28",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 30064771202,
+                "label": "CALL",
+                "code": "*(i32*)rdi * 28",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 68719476838,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 68719476841,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 30064771204,
+                "label": "CALL",
+                "code": "tmp18 + 28",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 68719476840,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 68719476850,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "add_net",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313247,
+                "label": "LITERAL",
+                "code": "28",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 30064771201,
+                "label": "CALL",
+                "code": "*(i32*)rdi",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 30064771202,
+                "label": "CALL",
+                "code": "*(i32*)rdi * 28",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 68719476838,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 68719476841,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 30064771204,
+                "label": "CALL",
+                "code": "tmp18 + 28",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 68719476840,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "add_net",
+                "is_external": false
+              },
+              {
+                "id": 68719476850,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "add_net",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "add_net"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(16)",
+      "sink_id": 30064771129,
+      "sink_method_full_name": "malloc",
+      "in_function": "create_vector",
+      "pattern_match": false,
+      "assembly_function_address": "0x1189",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x119d",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "create_vector",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313232,
+                "label": "LITERAL",
+                "code": "16",
+                "function": "create_vector",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "create_vector"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 13468.056,
+    "cpg_load_ms": 1137,
+    "query_logic_ms": 74,
+    "docker_jvm_overhead_ms": 12257.056
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1060",
+    "printf@plt": "0x1070",
+    "malloc@plt": "0x1080",
+    "realloc@plt": "0x1090",
+    "_start": "0x10a0",
+    "deregister_tm_clones": "0x10d0",
+    "register_tm_clones": "0x1100",
+    "__do_global_dtors_aux": "0x1140",
+    "frame_dummy": "0x1180",
+    "create_vector": "0x1189",
+    "add_net": "0x11cc",
+    "set_net_value": "0x12cd",
+    "update_voltage": "0x1323",
+    "main": "0x1562",
+    "_fini": "0x162c"
+  }
+}

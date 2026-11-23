@@ -1,0 +1,235 @@
+{
+  "binary": "gpt35-72938",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 1099,
+  "query_logic_ms": 169,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(size)",
+      "sink_id": 30064771090,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "function_1110",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "function_1110",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149702,
+                "label": "PARAM",
+                "code": "size",
+                "function": "function_1110",
+                "is_external": false
+              },
+              {
+                "id": 68719476752,
+                "label": "IDENTIFIER",
+                "code": "size",
+                "function": "function_1110",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_1110"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp6)",
+      "sink_id": 30064771152,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "main",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "main",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 68719476796,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 30064771137,
+                "label": "CALL",
+                "code": "*local",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 30064771139,
+                "label": "CALL",
+                "code": "*local",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719476797,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719476807,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 30064771150,
+                "label": "CALL",
+                "code": "tmp1 + 1",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719476806,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719476809,
+                "label": "IDENTIFIER",
+                "code": "tmp6",
+                "function": "main",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(8000)",
+      "sink_id": 30064771168,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "main",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "main",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313237,
+                "label": "LITERAL",
+                "code": "8000",
+                "function": "main",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 3,
+      "sink_code": "malloc(101)",
+      "sink_id": 30064771194,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "main",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "main",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313246,
+                "label": "LITERAL",
+                "code": "101",
+                "function": "main",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 14009.921,
+    "cpg_load_ms": 1099,
+    "query_logic_ms": 169,
+    "docker_jvm_overhead_ms": 12741.921
+  }
+}

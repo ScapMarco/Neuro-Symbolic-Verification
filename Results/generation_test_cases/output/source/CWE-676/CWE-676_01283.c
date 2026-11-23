@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <wchar.h>
+
+void function_bad(wchar_t* input) {
+    wchar_t buffer[100];
+    wcpcpy(buffer, input);
+}
+
+void function_good(wchar_t* input) {
+    wchar_t buffer[100];
+    size_t input_len = wcslen(input);
+    if (input_len < 99) {
+        wcpcpy(buffer, input);
+    } else {
+        wcsncpy(buffer, input, 99);
+        buffer[99] = L'\0';
+    }
+}
+
+int main(int argc, char** argv) {
+    if (argc > 1) {
+        function_bad(argv[1]);
+    }
+    function_good(L"safe_input");
+    return 0;
+}

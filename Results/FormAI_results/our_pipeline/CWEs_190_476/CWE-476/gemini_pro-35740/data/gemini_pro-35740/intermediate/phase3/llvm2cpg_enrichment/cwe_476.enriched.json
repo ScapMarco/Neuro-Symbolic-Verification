@@ -1,0 +1,68 @@
+{
+  "binary": "gemini_pro-35740",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 1027,
+  "query_logic_ms": 14,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771137,
+      "in_function": "create_image",
+      "callee_name": "malloc",
+      "assigned_var": "tmp2",
+      "deref_type": "deref",
+      "deref_code": "*(i32*)tmp2",
+      "code": "malloc(16)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(16)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1209",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1220"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 10367.233,
+    "cpg_load_ms": 1027,
+    "query_logic_ms": 14,
+    "docker_jvm_overhead_ms": 9326.233
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10a0",
+    "free@plt": "0x10b0",
+    "fclose@plt": "0x10c0",
+    "fprintf@plt": "0x10d0",
+    "malloc@plt": "0x10e0",
+    "fopen@plt": "0x10f0",
+    "perror@plt": "0x1100",
+    "fwrite@plt": "0x1110",
+    "_start": "0x1120",
+    "deregister_tm_clones": "0x1150",
+    "register_tm_clones": "0x1180",
+    "__do_global_dtors_aux": "0x11c0",
+    "frame_dummy": "0x1200",
+    "create_image": "0x1209",
+    "destroy_image": "0x125e",
+    "set_pixel": "0x128d",
+    "get_pixel": "0x12f0",
+    "draw_line": "0x134f",
+    "draw_circle": "0x1443",
+    "draw_rectangle": "0x15cb",
+    "draw_triangle": "0x16a8",
+    "save_image": "0x173b",
+    "main": "0x17e3",
+    "_fini": "0x18d0"
+  }
+}

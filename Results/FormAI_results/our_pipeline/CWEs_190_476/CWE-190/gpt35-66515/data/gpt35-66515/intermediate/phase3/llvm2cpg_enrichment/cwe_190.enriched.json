@@ -1,0 +1,289 @@
+{
+  "binary": "gpt35-66515",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 934,
+  "query_logic_ms": 364,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(16)",
+      "sink_id": 30064771346,
+      "sink_method_full_name": "malloc",
+      "in_function": "main",
+      "pattern_match": false,
+      "assembly_function_address": "0x1407",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x143f",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "main",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313262,
+                "label": "LITERAL",
+                "code": "16",
+                "function": "main",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 2,
+      "sink_code": "malloc(tmp23)",
+      "sink_id": 30064771410,
+      "sink_method_full_name": "malloc",
+      "in_function": "main",
+      "pattern_match": true,
+      "assembly_function_address": "0x1407",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1513",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771402,
+              "operator_code": "*.reg2mem * 3",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "main",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 68719477050,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477074,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 30064771443,
+                "label": "CALL",
+                "code": "(i32*)tmp1",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 30064771444,
+                "label": "CALL",
+                "code": "*(i32*)tmp1",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 30064771445,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 30064771401,
+                "label": "CALL",
+                "code": "*.reg2mem",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 30064771402,
+                "label": "CALL",
+                "code": "*.reg2mem * 3",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477034,
+                "label": "IDENTIFIER",
+                "code": "tmp23",
+                "function": "main",
+                "is_external": false
+              },
+              {
+                "id": 68719477042,
+                "label": "IDENTIFIER",
+                "code": "tmp23",
+                "function": "main",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 3,
+      "sink_code": "malloc(tmp40)",
+      "sink_id": 30064771457,
+      "sink_method_full_name": "malloc",
+      "in_function": "main",
+      "pattern_match": true,
+      "assembly_function_address": "0x1407",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x159c",
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": true,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771455,
+              "operator_code": "argc.tr * 8",
+              "operands_tainted": true
+            }
+          ],
+          "entry_function": "main",
+          "entry_kind": "argv",
+          "external_entry": "argc",
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149730,
+                "label": "PARAM",
+                "code": "argc",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477083,
+                "label": "IDENTIFIER",
+                "code": "argc",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771453,
+                "label": "CALL",
+                "code": "(i32)argc",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477082,
+                "label": "IDENTIFIER",
+                "code": "argc.tr",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477085,
+                "label": "IDENTIFIER",
+                "code": "argc.tr",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 30064771455,
+                "label": "CALL",
+                "code": "argc.tr * 8",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477084,
+                "label": "IDENTIFIER",
+                "code": "tmp40",
+                "function": "main",
+                "is_external": true
+              },
+              {
+                "id": 68719477087,
+                "label": "IDENTIFIER",
+                "code": "tmp40",
+                "function": "main",
+                "is_external": true
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "main"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 14368.503,
+    "cpg_load_ms": 934,
+    "query_logic_ms": 364,
+    "docker_jvm_overhead_ms": 13070.503
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10f0",
+    "free@plt": "0x1100",
+    "fread@plt": "0x1110",
+    "fclose@plt": "0x1120",
+    "__stack_chk_fail@plt": "0x1130",
+    "strcmp@plt": "0x1140",
+    "pthread_exit@plt": "0x1150",
+    "malloc@plt": "0x1160",
+    "fseek@plt": "0x1170",
+    "pthread_create@plt": "0x1180",
+    "fopen@plt": "0x1190",
+    "fwrite@plt": "0x11a0",
+    "pthread_join@plt": "0x11b0",
+    "_start": "0x11c0",
+    "deregister_tm_clones": "0x11f0",
+    "register_tm_clones": "0x1220",
+    "__do_global_dtors_aux": "0x1260",
+    "frame_dummy": "0x12a0",
+    "invert": "0x12a9",
+    "grayscale": "0x1343",
+    "main": "0x1407",
+    "_fini": "0x17e0"
+  }
+}

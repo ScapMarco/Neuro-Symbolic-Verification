@@ -1,0 +1,35 @@
+{
+  "binary": "CWE-327_02920",
+  "query_name": "cwe_327",
+  "cpg_load_ms": 1583,
+  "query_logic_ms": 41,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-327",
+  "checker_description": "Use of a Broken or Risky Cryptographic Algorithm",
+  "detection_method": "symbol/call-name presence check: flags any call whose name matches a known list of weak/broken cryptographic primitive functions (MD5, SHA1, MD4, MDC2, RIPEMD160, DES, RC4, RC2 family). No taint, reachability, or argument analysis performed.",
+  "sinks_searched": "ripemd160_final, mdc2_update, mdc2_init, md5_init, rc4_set_key, md4_init, mdc2_final, sha1_final, rc2_decrypt, mdc2, rc4, rc2_ecb_encrypt, sha1_transform, md5_final, md5_transform, sha1, des_cbc_encrypt, sha1_init, sha1_update, rc2_set_key, rc2_encrypt, ripemd160, md4_final, des_ecb_encrypt, md5, des_set_key, md5_update, md4_update, des_set_key_checked, ripemd160_init, des_set_odd_parity, ripemd160_update, md4, des_encrypt, des_encrypt2, rc2_cbc_encrypt",
+  "function_addresses": {},
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/327.html",
+    "OpenSSL migration guide, deprecated low-level digest/encryption function names"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-327",
+      "finding_type": "broken_crypto_algorithm",
+      "sink_type": "ripemd160_init",
+      "sink_code": "ripemd160_init(stack_var_-40, stack_var_-54, tmp3)",
+      "sink_id": 30064771221,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_bad",
+      "pattern_only": true
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 17998.772,
+    "cpg_load_ms": 1583,
+    "query_logic_ms": 41,
+    "docker_jvm_overhead_ms": 16374.772
+  }
+}

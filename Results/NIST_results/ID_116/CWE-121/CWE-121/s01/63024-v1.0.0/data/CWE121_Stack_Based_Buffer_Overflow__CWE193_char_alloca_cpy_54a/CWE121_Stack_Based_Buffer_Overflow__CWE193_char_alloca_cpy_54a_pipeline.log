@@ -1,0 +1,593 @@
+[PIPELINE] START
+
+[#] Phase 1: Binary Transformation (Lifting, IRs, and CPGs)
+
+
+[*] Stage 0: RetDec
+Running phase: Unpacking ( 0.07s )
+No matching plugins found for 'GCC 13.3.0'
+No matching plugins found for 'GCC 4.7.0'
+No matching plugins found for 'GCC 4.6.3'
+Running phase: Initialization ( 0.07s )
+Running phase: Providers initialization ( 0.07s )
+Running phase: Input binary to LLVM IR decoding ( 0.09s )
+Running phase: LLVM ( 0.10s )
+Running phase: x86 address spaces optimization ( 0.10s )
+Running phase: x87 fpu register analysis ( 0.10s )
+Running phase: Main function identification optimization ( 0.10s )
+Running phase: Libgcc idioms optimization ( 0.10s )
+Running phase: LLVM instruction optimization ( 0.10s )
+Running phase: Conditional branch optimization ( 0.10s )
+Running phase: Syscalls optimization ( 0.10s )
+Running phase: Stack optimization ( 0.10s )
+Running phase: Constants optimization ( 0.10s )
+Running phase: Function parameters and returns optimization ( 0.11s )
+Running phase: LLVM instruction optimization using RDA ( 0.11s )
+Running phase: LLVM instruction optimization ( 0.11s )
+Running phase: Simple types recovery optimization ( 0.11s )
+Running phase: Disassembly generation ( 0.11s )
+Running phase: Assembly mapping instruction removal ( 0.12s )
+Running phase: C++ class hierarchy optimization ( 0.12s )
+Running phase: Selected functions optimization ( 0.12s )
+Running phase: Unreachable functions optimization ( 0.12s )
+Running phase: LLVM instruction optimization ( 0.12s )
+Running phase: Make all registers local ( 0.12s )
+Running phase: Value protection optimization ( 0.12s )
+Running phase: LLVM ( 0.12s )
+Running phase: LLVM instruction optimization ( 0.17s )
+Running phase: Simple types recovery optimization ( 0.17s )
+Running phase: Stack pointer operations optimization ( 0.17s )
+Running phase: Instruction idioms optimization ( 0.17s )
+Running phase: LLVM ( 0.17s )
+Running phase: LLVM instruction optimization ( 0.17s )
+Running phase: Instruction idioms optimization ( 0.17s )
+Running phase: Phi removal ( 0.17s )
+Running phase: LLVM ( 0.17s )
+Running phase: Value protection optimization ( 0.17s )
+Running phase: Generate the current LLVM IR ( 0.17s )
+Running phase: Generate the current bitcode ( 0.17s )
+Running phase: LLVM IR -> HLL ( 0.17s )
+Running phase: initialization ( 0.17s )
+ -> loading the input config ( 0.17s )
+ -> creating the used HLL writer [c] ( 0.17s )
+ -> creating the used alias analysis [simple] ( 0.17s )
+ -> creating the used call info obtainer [optim] ( 0.17s )
+ -> creating the used evaluator of arithmetical expressions [c] ( 0.17s )
+ -> creating the used variable names generator [fruit] ( 0.17s )
+ -> creating the used variable renamer [readable] ( 0.17s )
+ -> creating the used semantics [libc,gcc-general,win-api] ( 0.17s )
+Running phase: conversion of LLVM IR into BIR ( 0.17s )
+ -> converting global variables ( 0.17s )
+ -> converting function _init ( 0.17s )
+ -> converting function function_10f0 ( 0.17s )
+ -> converting function function_1100 ( 0.17s )
+ -> converting function function_1110 ( 0.17s )
+ -> converting function function_1120 ( 0.17s )
+ -> converting function function_1130 ( 0.17s )
+ -> converting function function_1140 ( 0.17s )
+ -> converting function function_1150 ( 0.17s )
+ -> converting function function_1160 ( 0.17s )
+ -> converting function function_1170 ( 0.17s )
+ -> converting function function_1180 ( 0.17s )
+ -> converting function function_1190 ( 0.17s )
+ -> converting function function_11a0 ( 0.17s )
+ -> converting function function_11b0 ( 0.17s )
+ -> converting function _start ( 0.17s )
+ -> converting function deregister_tm_clones ( 0.17s )
+ -> converting function register_tm_clones ( 0.17s )
+ -> converting function __do_global_dtors_aux ( 0.17s )
+ -> converting function frame_dummy ( 0.18s )
+ -> converting function printLine ( 0.18s )
+ -> converting function printWLine ( 0.18s )
+ -> converting function printIntLine ( 0.18s )
+ -> converting function printShortLine ( 0.18s )
+ -> converting function printFloatLine ( 0.18s )
+ -> converting function printLongLine ( 0.18s )
+ -> converting function printLongLongLine ( 0.18s )
+ -> converting function printSizeTLine ( 0.18s )
+ -> converting function printHexCharLine ( 0.18s )
+ -> converting function printWcharLine ( 0.18s )
+ -> converting function printUnsignedLine ( 0.18s )
+ -> converting function printHexUnsignedCharLine ( 0.18s )
+ -> converting function printDoubleLine ( 0.18s )
+ -> converting function printStructLine ( 0.18s )
+ -> converting function printBytesLine ( 0.18s )
+ -> converting function decodeHexChars ( 0.18s )
+ -> converting function decodeHexWChars ( 0.18s )
+ -> converting function globalReturnsTrue ( 0.18s )
+ -> converting function globalReturnsFalse ( 0.18s )
+ -> converting function globalReturnsTrueOrFalse ( 0.18s )
+ -> converting function good1 ( 0.18s )
+ -> converting function good2 ( 0.18s )
+ -> converting function good3 ( 0.18s )
+ -> converting function good4 ( 0.18s )
+ -> converting function good5 ( 0.18s )
+ -> converting function good6 ( 0.18s )
+ -> converting function good7 ( 0.18s )
+ -> converting function good8 ( 0.18s )
+ -> converting function good9 ( 0.18s )
+ -> converting function bad1 ( 0.18s )
+ -> converting function bad2 ( 0.18s )
+ -> converting function bad3 ( 0.18s )
+ -> converting function bad4 ( 0.18s )
+ -> converting function bad5 ( 0.18s )
+ -> converting function bad6 ( 0.18s )
+ -> converting function bad7 ( 0.18s )
+ -> converting function bad8 ( 0.18s )
+ -> converting function bad9 ( 0.18s )
+ -> converting function CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54_bad ( 0.18s )
+ -> converting function goodG2B ( 0.18s )
+ -> converting function CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54_good ( 0.18s )
+ -> converting function main ( 0.18s )
+ -> converting function CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54b_badSink ( 0.18s )
+ -> converting function CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54b_goodG2BSink ( 0.18s )
+ -> converting function CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54c_badSink ( 0.18s )
+ -> converting function CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54c_goodG2BSink ( 0.18s )
+ -> converting function CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_badSink ( 0.18s )
+ -> converting function CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_goodG2BSink ( 0.18s )
+ -> converting function CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink ( 0.18s )
+ -> converting function CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink ( 0.18s )
+ -> converting function _fini ( 0.18s )
+Running phase: removing functions from standard libraries ( 0.18s )
+Running phase: removing code that is not reachable in a CFG ( 0.18s )
+Running phase: signed/unsigned types fixing ( 0.18s )
+Running phase: converting LLVM intrinsic functions to standard functions ( 0.18s )
+Running phase: obtaining debug information ( 0.18s )
+Running phase: alias analysis [simple] ( 0.18s )
+Running phase: optimizations ( 0.18s )
+ -> running GotoStmtOptimizer ( 0.18s )
+ -> running RemoveUselessCastsOptimizer ( 0.18s )
+ -> running UnusedGlobalVarOptimizer ( 0.18s )
+ -> running DeadLocalAssignOptimizer ( 0.18s )
+ -> running SimpleCopyPropagationOptimizer ( 0.18s )
+ -> running CopyPropagationOptimizer ( 0.18s )
+ -> running SimplifyArithmExprOptimizer ( 0.19s )
+ -> running IfStructureOptimizer ( 0.19s )
+ -> running LoopLastContinueOptimizer ( 0.19s )
+ -> running PreWhileTrueLoopConvOptimizer ( 0.19s )
+ -> running WhileTrueToForLoopOptimizer ( 0.19s )
+ -> running WhileTrueToWhileCondOptimizer ( 0.19s )
+ -> running IfBeforeLoopOptimizer ( 0.19s )
+ -> running LLVMIntrinsicsOptimizer ( 0.19s )
+ -> running VoidReturnOptimizer ( 0.19s )
+ -> running BreakContinueReturnOptimizer ( 0.19s )
+ -> running BitShiftOptimizer ( 0.19s )
+ -> running DerefAddressOptimizer ( 0.19s )
+ -> running EmptyArrayToStringOptimizer ( 0.19s )
+ -> running BitOpToLogOpOptimizer ( 0.19s )
+ -> running SimplifyArithmExprOptimizer ( 0.19s )
+ -> running UnusedGlobalVarOptimizer ( 0.19s )
+ -> running DeadLocalAssignOptimizer ( 0.19s )
+ -> running SimpleCopyPropagationOptimizer ( 0.19s )
+ -> running CopyPropagationOptimizer ( 0.19s )
+ -> running SelfAssignOptimizer ( 0.19s )
+ -> running VarDefForLoopOptimizer ( 0.19s )
+ -> running VarDefStmtOptimizer ( 0.19s )
+ -> running EmptyStmtOptimizer ( 0.19s )
+ -> running GotoStmtOptimizer ( 0.19s )
+ -> running SimplifyArithmExprOptimizer ( 0.19s )
+ -> running DeadCodeOptimizer ( 0.19s )
+ -> running DerefToArrayIndexOptimizer ( 0.19s )
+ -> running IfToSwitchOptimizer ( 0.19s )
+ -> running CCastOptimizer ( 0.19s )
+ -> running CArrayArgOptimizer ( 0.19s )
+Running phase: variable renaming [readable] ( 0.19s )
+Running phase: converting constants to symbolic names ( 0.20s )
+Running phase: module validation ( 0.20s )
+ -> running BreakOutsideLoopValidator ( 0.20s )
+ -> running NoGlobalVarDefValidator ( 0.20s )
+ -> running ReturnValidator ( 0.20s )
+Running phase: emission of the target code [c] ( 0.20s )
+Running phase: finalization ( 0.20s )
+Running phase: cleanup ( 0.20s )
+
+[*] Stage 1.1: CPG Generation (LLVM2CPG)
+[2026-11-18 17:55:43.486] [llvm2cpg] [info] More details: /tmp/llvm2cpg-034bcf.log
+[2026-11-18 17:55:43.486] [llvm2cpg] [info] Loading /input/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a.bc
+[2026-11-18 17:55:43.488] [llvm2cpg] [warning] There is no debug information. Recompile your code with '-g'.
+[2026-11-18 17:55:43.491] [llvm2cpg] [info] Start type deduplication
+[2026-11-18 17:55:43.491] [llvm2cpg] [info] Finish type deduplication
+[2026-11-18 17:55:43.491] [llvm2cpg] [info] Emitting CPG 1/1
+[2026-11-18 17:55:43.493] [llvm2cpg] [info] Serializing CPG
+[2026-11-18 17:55:43.494] [llvm2cpg] [info] Saving CPG on disk
+[2026-11-18 17:55:43.499] [llvm2cpg] [info] CPG is successfully saved on disk: /output/cpg_CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a_llvm2cpg.bin.zip
+[2026-11-18 17:55:43.500] [llvm2cpg] [info] Shutting down
+
+[*] Stage 1.9: Assembly Extraction (objdump)
+[*] Rich symbol map created: 71 functions with assembly.
+
+[+] Phase 1 complete. Artifacts in: /home/marcos/Projects/Neuro-Symbolic-Verification/Results/NIST_results/ID_116/CWE-121/CWE-121/s01/63024-v1.0.0/data/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a/intermediate/phase1
+
+[#] Phase 2: Static Analysis over Phase 1 results
+
+
+[*] Stage 2.1: Running Joern queries on LLVM-based CPG
+Joern Engine | Query: cwe_119_120_121_125_126_787_buffer_overflow_taint | Target: CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a
+Total sink sites: 3
+Target Binary   : CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a
+Applied Query   : cwe_119_120_121_125_126_787_buffer_overflow_taint
+Joern Engine | Query: cwe_119_120_121_125_126_787_buffer_overflow_taint_fast_checker | Target: CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a
+Total sink sites: 3
+Target Binary   : CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a
+Applied Query   : cwe_119_120_121_125_126_787_buffer_overflow_taint_fast_checker
+
+[+] Phase 2 complete. Findings in: /home/marcos/Projects/Neuro-Symbolic-Verification/Results/NIST_results/ID_116/CWE-121/CWE-121/s01/63024-v1.0.0/data/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a/intermediate/phase2
+
+[#] Phase 3: Merging and Improving Results
+
+[*] Stage 3.1.1: Healing Symbols for CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a
+[*] Stage 3.1.2: Injecting IR Context from CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a.ll
+
+[+] Phase 3 complete. Merged data in: /home/marcos/Projects/Neuro-Symbolic-Verification/Results/NIST_results/ID_116/CWE-121/CWE-121/s01/63024-v1.0.0/data/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a/intermediate/phase3
+
+[#] Phase 4: Testing and Verification Execution
+
+
+[*] Stage 4.1: Testing over LLVM2CPG blueprints
+ [*] Binary loaded.
+ [*] Loader base : 0x400000
+ [*] Project loader PLT object: {'__cxa_finalize': 4198640, 'strcpy': 4198656, 'puts': 4198672, 'iswxdigit': 4198688, '__stack_chk_fail': 4198704, 'printf': 4198720, 'srand': 4198736, '__isoc99_swscanf': 4198752, 'time': 4198768, 'wprintf': 4198784, '__isoc99_sscanf': 4198800, 'rand': 4198816, '__ctype_b_loc': 4198832}
+ [*] Entry point : 0x4011c0
+  [cfg] Running CFGFast for function boundary analysis...
+[33mWARNING[0m  | 2026-11-18 18:56:01,064 | [33mangr.analyses.cfg.cfg_fast[0m | [33mYou cannot enable "force_smart_scan" and "force_complete_scan" at the same time. I am disabling "force_complete_scan".[0m
+  [cfg] CFGFast complete — 117 functions loaded
+  [cfg] CFGEmulated skipped (RUN_CFG_EMULATED=false)
+  [hooks] Not in PLT (skipped): ['read', 'recv', 'recvfrom', 'fread', 'fgets', 'gets', 'scanf', 'fscanf', 'sscanf', 'ntohl', 'ntohs']
+  [hooks] __stack_chk_fail hooked as no-op @ 0x401130
+[*] Executing verification for query: (cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json) with 2 findings...
+
+[EXECUTOR] Binary: CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a | CPG: llvm2cpg | argc_min: None
+[EXECUTOR] Joern Static Analysis Time: 0 ms
+[EXECUTOR] Total findings to verify: 2
+
+[EXECUTOR] ---- Finding 0 ----
+  sink_type    : strcpy (group=A, ordinal=1)
+  in_function  : CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink
+  fn_addr      : 0x1caf
+  ir_sink_addr : 0x1cf1
+  args count   : 2
+    arg[1] role=dst tainted=False chains=1
+      chain: ['CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54_bad', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54b_badSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54c_badSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_badSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink']
+    arg[2] role=src tainted=False chains=1
+      chain: ['CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink']
+
+[FWD] ── CHAIN 1/1 ──────────────────────────
+
+[FWD] PHASE 0: BUILDING FORWARD CONTEXT (chain_index=0)
+  sink          : strcpy (group=A, ordinal=1)
+  in_function   : CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink @ 0x1caf
+  ir_sink_addr  : 0x1cf1
+  argc_min      : None
+  [!] No tainted src args — falling back to first src arg
+  call chain    : ['CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink']
+  entry fn      : CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink
+  [argv-map] Could not determine argv index — defaulting to argv[1]
+  payload argv  : argv[1]
+  argc_concrete : 2
+[!] Warning: Address mismatch for 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink': symbol=0x401caf blueprint=0x407343
+[!] Warning: Address mismatch for 'strcpy': symbol=0x500008 blueprint=0x407409
+     [forensic] Sink Aliases for 'strcpy': ['0x500008', '0x401100']
+     [forensic] Function strcpy found in KB: 0x401caf-0x401d19 (Size: 106)
+       [+] Match! 0x401cf1 targets alias 0x401100
+     [forensic] Success: Selected call #1 at 0x401cf1 (Out of 1 options)
+  [alias] 'strcpy' → PLT match 'strcpy' @ 0x401100
+  sink PLT addr  : 0x401100
+  entry fn 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink' is sole chain element — stripped for fallback
+[!] Warning: Address mismatch for 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink': symbol=0x401caf blueprint=0x407343
+  entry_fn_addr  : 0x401caf
+
+  waypoints:
+  sink call site : 0x401cf1
+
+[FWD] PHASE 1: BUILDING ENTRY STATE
+  non-argv binary — no symbolic argv slots created
+  external_entry   : None
+  entry_state addr : 0x4011c0
+  argv slots       : 1
+
+[FWD] PHASE 2: FORWARD EXPLORATION
+  waypoints      : []
+  sink call site : 0x401cf1
+  sink PLT       : 0x401100
+  max_steps      : 5000
+  starting exploration...
+
+  [pre-explore] active=1
+  [SINK] At PLT 0x401100 but entry fn 0x401caf not in history — skipping
+  [SINK] HIT at PLT 0x401100 with entry fn 0x401caf confirmed in history
+  [STEP] active=0 dead=0
+  unconstrained : 0
+
+  found     : 1
+  active    : 0
+  deadended : 0
+
+[FWD] PHASE 3: RESULT EXTRACTION
+  [probe] dst_ptr=0x7fffffffffefed0 rbp=0x7fffffffffefe40 buf_size=-152
+  [witness] no OFFICIAL_INPUT_SOURCES — extracting call-site registers
+  strcpy_call — buf=0x7fffffffffefed0
+  [flow] Analyzing sink argument flow for 'strcpy'
+    [dst] rdi | joern_meta={'joern_is_tainted': False, 'external_entry': None, 'dst_kind': 'stack', 'is_inter_proc': True, 'call_chains': [['CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54_bad', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54b_badSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54c_badSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_badSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink']]}
+  [warn] no OFFICIAL_INPUT_SOURCES found for non-argv binary — source_fns unknown
+    [src] rsi | tainted=False source_fns=None chains=[['CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink']]
+  [warn] no OFFICIAL_INPUT_SOURCES found for non-argv binary — source_fns unknown
+
+[FWD] COMPLETE — verdict: REACHABLE
+
+[FWD] PHASE B: OVERFLOW EXPLORATION
+  [phase-b] sink        : strcpy
+  [phase-b] dst_ptr     : 0x7fffffffffefed0
+  [phase-b] rbp         : 0x7fffffffffefe40
+  [phase-b] dst_region  : stack
+  [DEBUG] source_is_sink=False sink=strcpy
+  [phase-b] unbounded sink — attempting concrete strlen path
+
+  [replay] ── CONCRETE PATH REPLAY ──────────────────────────
+  [alias] 'strcpy' → PLT match 'strcpy' @ 0x401100
+  [replay] sink=strcpy plt=0x401100
+  [fresh-state] rsp=0x7fffffffffeff58 constraints=1 SYMBOL_FILL=absent tracker=injected
+  [replay-anchor] selected: 0x401caf
+[33mWARNING[0m  | 2026-11-18 18:56:01,624 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefed8 with 8 unconstrained bytes referenced from 0x401a9a (goodG2B+0x86 in CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a (0x1a9a))[0m
+[33mWARNING[0m  | 2026-11-18 18:56:01,632 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefeb8 with 8 unconstrained bytes referenced from 0x401b1c (goodG2B+0x108 in CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a (0x1b1c))[0m
+[33mWARNING[0m  | 2026-11-18 18:56:01,652 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefe40 with 8 unconstrained bytes referenced from 0x500008 (strcpy+0x0 in extern-address space (0x8))[0m
+[33mWARNING[0m  | 2026-11-18 18:56:01,652 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefe60 with 8 unconstrained bytes referenced from 0x500008 (strcpy+0x0 in extern-address space (0x8))[0m
+[33mWARNING[0m  | 2026-11-18 18:56:01,652 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefe80 with 8 unconstrained bytes referenced from 0x500008 (strcpy+0x0 in extern-address space (0x8))[0m
+[33mWARNING[0m  | 2026-11-18 18:56:01,664 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefeab with 13 unconstrained bytes referenced from 0x500010 (puts+0x0 in extern-address space (0x10))[0m
+[33mWARNING[0m  | 2026-11-18 18:56:01,665 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefec0 with 24 unconstrained bytes referenced from 0x500010 (puts+0x0 in extern-address space (0x10))[0m
+  [replay] found=1 active=0 dead=0
+  [replay] rdi=0x7fffffffffefed0 rsi=0x7fffffffffefe2d rdx=576460752303357485 rbp=0x7fffffffffefe40 rdi_matches=True ledger=98
+  [op-len] operation_len=11 source=strlen_replay capped=False null_isolated=False
+  [suite-s4] matched: 0x7fffffffffefef0 -> 0x7fffffffffefed0 alloc_ip=0x40192c
+  [sub_rsp_imm_vs_reg] IP=0x40192c insn='sub rsp, rdx'
+  [rdi_rsp_derivation] found rdi write: 'mov rdi, rax' @ 0x401cee
+  [rdi_rsp_derivation] ledger_fallback: r_rdi=0x7fffffffffefed0 buf_size=32 src_op='rax'
+[frame-slot-adjacency] target_offset=-0x90
+[frame-slot-adjacency] testing rbp_offset=0x13 vs target=-0x90
+[frame-slot-adjacency] testing rbp_offset=0x13 vs target=-0x90
+[frame-slot-adjacency] fired=False reason=no_lea_matches_target_offset
+  [frame_prologue_sub] disassembling prologue at 0x401caf
+[33mWARNING[0m  | 2026-11-18 18:56:01,759 | [32mangr.factory[0m   | [32mKeyword argument "max_size" has been deprecated for block(). Please use "size" instead.[0m
+  [frame_prologue_sub] found 'sub rsp, 0x30' @ 0x401cb7 -> frame_size=48
+  [xcheck] rdi_rsp_derivation: fired=True via_ledger_fallback=True
+  [xcheck] sub_rsp_imm_vs_reg: fired=True classification=alloca
+  [frame_prologue_sub] demoted: alloca interval
+  [padding_threshold] rdi=0x7fffffffffefed0 new_rsp=0x7fffffffffefed0 padding=0 threshold=16
+  [padding_threshold] padding=0 <= threshold=16 -> alloca buf_size=32
+  [padding_threshold] demoted: rdi > rbp — buffer in caller frame
+  [canary_check] rdi=0x7fffffffffefed0 rsi=0x7fffffffffefe2d rdx=576460752303357485
+  [canary_check] dst first 16 bytes BEFORE: 0x0
+  [canary_check] expected_write_end=0x7fffffffffefedb canary_addr=0x7fffffffffefe38 canary_reachable=True
+  [canary_check] canary_addr=0x7fffffffffefe38 canary_before=0x5f43414e41525900
+  [canary_check] return_addr=0x401cf6
+  [canary_check] post-explore found=1 active=0 dead=0
+  [canary_check] rsp_after=0x7fffffffffefe10 rbp_after=0x7fffffffffefe40
+[caller-frame-scan] ── START ──
+[caller-frame-scan] r_rdi=0x7fffffffffefed0 r_rbp=0x7fffffffffefe40 op_len=11
+[caller-recovery] in_function=CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink
+[caller-recovery] chain_length=42
+[caller-recovery] chain=['_start', '__libc_start_main', 'main', 'time', 'main', 'srand', 'main', 'printLine', 'puts', 'printLine', 'main', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54_good', 'goodG2B', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54b_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54c_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink', 'strcpy', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink', 'printLine', 'puts', 'printLine', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54c_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54b_goodG2BSink', 'goodG2B', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54_good', 'main', 'printLine', 'puts', 'printLine', 'main', 'printLine', 'puts', 'printLine', 'main', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54_bad', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54b_badSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54c_badSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_badSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink']
+[callees-scan] call @ 0x401cf1 target=0x401100
+[callees-scan] plt match 0x401100 -> strcpy
+[callees-scan] fn=0x401caf callees={'strcpy'}
+[caller-recovery] callees_of_sink={'strcpy'}
+[caller-recovery] raw_candidate_indices=[41]
+[caller-recovery] genuine_indices=[41]
+[caller-recovery] reentry_indices=[]
+[caller-recovery] selected idx=41 caller=CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_badSink
+[caller-frame-scan] caller=CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_badSink addr=0x401c71
+[caller-frame-scan] total leas in caller: 0 -> []
+[caller-frame-scan] fired=False reason=no_leas_in_caller
+  [canary_check] consistent: canary=OVERFLOW_UNDETECTED others=OVERFLOW_NOT_TRIGGERED
+  [diagnostics] spread=None interval_width=32 canary_distance=-163
+
+[FWD] PHASE B: OVERFLOW RESULT EXTRACTION
+
+  approach                       fired    classification   buf_size     margin   verdict
+  -------------------------------------------------------------------------------------
+  sub_rsp_imm_vs_reg             True     alloca           -            -        -
+  rdi_rsp_derivation             True     alloca           32           -21      OVERFLOW_NOT_TRIGGERED
+  lea_rdi_encoding               False    -                -            -        -
+  frame_slot_adjacency           False    -                -            -        -
+  frame_slot_adjacency_src       False    -                -            -        -
+  retaddr_frame_boundary         False    -                -            -        -
+  frame_prologue_sub             False    -                -            -        -
+  padding_threshold              False    -                -            -        -
+  canary_check                   True     -                -            -        OVERFLOW_UNDETECTED  [canary_reachable=True consistent=True]
+  caller_frame_scan              False    -                -            -        -
+  -------------------------------------------------------------------------------------
+  operation_len=11 via strlen_replay capped=False null_isolated=False
+  diagnostics: spread=None interval_width=32 canary_distance=-163
+  registers: rdi=0x7fffffffffefed0 rsi=0x7fffffffffefe2d rdx=576460752303357485 rbp=0x7fffffffffefe40
+  [witness] no OFFICIAL_INPUT_SOURCES — extracting call-site registers
+  strcpy_call — buf=0x7fffffffffefed0
+[PHASE_B] rdi_rsp_derivation: verdict=OVERFLOW_NOT_TRIGGERED buf_size=32
+[PHASE_B] canary_check: verdict=OVERFLOW_UNDETECTED
+
+  [RESULT] Finding 0 chain 1 verdict: REACHABLE | chain: ['CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_badSink']
+  [+] REACHABLE (source-is-sink) — call site reached:
+      fn   : strcpy
+      buf  : 0x7fffffffffefed0
+      note : 'strcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffefed0.
+  [PHASE_B] operation_len=11 via strlen_replay
+  [PHASE_B] rdi_rsp_derivation             verdict=OVERFLOW_NOT_TRIGGERED buf_size=32
+  [PHASE_B] canary_check                   verdict=OVERFLOW_UNDETECTED
+  [TIME] Symbolic execution for Finding 0 took 0.569s
+
+[EXECUTOR] ---- Finding 1 ----
+  sink_type    : strcpy (group=A, ordinal=1)
+  in_function  : CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink
+  fn_addr      : 0x1d19
+  ir_sink_addr : 0x1d5b
+  args count   : 2
+    arg[1] role=dst tainted=False chains=1
+      chain: ['goodG2B', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54b_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54c_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink']
+    arg[2] role=src tainted=False chains=1
+      chain: ['CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink']
+
+[FWD] ── CHAIN 1/1 ──────────────────────────
+
+[FWD] PHASE 0: BUILDING FORWARD CONTEXT (chain_index=0)
+  sink          : strcpy (group=A, ordinal=1)
+  in_function   : CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink @ 0x1d19
+  ir_sink_addr  : 0x1d5b
+  argc_min      : None
+  [!] No tainted src args — falling back to first src arg
+  call chain    : ['CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink']
+  entry fn      : CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink
+  [argv-map] Could not determine argv index — defaulting to argv[1]
+  payload argv  : argv[1]
+  argc_concrete : 2
+[!] Warning: Address mismatch for 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink': symbol=0x401d19 blueprint=0x407449
+[!] Warning: Address mismatch for 'strcpy': symbol=0x500008 blueprint=0x407515
+     [forensic] Sink Aliases for 'strcpy': ['0x500008', '0x401100']
+     [forensic] Function strcpy found in KB: 0x401d19-0x401d83 (Size: 106)
+       [+] Match! 0x401d5b targets alias 0x401100
+     [forensic] Success: Selected call #1 at 0x401d5b (Out of 1 options)
+  [alias] 'strcpy' → PLT match 'strcpy' @ 0x401100
+  sink PLT addr  : 0x401100
+  entry fn 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink' is sole chain element — stripped for fallback
+[!] Warning: Address mismatch for 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink': symbol=0x401d19 blueprint=0x407449
+  entry_fn_addr  : 0x401d19
+
+  waypoints:
+  sink call site : 0x401d5b
+
+[FWD] PHASE 1: BUILDING ENTRY STATE
+  non-argv binary — no symbolic argv slots created
+  external_entry   : None
+  entry_state addr : 0x4011c0
+  argv slots       : 1
+
+[FWD] PHASE 2: FORWARD EXPLORATION
+  waypoints      : []
+  sink call site : 0x401d5b
+  sink PLT       : 0x401100
+  max_steps      : 5000
+  starting exploration...
+
+  [pre-explore] active=1
+  [SINK] HIT at PLT 0x401100 with entry fn 0x401d19 confirmed in history
+  [STEP] active=0 dead=0
+  unconstrained : 0
+
+  found     : 1
+  active    : 0
+  deadended : 0
+
+[FWD] PHASE 3: RESULT EXTRACTION
+  [probe] dst_ptr=0x7fffffffffefea0 rbp=0x7fffffffffefe30 buf_size=-120
+  [witness] no OFFICIAL_INPUT_SOURCES — extracting call-site registers
+  strcpy_call — buf=0x7fffffffffefea0
+  [flow] Analyzing sink argument flow for 'strcpy'
+    [dst] rdi | joern_meta={'joern_is_tainted': False, 'external_entry': None, 'dst_kind': 'stack', 'is_inter_proc': True, 'call_chains': [['goodG2B', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54b_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54c_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink']]}
+  [warn] no OFFICIAL_INPUT_SOURCES found for non-argv binary — source_fns unknown
+    [src] rsi | tainted=False source_fns=None chains=[['CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink']]
+  [warn] no OFFICIAL_INPUT_SOURCES found for non-argv binary — source_fns unknown
+
+[FWD] COMPLETE — verdict: REACHABLE
+
+[FWD] PHASE B: OVERFLOW EXPLORATION
+  [phase-b] sink        : strcpy
+  [phase-b] dst_ptr     : 0x7fffffffffefea0
+  [phase-b] rbp         : 0x7fffffffffefe30
+  [phase-b] dst_region  : stack
+  [DEBUG] source_is_sink=False sink=strcpy
+  [phase-b] unbounded sink — attempting concrete strlen path
+
+  [replay] ── CONCRETE PATH REPLAY ──────────────────────────
+  [alias] 'strcpy' → PLT match 'strcpy' @ 0x401100
+  [replay] sink=strcpy plt=0x401100
+  [fresh-state] rsp=0x7fffffffffeff58 constraints=1 SYMBOL_FILL=absent tracker=injected
+  [replay-anchor] selected: 0x401d19
+[33mWARNING[0m  | 2026-11-18 18:56:02,009 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefed8 with 8 unconstrained bytes referenced from 0x401a9a (goodG2B+0x86 in CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a (0x1a9a))[0m
+[33mWARNING[0m  | 2026-11-18 18:56:02,017 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefeb8 with 8 unconstrained bytes referenced from 0x401b1c (goodG2B+0x108 in CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a (0x1b1c))[0m
+  [replay] found=1 active=0 dead=0
+  [replay] rdi=0x7fffffffffefea0 rsi=0x7fffffffffefe1d rdx=576460752303357469 rbp=0x7fffffffffefe30 rdi_matches=True ledger=38
+  [op-len] operation_len=11 source=strlen_replay capped=False null_isolated=False
+  [suite-s4] matched: 0x7fffffffffefec0 -> 0x7fffffffffefea0 alloc_ip=0x401aff
+  [sub_rsp_imm_vs_reg] IP=0x401aff insn='sub rsp, rdx'
+  [rdi_rsp_derivation] found rdi write: 'mov rdi, rax' @ 0x401d58
+  [rdi_rsp_derivation] ledger_fallback: r_rdi=0x7fffffffffefea0 buf_size=32 src_op='rax'
+[frame-slot-adjacency] target_offset=-0x70
+[frame-slot-adjacency] testing rbp_offset=0x13 vs target=-0x70
+[frame-slot-adjacency] fired=False reason=no_lea_matches_target_offset
+  [frame_prologue_sub] disassembling prologue at 0x401d19
+[33mWARNING[0m  | 2026-11-18 18:56:02,037 | [32mangr.factory[0m   | [32mKeyword argument "max_size" has been deprecated for block(). Please use "size" instead.[0m
+  [frame_prologue_sub] found 'sub rsp, 0x30' @ 0x401d21 -> frame_size=48
+  [xcheck] rdi_rsp_derivation: fired=True via_ledger_fallback=True
+  [xcheck] sub_rsp_imm_vs_reg: fired=True classification=alloca
+  [frame_prologue_sub] demoted: alloca interval
+  [padding_threshold] rdi=0x7fffffffffefea0 new_rsp=0x7fffffffffefea0 padding=0 threshold=16
+  [padding_threshold] padding=0 <= threshold=16 -> alloca buf_size=32
+  [padding_threshold] demoted: rdi > rbp — buffer in caller frame
+  [canary_check] rdi=0x7fffffffffefea0 rsi=0x7fffffffffefe1d rdx=576460752303357469
+[33mWARNING[0m  | 2026-11-18 18:56:02,038 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefea1 with 15 unconstrained bytes referenced from 0x401100 (PLT.strcpy+0x0 in CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a (0x1100))[0m
+  [canary_check] dst first 16 bytes BEFORE: 0x0
+  [canary_check] expected_write_end=0x7fffffffffefeab canary_addr=0x7fffffffffefe28 canary_reachable=True
+  [canary_check] canary_addr=0x7fffffffffefe28 canary_before=0x5f43414e41525900
+  [canary_check] return_addr=0x401d60
+[33mWARNING[0m  | 2026-11-18 18:56:02,079 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefe40 with 8 unconstrained bytes referenced from 0x500008 (strcpy+0x0 in extern-address space (0x8))[0m
+[33mWARNING[0m  | 2026-11-18 18:56:02,080 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefe60 with 8 unconstrained bytes referenced from 0x500008 (strcpy+0x0 in extern-address space (0x8))[0m
+[33mWARNING[0m  | 2026-11-18 18:56:02,080 | [31mangr.storage.memory_mixins.default_filler_mixin[0m | [31mFilling memory at 0x7fffffffffefe80 with 8 unconstrained bytes referenced from 0x500008 (strcpy+0x0 in extern-address space (0x8))[0m
+  [canary_check] post-explore found=1 active=0 dead=0
+  [canary_check] rsp_after=0x7fffffffffefe00 rbp_after=0x7fffffffffefe30
+[caller-frame-scan] ── START ──
+[caller-frame-scan] r_rdi=0x7fffffffffefea0 r_rbp=0x7fffffffffefe30 op_len=11
+[caller-recovery] in_function=CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink
+[caller-recovery] chain_length=17
+[caller-recovery] chain=['_start', '__libc_start_main', 'main', 'time', 'main', 'srand', 'main', 'printLine', 'puts', 'printLine', 'main', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54_good', 'goodG2B', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54b_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54c_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_goodG2BSink', 'CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink']
+[callees-scan] call @ 0x401d5b target=0x401100
+[callees-scan] plt match 0x401100 -> strcpy
+[callees-scan] fn=0x401d19 callees={'strcpy'}
+[caller-recovery] callees_of_sink={'strcpy'}
+[caller-recovery] raw_candidate_indices=[16]
+[caller-recovery] genuine_indices=[16]
+[caller-recovery] reentry_indices=[]
+[caller-recovery] selected idx=16 caller=CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_goodG2BSink
+[caller-frame-scan] caller=CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54d_goodG2BSink addr=0x401c90
+[caller-frame-scan] total leas in caller: 0 -> []
+[caller-frame-scan] fired=False reason=no_leas_in_caller
+  [canary_check] consistent: canary=OVERFLOW_UNDETECTED others=OVERFLOW_NOT_TRIGGERED
+  [diagnostics] spread=None interval_width=32 canary_distance=-131
+
+[FWD] PHASE B: OVERFLOW RESULT EXTRACTION
+
+  approach                       fired    classification   buf_size     margin   verdict
+  -------------------------------------------------------------------------------------
+  sub_rsp_imm_vs_reg             True     alloca           -            -        -
+  rdi_rsp_derivation             True     alloca           32           -21      OVERFLOW_NOT_TRIGGERED
+  lea_rdi_encoding               False    -                -            -        -
+  frame_slot_adjacency           False    -                -            -        -
+  frame_slot_adjacency_src       False    -                -            -        -
+  retaddr_frame_boundary         False    -                -            -        -
+  frame_prologue_sub             False    -                -            -        -
+  padding_threshold              False    -                -            -        -
+  canary_check                   True     -                -            -        OVERFLOW_UNDETECTED  [canary_reachable=True consistent=True]
+  caller_frame_scan              False    -                -            -        -
+  -------------------------------------------------------------------------------------
+  operation_len=11 via strlen_replay capped=False null_isolated=False
+  diagnostics: spread=None interval_width=32 canary_distance=-131
+  registers: rdi=0x7fffffffffefea0 rsi=0x7fffffffffefe1d rdx=576460752303357469 rbp=0x7fffffffffefe30
+  [witness] no OFFICIAL_INPUT_SOURCES — extracting call-site registers
+  strcpy_call — buf=0x7fffffffffefea0
+[PHASE_B] rdi_rsp_derivation: verdict=OVERFLOW_NOT_TRIGGERED buf_size=32
+[PHASE_B] canary_check: verdict=OVERFLOW_UNDETECTED
+
+  [RESULT] Finding 1 chain 1 verdict: REACHABLE | chain: ['CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54e_goodG2BSink']
+  [+] REACHABLE (source-is-sink) — call site reached:
+      fn   : strcpy
+      buf  : 0x7fffffffffefea0
+      note : 'strcpy' is both the input source and the target sink. Witness is the call-site register state at the moment of the call. Verify buffer capacity at buf=0x7fffffffffefea0.
+  [PHASE_B] operation_len=11 via strlen_replay
+  [PHASE_B] rdi_rsp_derivation             verdict=OVERFLOW_NOT_TRIGGERED buf_size=32
+  [PHASE_B] canary_check                   verdict=OVERFLOW_UNDETECTED
+  [TIME] Symbolic execution for Finding 1 took 0.2774s
+Results for cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json saved to: verification_results_cwe_119_120_121_125_126_787_buffer_overflow_taint.enriched.json
+
+[*] Stage 4.2: Reporting 1 presence-only checker result(s) (no angr verification)
+    [-] cwe_119_120_121_125_126_787_buffer_overflow_taint_fast_checker: 2 finding(s), passed through unverified
+
+[+] Phase 4 complete. Final Proofs in: /home/marcos/Projects/Neuro-Symbolic-Verification/Results/NIST_results/ID_116/CWE-121/CWE-121/s01/63024-v1.0.0/data/CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_54a/intermediate/phase4
+[PIPELINE] END → True
+[TIME] 19.28s
+[SAVE] Progress saved

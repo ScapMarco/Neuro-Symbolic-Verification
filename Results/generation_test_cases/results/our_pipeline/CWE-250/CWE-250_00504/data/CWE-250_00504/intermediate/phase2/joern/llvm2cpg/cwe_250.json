@@ -1,0 +1,55 @@
+{
+  "binary": "CWE-250_00504",
+  "query_name": "cwe_250",
+  "cpg_load_ms": 1171,
+  "query_logic_ms": 5,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-250",
+  "checker_description": "Execution with Unnecessary Privileges",
+  "detection_method": "Pure symbol presence check against privilege management APIs (setuid, setgid, chroot, etc.).",
+  "sinks_searched": "setresuid, setegid, chroot, setgid, setuid, setresgid, seteuid",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/250.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setuid",
+      "sink_code": "setuid(uid)",
+      "sink_id": 30064771091,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_10d0",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setuid",
+      "sink_code": "setuid(0)",
+      "sink_id": 30064771137,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_bad",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setuid",
+      "sink_code": "setuid((i32)&0)",
+      "sink_id": 30064771163,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16754.388,
+    "cpg_load_ms": 1171,
+    "query_logic_ms": 5,
+    "docker_jvm_overhead_ms": 15578.388
+  }
+}

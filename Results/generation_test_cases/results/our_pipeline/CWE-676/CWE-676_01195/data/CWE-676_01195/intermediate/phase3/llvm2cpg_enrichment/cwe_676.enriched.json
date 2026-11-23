@@ -1,0 +1,90 @@
+{
+  "binary": "CWE-676_01195",
+  "query_name": "cwe_676",
+  "cpg_load_ms": 1321,
+  "query_logic_ms": 30,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-676",
+  "checker_description": "Use of Potentially Dangerous Function",
+  "detection_method": "name-match enumeration, no taint tracking",
+  "functions_searched": "strcpy, strncpy, stpcpy, stpncpy, wcscpy, wcsncpy, wcpcpy, wcpncpy, strcat, strncat, wcscat, wcsncat, sprintf, vsprintf, snprintf, vsnprintf, swprintf, vswprintf, scanf, sscanf, fscanf, vscanf, vsscanf, vfscanf, wscanf, swscanf, gets, memcpy, memmove, memset, memcmp, alloca, _alloca, wmemcpy, wmemmove, wmemset, wmemcmp, strlen, strtok, strtok_r, wcslen, wcstok, realpath, getwd, gethostbyname, gethostbyaddr, wctomb, wcrtomb, wcstombs, wcsrtombs, wcsnrtombs, __strcpy_chk, __strncpy_chk, __strcat_chk, __strncat_chk, __sprintf_chk, __vsprintf_chk, __snprintf_chk, __vsnprintf_chk, __memcpy_chk, __memmove_chk, __memset_chk, __gets_chk",
+  "sources": [
+    "https://github.com/intel/safestringlib/wiki/SDL-List-of-Banned-Functions",
+    "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)",
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_676/index.html",
+    "https://cwe.mitre.org/data/definitions/676.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771145,
+      "in_function": "function_bad",
+      "callee_name": "__sprintf_chk",
+      "category": "fortified",
+      "note": "Fortified sprintf",
+      "code": "__sprintf_chk((i8*)stack_var_-120, 0, 99, %s, tmp5)",
+      "address": null,
+      "sink_type": "__sprintf_chk",
+      "sink_code": "__sprintf_chk((i8*)stack_var_-120, 0, 99, %s, tmp5)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1207"
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771171,
+      "in_function": "function_good",
+      "callee_name": "__sprintf_chk",
+      "category": "fortified",
+      "note": "Fortified sprintf",
+      "code": "__sprintf_chk((i8*)stack_var_-120, 0, 99, %s, tmp1)",
+      "address": null,
+      "sink_type": "__sprintf_chk",
+      "sink_code": "__sprintf_chk((i8*)stack_var_-120, 0, 99, %s, tmp1)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1228",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1293"
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771165,
+      "in_function": "function_good",
+      "callee_name": "strlen",
+      "category": "inspect",
+      "note": "Assumes null-termination; can over-read if violated",
+      "code": "strlen(tmp1)",
+      "address": null,
+      "sink_type": "strlen",
+      "sink_code": "strlen(tmp1)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1228",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1257"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 17945.852,
+    "cpg_load_ms": 1321,
+    "query_logic_ms": 30,
+    "docker_jvm_overhead_ms": 16594.852
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1060",
+    "strlen@plt": "0x1070",
+    "__stack_chk_fail@plt": "0x1080",
+    "__sprintf_chk@plt": "0x1090",
+    "_start": "0x10a0",
+    "deregister_tm_clones": "0x10d0",
+    "register_tm_clones": "0x1100",
+    "__do_global_dtors_aux": "0x1140",
+    "frame_dummy": "0x1180",
+    "function_bad": "0x1189",
+    "function_good": "0x1228",
+    "main": "0x12b4",
+    "_fini": "0x1300"
+  }
+}

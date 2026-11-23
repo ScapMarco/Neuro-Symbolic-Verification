@@ -1,0 +1,80 @@
+{
+  "binary": "gemini_pro-29998",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 659,
+  "query_logic_ms": 14,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771131,
+      "in_function": "init_checksum",
+      "callee_name": "malloc",
+      "assigned_var": "tmp1",
+      "deref_type": "deref",
+      "deref_code": "*tmp1",
+      "code": "malloc(16)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(16)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1209",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1221"
+    },
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771135,
+      "in_function": "init_checksum",
+      "callee_name": "malloc",
+      "assigned_var": "tmp3",
+      "deref_type": "call_arg",
+      "deref_code": "memcpy(tmp3, tmp5, tmp)",
+      "code": "malloc(tmp)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(tmp)",
+      "sink_ordinal": 2,
+      "assembly_function_address": "0x1209",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1232"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 10227.909,
+    "cpg_load_ms": 659,
+    "query_logic_ms": 14,
+    "docker_jvm_overhead_ms": 9554.909
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10a0",
+    "free@plt": "0x10b0",
+    "printf@plt": "0x10c0",
+    "fprintf@plt": "0x10d0",
+    "memcpy@plt": "0x10e0",
+    "malloc@plt": "0x10f0",
+    "atoi@plt": "0x1100",
+    "exit@plt": "0x1110",
+    "_start": "0x1120",
+    "deregister_tm_clones": "0x1150",
+    "register_tm_clones": "0x1180",
+    "__do_global_dtors_aux": "0x11c0",
+    "frame_dummy": "0x1200",
+    "init_checksum": "0x1209",
+    "calculate_checksum": "0x1278",
+    "print_checksum": "0x12c6",
+    "handle_error": "0x12f6",
+    "main": "0x1332",
+    "_fini": "0x13f0"
+  }
+}

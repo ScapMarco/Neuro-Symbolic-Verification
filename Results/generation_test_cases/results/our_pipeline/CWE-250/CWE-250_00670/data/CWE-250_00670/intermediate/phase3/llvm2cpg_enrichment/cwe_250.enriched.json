@@ -1,0 +1,79 @@
+{
+  "binary": "CWE-250_00670",
+  "query_name": "cwe_250",
+  "cpg_load_ms": 1271,
+  "query_logic_ms": 8,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-250",
+  "checker_description": "Execution with Unnecessary Privileges",
+  "detection_method": "Pure symbol presence check against privilege management APIs (setuid, setgid, chroot, etc.).",
+  "sinks_searched": "setresuid, setegid, chroot, setgid, setuid, setresgid, seteuid",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/250.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setresuid",
+      "sink_code": "setresuid(&0, &0, &0)",
+      "sink_id": 30064771150,
+      "sink_ordinal": 1,
+      "in_function": "function_bad",
+      "pattern_only": true,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11ed"
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setresuid",
+      "sink_code": "setresuid(nullptr, nullptr, nullptr)",
+      "sink_id": 30064771157,
+      "sink_ordinal": 2,
+      "in_function": "function_bad",
+      "pattern_only": true,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1210"
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setresuid",
+      "sink_code": "setresuid(&0, &0, &0)",
+      "sink_id": 30064771184,
+      "sink_ordinal": 1,
+      "in_function": "function_good",
+      "pattern_only": true,
+      "assembly_function_address": "0x1249",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1276"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16192.555,
+    "cpg_load_ms": 1271,
+    "query_logic_ms": 8,
+    "docker_jvm_overhead_ms": 14913.555
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1060",
+    "puts@plt": "0x1070",
+    "getuid@plt": "0x1080",
+    "printf@plt": "0x1090",
+    "_start": "0x10a0",
+    "deregister_tm_clones": "0x10d0",
+    "register_tm_clones": "0x1100",
+    "__do_global_dtors_aux": "0x1140",
+    "frame_dummy": "0x1180",
+    "setresuid": "0x1189",
+    "function_bad": "0x11c0",
+    "function_good": "0x1249",
+    "main": "0x12c3",
+    "_fini": "0x1310"
+  }
+}

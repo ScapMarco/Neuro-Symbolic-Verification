@@ -1,0 +1,67 @@
+{
+  "binary": "CWE-332_02412",
+  "query_name": "cwe_332",
+  "cpg_load_ms": 1260,
+  "query_logic_ms": 13,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-332",
+  "checker_description": "Insufficient Entropy in PRNG (rand() called without a preceding srand())",
+  "detection_method": "per-function call-id-sort scan: a rand() call is flagged if no srand() call at a lower node id precedes it in the same function; no taint tracking, no CFG traversal",
+  "sinks_searched": "rand, srand",
+  "valid_pairs_reference": [
+    [
+      "srand",
+      "rand"
+    ]
+  ],
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_332/index.html",
+    "https://cwe.mitre.org/data/definitions/332.html"
+  ],
+  "findings": [
+    {
+      "finding_type": "rand_without_srand",
+      "in_function": "function_bad",
+      "sink_type": "rand",
+      "sink_code": "rand()",
+      "sink_id": 30064771134,
+      "sink_ordinal": 1,
+      "call_sequence": [
+        "rand"
+      ],
+      "matched_pair": null,
+      "cwe_tags": [
+        "CWE-332"
+      ],
+      "note": "rand() called with no preceding srand() call in this function; PRNG uses a fixed default seed, producing a predictable/repeatable sequence across runs",
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11e0"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 17381.564,
+    "cpg_load_ms": 1260,
+    "query_logic_ms": 13,
+    "docker_jvm_overhead_ms": 16108.564
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1070",
+    "printf@plt": "0x1080",
+    "srand@plt": "0x1090",
+    "time@plt": "0x10a0",
+    "rand@plt": "0x10b0",
+    "_start": "0x10c0",
+    "deregister_tm_clones": "0x10f0",
+    "register_tm_clones": "0x1120",
+    "__do_global_dtors_aux": "0x1160",
+    "frame_dummy": "0x11a0",
+    "sink_function": "0x11a9",
+    "function_bad": "0x11d4",
+    "function_good": "0x11f5",
+    "main": "0x122c",
+    "_fini": "0x1250"
+  }
+}

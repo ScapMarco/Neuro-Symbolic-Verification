@@ -1,0 +1,38 @@
+{
+  "binary": "codellama_13b-7488",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 834,
+  "query_logic_ms": 12,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771187,
+      "in_function": "readEbookContents",
+      "callee_name": "malloc",
+      "assigned_var": "tmp8",
+      "deref_type": "call_arg",
+      "deref_code": "fread(tmp8, 1, tmp6, tmp1)",
+      "code": "malloc(tmp7)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(tmp7)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 10761.865,
+    "cpg_load_ms": 834,
+    "query_logic_ms": 12,
+    "docker_jvm_overhead_ms": 9915.865
+  }
+}

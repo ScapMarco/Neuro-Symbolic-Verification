@@ -1,0 +1,44 @@
+{
+  "binary": "CWE377_Insecure_Temporary_File__char_mktemp_03",
+  "query_name": "cwe_377",
+  "cpg_load_ms": 1301,
+  "query_logic_ms": 12,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-377",
+  "checker_description": "Insecure Temporary File",
+  "detection_method": "Pure symbol presence check against famously insecure libc temporary file APIs (mktemp, tmpnam, tempnam). Detection mechanism is independent of taint-flow or argument analysis.",
+  "sinks_searched": "mktemp, tmpnam, tempnam",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/377.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-377",
+      "finding_type": "insecure_temp_file",
+      "sink_type": "mktemp",
+      "sink_code": "mktemp(template)",
+      "sink_id": 30064771111,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_1230",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-377",
+      "finding_type": "insecure_temp_file",
+      "sink_type": "mktemp",
+      "sink_code": "mktemp((i8*)stack_var_-25)",
+      "sink_id": 30064771528,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "CWE377_Insecure_Temporary_File__char_mktemp_03_bad",
+      "pattern_only": true
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16672.04,
+    "cpg_load_ms": 1301,
+    "query_logic_ms": 12,
+    "docker_jvm_overhead_ms": 15359.04
+  }
+}

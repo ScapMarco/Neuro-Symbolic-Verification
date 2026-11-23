@@ -1,0 +1,593 @@
+{
+  "binary": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54a",
+  "query_name": "cwe_789",
+  "execution_time_ms": 561,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-789",
+  "checker_description": "Memory Allocation with Excessive Size Value",
+  "detection_method": "constant size arguments checked directly against a heap threshold; non-constant size arguments backward-walked for external taint and checked for the absence of a reachable comparison operator",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "heap_threshold": 1000000,
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_789/index.html",
+    "https://cwe.mitre.org/data/definitions/789.html"
+  ],
+  "known_limitations": [
+    "stack allocation (alloca) is out of scope for v1; only heap allocator calls (malloc/xmalloc/calloc/realloc) are checked; cwe_checker's stack_threshold config value has no equivalent here",
+    "heap_threshold is a single fixed value (1000000) reused from cwe_checker's default config for all sinks; not independently tuned per sink",
+    "constant_excessive_size is checked only when the argument resolves directly to a LITERAL node at the call site; a constant value reached through a variable assignment one level removed is not currently walked back to and would fall through to the tainted/unbounded path instead, likely showing no finding since it is neither tainted nor a direct literal",
+    "tainted_unbounded relies on comparisonOperatorNames (<operator>.lessThan, lessEqualsThan, greaterThan, greaterEqualsThan) as the only recognized bounds-check signal; this exact operator name set has not been empirically confirmed against this toolchain's actual output for comparison expressions, unlike the multiplication operator name which was confirmed in CWE-190",
+    "a bounds check anywhere on the backward path is treated as sufficient to suppress taintedUnbounded, regardless of whether that check's branch actually guards the call site (no CFG/dominance analysis); this may under-flag or over-suppress relative to true reachability",
+    "calloc's two size arguments are evaluated independently; no combined-product excessive check is performed when neither factor alone exceeds threshold but their product does",
+    "no argument-value correlation or per-branch precision beyond presence/absence of a comparison operator on the path",
+    "xmalloc presence has not been empirically tested"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-789",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp1)",
+      "sink_id": 30064771608,
+      "in_function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+      "vulnerable": true,
+      "assembly_function_address": "0x1bcf",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1bed",
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 68719477230,
+          "arg_code": "tmp1",
+          "arg_label": "IDENTIFIER",
+          "constant_value": null,
+          "constant_excessive": false,
+          "is_tainted": true,
+          "has_bounds_check": false,
+          "tainted_unbounded": true,
+          "entry_function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54b_badSink",
+          "external_entry": "*stack_var_-24",
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313302,
+                "label": "LITERAL",
+                "code": "0",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771519,
+                "label": "CALL",
+                "code": "*stack_var_-24",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54_bad",
+                "is_external": false
+              },
+              {
+                "id": 30064771526,
+                "label": "CALL",
+                "code": "*stack_var_-24",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54_bad",
+                "is_external": true
+              },
+              {
+                "id": 111669149740,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477199,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 111669149743,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54c_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477208,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54c_badSink",
+                "is_external": false
+              },
+              {
+                "id": 111669149746,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54d_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477217,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54d_badSink",
+                "is_external": false
+              },
+              {
+                "id": 111669149749,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477226,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477228,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+                "is_external": false
+              },
+              {
+                "id": 30064771606,
+                "label": "CALL",
+                "code": "(i32)arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477227,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477230,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313320,
+                "label": "LITERAL",
+                "code": "6",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477226,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477228,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+                "is_external": false
+              },
+              {
+                "id": 30064771606,
+                "label": "CALL",
+                "code": "(i32)arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477227,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477230,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink",
+                "is_external": false
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-789",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp1)",
+      "sink_id": 30064771678,
+      "in_function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodB2GSink",
+      "vulnerable": true,
+      "assembly_function_address": "0x1cb7",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1cdc",
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 68719477286,
+          "arg_code": "tmp1",
+          "arg_label": "IDENTIFIER",
+          "constant_value": null,
+          "constant_excessive": false,
+          "is_tainted": true,
+          "has_bounds_check": false,
+          "tainted_unbounded": true,
+          "entry_function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54b_goodB2GSink",
+          "external_entry": "*stack_var_-24",
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313309,
+                "label": "LITERAL",
+                "code": "0",
+                "function": "goodB2G",
+                "is_external": false
+              },
+              {
+                "id": 30064771543,
+                "label": "CALL",
+                "code": "*stack_var_-24",
+                "function": "goodB2G",
+                "is_external": false
+              },
+              {
+                "id": 30064771550,
+                "label": "CALL",
+                "code": "*stack_var_-24",
+                "function": "goodB2G",
+                "is_external": true
+              },
+              {
+                "id": 111669149742,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54b_goodB2GSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477205,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54b_goodB2GSink",
+                "is_external": false
+              },
+              {
+                "id": 111669149745,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54c_goodB2GSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477214,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54c_goodB2GSink",
+                "is_external": false
+              },
+              {
+                "id": 111669149748,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54d_goodB2GSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477223,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54d_goodB2GSink",
+                "is_external": false
+              },
+              {
+                "id": 111669149751,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodB2GSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477280,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodB2GSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477284,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodB2GSink",
+                "is_external": false
+              },
+              {
+                "id": 30064771676,
+                "label": "CALL",
+                "code": "(i32)arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodB2GSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477283,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodB2GSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477286,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodB2GSink",
+                "is_external": false
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-789",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp1)",
+      "sink_id": 30064771642,
+      "in_function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+      "vulnerable": false,
+      "assembly_function_address": "0x1c43",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1c61",
+      "args": [
+        {
+          "arg_index": 1,
+          "arg_id": 68719477257,
+          "arg_code": "tmp1",
+          "arg_label": "IDENTIFIER",
+          "constant_value": null,
+          "constant_excessive": false,
+          "is_tainted": false,
+          "has_bounds_check": false,
+          "tainted_unbounded": false,
+          "entry_function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54b_goodG2BSink",
+          "external_entry": null,
+          "is_inter_proc": true,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313307,
+                "label": "LITERAL",
+                "code": "20",
+                "function": "goodG2B",
+                "is_external": false
+              },
+              {
+                "id": 111669149741,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54b_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477202,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54b_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 111669149744,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54c_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477211,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54c_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 111669149747,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54d_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477220,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54d_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 111669149750,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477253,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477255,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 30064771640,
+                "label": "CALL",
+                "code": "(i32)arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477254,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477257,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 90194313328,
+                "label": "LITERAL",
+                "code": "6",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477253,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477255,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 30064771640,
+                "label": "CALL",
+                "code": "(i32)arg1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477254,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477257,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink",
+                "is_external": false
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1120",
+    "free@plt": "0x1130",
+    "__isoc99_fscanf@plt": "0x1140",
+    "puts@plt": "0x1150",
+    "iswxdigit@plt": "0x1160",
+    "__stack_chk_fail@plt": "0x1170",
+    "printf@plt": "0x1180",
+    "srand@plt": "0x1190",
+    "__isoc99_swscanf@plt": "0x11a0",
+    "time@plt": "0x11b0",
+    "malloc@plt": "0x11c0",
+    "wprintf@plt": "0x11d0",
+    "__isoc99_sscanf@plt": "0x11e0",
+    "exit@plt": "0x11f0",
+    "rand@plt": "0x1200",
+    "__ctype_b_loc@plt": "0x1210",
+    "_start": "0x1220",
+    "deregister_tm_clones": "0x1250",
+    "register_tm_clones": "0x1280",
+    "__do_global_dtors_aux": "0x12c0",
+    "frame_dummy": "0x1300",
+    "printLine": "0x1309",
+    "printWLine": "0x132f",
+    "printIntLine": "0x1364",
+    "printShortLine": "0x138f",
+    "printFloatLine": "0x13be",
+    "printLongLine": "0x13f9",
+    "printLongLongLine": "0x1427",
+    "printSizeTLine": "0x1455",
+    "printHexCharLine": "0x1483",
+    "printWcharLine": "0x14b1",
+    "printUnsignedLine": "0x150e",
+    "printHexUnsignedCharLine": "0x1539",
+    "printDoubleLine": "0x1567",
+    "printStructLine": "0x1598",
+    "printBytesLine": "0x15ce",
+    "decodeHexChars": "0x1634",
+    "decodeHexWChars": "0x173b",
+    "globalReturnsTrue": "0x181d",
+    "globalReturnsFalse": "0x182c",
+    "globalReturnsTrueOrFalse": "0x183b",
+    "good1": "0x185d",
+    "good2": "0x1868",
+    "good3": "0x1873",
+    "good4": "0x187e",
+    "good5": "0x1889",
+    "good6": "0x1894",
+    "good7": "0x189f",
+    "good8": "0x18aa",
+    "good9": "0x18b5",
+    "bad1": "0x18c0",
+    "bad2": "0x18cb",
+    "bad3": "0x18d6",
+    "bad4": "0x18e1",
+    "bad5": "0x18ec",
+    "bad6": "0x18f7",
+    "bad7": "0x1902",
+    "bad8": "0x190d",
+    "bad9": "0x1918",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54_bad": "0x1923",
+    "goodG2B": "0x198b",
+    "goodB2G": "0x19b6",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54_good": "0x1a1e",
+    "main": "0x1a3d",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54b_badSink": "0x1ab8",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54b_goodG2BSink": "0x1ad7",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54b_goodB2GSink": "0x1af6",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54c_badSink": "0x1b15",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54c_goodG2BSink": "0x1b34",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54c_goodB2GSink": "0x1b53",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54d_badSink": "0x1b72",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54d_goodG2BSink": "0x1b91",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54d_goodB2GSink": "0x1bb0",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_badSink": "0x1bcf",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodG2BSink": "0x1c43",
+    "CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_54e_goodB2GSink": "0x1cb7",
+    "_fini": "0x1d34"
+  }
+}

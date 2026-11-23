@@ -1,0 +1,53 @@
+{
+  "binary": "falcon180b-68249",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 940,
+  "query_logic_ms": 15,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771177,
+      "in_function": "load_virus_database",
+      "callee_name": "strtok",
+      "assigned_var": "tmp13",
+      "deref_type": "call_arg",
+      "deref_code": "strcpy((i8*)stack_var_-2136, tmp13)",
+      "code": "strtok((i8*)stack_var_-1048, ,)",
+      "address": null,
+      "sink_type": "strtok",
+      "sink_code": "strtok((i8*)stack_var_-1048, ,)",
+      "sink_ordinal": 1,
+      "sink_address": null
+    },
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771183,
+      "in_function": "load_virus_database",
+      "callee_name": "strtok",
+      "assigned_var": "tmp15",
+      "deref_type": "call_arg",
+      "deref_code": "strcpy((i8*)stack_var_-2072, tmp15)",
+      "code": "strtok(nullptr, ,)",
+      "address": null,
+      "sink_type": "strtok",
+      "sink_code": "strtok(nullptr, ,)",
+      "sink_ordinal": 2,
+      "sink_address": null
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 12236.834,
+    "cpg_load_ms": 940,
+    "query_logic_ms": 15,
+    "docker_jvm_overhead_ms": 11281.834
+  }
+}

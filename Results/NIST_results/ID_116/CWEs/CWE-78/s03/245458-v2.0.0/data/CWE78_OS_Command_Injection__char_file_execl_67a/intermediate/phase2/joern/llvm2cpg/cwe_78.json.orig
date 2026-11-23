@@ -1,0 +1,144 @@
+{
+  "binary": "CWE78_OS_Command_Injection__char_file_execl_67a",
+  "query_name": "cwe_78",
+  "cpg_load_ms": 2176,
+  "query_logic_ms": 216,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-78",
+  "checker_description": "Improper Neutralization of Special Elements used in an OS Command (OS Command Injection)",
+  "detection_method": "backward taint walk from command-string/argv-array argument(s) to argv/argc or known input sources",
+  "sinks_searched": "system, popen, execl, execlp, execv, execvp",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_78/index.html",
+    "https://cwe.mitre.org/data/definitions/78.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-78",
+      "sink_type": "execl",
+      "sink_ordinal": 1,
+      "sink_code": "execl(/bin/sh, /bin/sh)",
+      "sink_id": 30064771627,
+      "sink_address": null,
+      "sink_method_full_name": "execl",
+      "in_function": "CWE78_OS_Command_Injection__char_file_execl_67b_badSink",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 2,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "CWE78_OS_Command_Injection__char_file_execl_67b_badSink",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313327,
+                "label": "LITERAL",
+                "code": "/bin/sh",
+                "function": "CWE78_OS_Command_Injection__char_file_execl_67b_badSink",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "CWE78_OS_Command_Injection__char_file_execl_67b_badSink"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-78",
+      "sink_type": "execl",
+      "sink_ordinal": 1,
+      "sink_code": "execl(/bin/sh, /bin/sh)",
+      "sink_id": 30064771631,
+      "sink_address": null,
+      "sink_method_full_name": "execl",
+      "in_function": "CWE78_OS_Command_Injection__char_file_execl_67b_goodG2BSink",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 2,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "CWE78_OS_Command_Injection__char_file_execl_67b_goodG2BSink",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 90194313329,
+                "label": "LITERAL",
+                "code": "/bin/sh",
+                "function": "CWE78_OS_Command_Injection__char_file_execl_67b_goodG2BSink",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "CWE78_OS_Command_Injection__char_file_execl_67b_goodG2BSink"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-78",
+      "sink_type": "execl",
+      "sink_ordinal": 1,
+      "sink_code": "execl(path, arg)",
+      "sink_id": 30064771108,
+      "sink_address": null,
+      "sink_method_full_name": "execl",
+      "in_function": "function_1210",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 2,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "function_1210",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149715,
+                "label": "PARAM",
+                "code": "arg",
+                "function": "function_1210",
+                "is_external": false
+              },
+              {
+                "id": 68719476783,
+                "label": "IDENTIFIER",
+                "code": "arg",
+                "function": "function_1210",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_1210"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 27261.608,
+    "cpg_load_ms": 2176,
+    "query_logic_ms": 216,
+    "docker_jvm_overhead_ms": 24869.608
+  }
+}

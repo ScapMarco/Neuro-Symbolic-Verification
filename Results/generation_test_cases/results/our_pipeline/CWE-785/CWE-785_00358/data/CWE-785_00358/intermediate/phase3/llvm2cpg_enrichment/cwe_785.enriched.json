@@ -1,0 +1,67 @@
+{
+  "binary": "CWE-785_00358",
+  "query_name": "cwe_785",
+  "cpg_load_ms": 1393,
+  "query_logic_ms": 8,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-785",
+  "checker_description": "Path Manipulation without Maximum-Sized Buffer",
+  "detection_method": "Pure symbol presence check against famously unsafe path manipulation APIs (realpath, getwd). Detection mechanism is independent of taint-flow or argument analysis.",
+  "sinks_searched": "realpath, getwd",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/785.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-785",
+      "finding_type": "path_manipulation_without_max_buffer",
+      "sink_type": "realpath",
+      "sink_code": "realpath(tmp1, (i8*)stack_var_-2072)",
+      "sink_id": 30064771133,
+      "sink_ordinal": 1,
+      "in_function": "function_bad",
+      "pattern_only": true,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1202"
+    },
+    {
+      "cwe": "CWE-785",
+      "finding_type": "path_manipulation_without_max_buffer",
+      "sink_type": "realpath",
+      "sink_code": "realpath(tmp3, (i8*)tmp)",
+      "sink_id": 30064771161,
+      "sink_ordinal": 1,
+      "in_function": "function_good",
+      "pattern_only": true,
+      "assembly_function_address": "0x124d",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1280"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 17244.352,
+    "cpg_load_ms": 1393,
+    "query_logic_ms": 8,
+    "docker_jvm_overhead_ms": 15843.352
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1080",
+    "free@plt": "0x1090",
+    "__stack_chk_fail@plt": "0x10a0",
+    "printf@plt": "0x10b0",
+    "realpath@plt": "0x10c0",
+    "malloc@plt": "0x10d0",
+    "_start": "0x10e0",
+    "deregister_tm_clones": "0x1110",
+    "register_tm_clones": "0x1140",
+    "__do_global_dtors_aux": "0x1180",
+    "frame_dummy": "0x11c0",
+    "function_bad": "0x11c9",
+    "function_good": "0x124d",
+    "main": "0x12bc",
+    "_fini": "0x130c"
+  }
+}

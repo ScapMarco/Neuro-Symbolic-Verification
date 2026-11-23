@@ -1,0 +1,73 @@
+{
+  "binary": "gpt35-76590",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 929,
+  "query_logic_ms": 15,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771150,
+      "in_function": "load_dictionary",
+      "callee_name": "malloc",
+      "assigned_var": "tmp",
+      "deref_type": "call_arg",
+      "deref_code": "fopen(tmp1, r)",
+      "code": "malloc(256)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(256)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1369",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x137f"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 10612.902,
+    "cpg_load_ms": 929,
+    "query_logic_ms": 15,
+    "docker_jvm_overhead_ms": 9668.902
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1150",
+    "__isoc99_fscanf@plt": "0x1160",
+    "strlen@plt": "0x1170",
+    "__stack_chk_fail@plt": "0x1180",
+    "printf@plt": "0x1190",
+    "pthread_mutex_destroy@plt": "0x11a0",
+    "fgets@plt": "0x11b0",
+    "strcmp@plt": "0x11c0",
+    "tolower@plt": "0x11d0",
+    "pthread_mutex_unlock@plt": "0x11e0",
+    "malloc@plt": "0x11f0",
+    "pthread_create@plt": "0x1200",
+    "fopen@plt": "0x1210",
+    "perror@plt": "0x1220",
+    "exit@plt": "0x1230",
+    "pthread_join@plt": "0x1240",
+    "strdup@plt": "0x1250",
+    "pthread_mutex_init@plt": "0x1260",
+    "pthread_mutex_lock@plt": "0x1270",
+    "_start": "0x1280",
+    "deregister_tm_clones": "0x12b0",
+    "register_tm_clones": "0x12e0",
+    "__do_global_dtors_aux": "0x1320",
+    "frame_dummy": "0x1360",
+    "load_dictionary": "0x1369",
+    "spell_check": "0x1451",
+    "spell_check_file": "0x1550",
+    "main": "0x1642",
+    "_fini": "0x16f4"
+  }
+}

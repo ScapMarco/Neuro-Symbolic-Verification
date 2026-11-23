@@ -1,0 +1,66 @@
+{
+  "binary": "CWE-250_00925",
+  "query_name": "cwe_250",
+  "cpg_load_ms": 1111,
+  "query_logic_ms": 6,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-250",
+  "checker_description": "Execution with Unnecessary Privileges",
+  "detection_method": "Pure symbol presence check against privilege management APIs (setuid, setgid, chroot, etc.).",
+  "sinks_searched": "setresuid, setegid, chroot, setgid, setuid, setresgid, seteuid",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/250.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setresgid",
+      "sink_code": "setresgid(rgid, egid, sgid)",
+      "sink_id": 30064771087,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_10c0",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setresgid",
+      "sink_code": "setresgid(tmp, tmp, tmp)",
+      "sink_id": 30064771136,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_bad",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setresgid",
+      "sink_code": "setresgid(tmp, tmp, tmp)",
+      "sink_id": 30064771168,
+      "sink_ordinal": 1,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    },
+    {
+      "cwe": "CWE-250",
+      "finding_type": "execution_with_unnecessary_privileges",
+      "sink_type": "setresgid",
+      "sink_code": "setresgid((i32)&0, (i32)&0, (i32)&0)",
+      "sink_id": 30064771185,
+      "sink_ordinal": 2,
+      "sink_address": null,
+      "in_function": "function_good",
+      "pattern_only": true
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 16408.545,
+    "cpg_load_ms": 1111,
+    "query_logic_ms": 6,
+    "docker_jvm_overhead_ms": 15291.545
+  }
+}

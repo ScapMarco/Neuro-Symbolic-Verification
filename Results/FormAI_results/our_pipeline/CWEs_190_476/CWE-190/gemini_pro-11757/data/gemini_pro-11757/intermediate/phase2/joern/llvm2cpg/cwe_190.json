@@ -1,0 +1,3420 @@
+{
+  "binary": "gemini_pro-11757",
+  "query_name": "cwe_190",
+  "cpg_load_ms": 888,
+  "query_logic_ms": 1158,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-190",
+  "checker_description": "Integer Overflow or Wraparound",
+  "detection_method": "backward taint walk from allocation size argument(s) to argv/argc/input sources, flagging multiplication operators on the path and whether their operands are externally tainted",
+  "sinks_searched": "malloc, xmalloc, calloc, realloc",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_190/index.html",
+    "https://cwe.mitre.org/data/definitions/190.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(tmp19)",
+      "sink_id": 30064771324,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "extractMessage",
+      "pattern_match": true,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": true,
+          "tainted_operand": false,
+          "overflow_operators": [
+            {
+              "operator_id": 30064771320,
+              "operator_code": "narrow * tmp13",
+              "operands_tainted": false
+            },
+            {
+              "operator_id": 30064771310,
+              "operator_code": "tmp * 256",
+              "operands_tainted": false
+            },
+            {
+              "operator_id": 30064771318,
+              "operator_code": "tmp17 * 3",
+              "operands_tainted": false
+            },
+            {
+              "operator_id": 30064771302,
+              "operator_code": "tmp2 * 256",
+              "operands_tainted": false
+            }
+          ],
+          "entry_function": "extractMessage",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771284,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771286,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476952,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476971,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771306,
+                "label": "CALL",
+                "code": "tmp3 % 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476970,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476973,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476974,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "tmp12 || tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476972,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476946,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476976,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771310,
+                "label": "CALL",
+                "code": "tmp * 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476975,
+                "label": "IDENTIFIER",
+                "code": "tmp14",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476978,
+                "label": "IDENTIFIER",
+                "code": "tmp14",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771312,
+                "label": "CALL",
+                "code": "tmp14 && 65280",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476977,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476983,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771316,
+                "label": "CALL",
+                "code": "tmp16 || tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476981,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476985,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771318,
+                "label": "CALL",
+                "code": "tmp17 * 3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476974,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476973,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "tmp12 || tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476972,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476948,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476980,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771314,
+                "label": "CALL",
+                "code": "tmp1 % 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476979,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476982,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771316,
+                "label": "CALL",
+                "code": "tmp16 || tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476981,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476985,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771318,
+                "label": "CALL",
+                "code": "tmp17 * 3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476948,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476980,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771314,
+                "label": "CALL",
+                "code": "tmp1 % 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476979,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476982,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771316,
+                "label": "CALL",
+                "code": "tmp16 || tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476981,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476985,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771318,
+                "label": "CALL",
+                "code": "tmp17 * 3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476946,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476976,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771310,
+                "label": "CALL",
+                "code": "tmp * 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476975,
+                "label": "IDENTIFIER",
+                "code": "tmp14",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476978,
+                "label": "IDENTIFIER",
+                "code": "tmp14",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771312,
+                "label": "CALL",
+                "code": "tmp14 && 65280",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476977,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476983,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476982,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771316,
+                "label": "CALL",
+                "code": "tmp16 || tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476981,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476985,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771318,
+                "label": "CALL",
+                "code": "tmp17 * 3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476982,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476983,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771316,
+                "label": "CALL",
+                "code": "tmp16 || tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476981,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476985,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771318,
+                "label": "CALL",
+                "code": "tmp17 * 3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476946,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476976,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771310,
+                "label": "CALL",
+                "code": "tmp * 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476975,
+                "label": "IDENTIFIER",
+                "code": "tmp14",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476978,
+                "label": "IDENTIFIER",
+                "code": "tmp14",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771312,
+                "label": "CALL",
+                "code": "tmp14 && 65280",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476977,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476983,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771316,
+                "label": "CALL",
+                "code": "tmp16 || tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476981,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476985,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771318,
+                "label": "CALL",
+                "code": "tmp17 * 3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771284,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771286,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476952,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476971,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771306,
+                "label": "CALL",
+                "code": "tmp3 % 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476970,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476973,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "tmp12 || tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476972,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771284,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476950,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476967,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771302,
+                "label": "CALL",
+                "code": "tmp2 * 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476966,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476969,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771304,
+                "label": "CALL",
+                "code": "tmp10 && 65280",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476968,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476974,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476973,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "tmp12 || tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476972,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476983,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476982,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771316,
+                "label": "CALL",
+                "code": "tmp16 || tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476981,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476985,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771318,
+                "label": "CALL",
+                "code": "tmp17 * 3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771284,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771286,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476952,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476971,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771306,
+                "label": "CALL",
+                "code": "tmp3 % 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476970,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476973,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476974,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "tmp12 || tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476972,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476973,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476974,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "tmp12 || tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476972,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476983,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476982,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771316,
+                "label": "CALL",
+                "code": "tmp16 || tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476981,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476985,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771318,
+                "label": "CALL",
+                "code": "tmp17 * 3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476946,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476976,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771310,
+                "label": "CALL",
+                "code": "tmp * 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476975,
+                "label": "IDENTIFIER",
+                "code": "tmp14",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476978,
+                "label": "IDENTIFIER",
+                "code": "tmp14",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771312,
+                "label": "CALL",
+                "code": "tmp14 && 65280",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476977,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476983,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476982,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771316,
+                "label": "CALL",
+                "code": "tmp16 || tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476981,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476985,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771318,
+                "label": "CALL",
+                "code": "tmp17 * 3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476948,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476980,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771314,
+                "label": "CALL",
+                "code": "tmp1 % 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476979,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476982,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476983,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771316,
+                "label": "CALL",
+                "code": "tmp16 || tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476981,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476985,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771318,
+                "label": "CALL",
+                "code": "tmp17 * 3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476982,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476983,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771316,
+                "label": "CALL",
+                "code": "tmp16 || tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476981,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476985,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771318,
+                "label": "CALL",
+                "code": "tmp17 * 3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771284,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476950,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476967,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771302,
+                "label": "CALL",
+                "code": "tmp2 * 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476966,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476969,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771304,
+                "label": "CALL",
+                "code": "tmp10 && 65280",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476968,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476974,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "tmp12 || tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476972,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771284,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476950,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476967,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771302,
+                "label": "CALL",
+                "code": "tmp2 * 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476966,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476969,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771304,
+                "label": "CALL",
+                "code": "tmp10 && 65280",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476968,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476974,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "tmp12 || tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476972,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771284,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771286,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476952,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476971,
+                "label": "IDENTIFIER",
+                "code": "tmp3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771306,
+                "label": "CALL",
+                "code": "tmp3 % 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476970,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476973,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "tmp12 || tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476972,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771284,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476950,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476967,
+                "label": "IDENTIFIER",
+                "code": "tmp2",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771302,
+                "label": "CALL",
+                "code": "tmp2 * 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476966,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476969,
+                "label": "IDENTIFIER",
+                "code": "tmp10",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771304,
+                "label": "CALL",
+                "code": "tmp10 && 65280",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476968,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476974,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476973,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "tmp12 || tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476972,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476947,
+                "label": "IDENTIFIER",
+                "code": "local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771280,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771282,
+                "label": "CALL",
+                "code": "*local",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476948,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476980,
+                "label": "IDENTIFIER",
+                "code": "tmp1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771314,
+                "label": "CALL",
+                "code": "tmp1 % 256",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476979,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476982,
+                "label": "IDENTIFIER",
+                "code": "tmp16",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476983,
+                "label": "IDENTIFIER",
+                "code": "tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771316,
+                "label": "CALL",
+                "code": "tmp16 || tmp15",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476981,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476985,
+                "label": "IDENTIFIER",
+                "code": "tmp17",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771318,
+                "label": "CALL",
+                "code": "tmp17 * 3",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476984,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476974,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476973,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "tmp12 || tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476972,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ],
+            [
+              {
+                "id": 68719476973,
+                "label": "IDENTIFIER",
+                "code": "tmp12",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476974,
+                "label": "IDENTIFIER",
+                "code": "tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771308,
+                "label": "CALL",
+                "code": "tmp12 || tmp11",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476972,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476988,
+                "label": "IDENTIFIER",
+                "code": "tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476987,
+                "label": "IDENTIFIER",
+                "code": "narrow",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771320,
+                "label": "CALL",
+                "code": "narrow * tmp13",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476986,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476990,
+                "label": "IDENTIFIER",
+                "code": "tmp18",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 30064771322,
+                "label": "CALL",
+                "code": "tmp18 + 1",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476989,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              },
+              {
+                "id": 68719476992,
+                "label": "IDENTIFIER",
+                "code": "tmp19",
+                "function": "extractMessage",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "extractMessage"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-190",
+      "sink_type": "malloc",
+      "sink_ordinal": 1,
+      "sink_code": "malloc(size)",
+      "sink_id": 30064771100,
+      "sink_address": null,
+      "sink_method_full_name": "malloc",
+      "in_function": "function_11c0",
+      "pattern_match": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "pattern_only": false,
+          "tainted_operand": false,
+          "overflow_operators": [],
+          "entry_function": "function_11c0",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149710,
+                "label": "PARAM",
+                "code": "size",
+                "function": "function_11c0",
+                "is_external": false
+              },
+              {
+                "id": 68719476770,
+                "label": "IDENTIFIER",
+                "code": "size",
+                "function": "function_11c0",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_11c0"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 13301.555,
+    "cpg_load_ms": 888,
+    "query_logic_ms": 1158,
+    "docker_jvm_overhead_ms": 11255.555
+  }
+}

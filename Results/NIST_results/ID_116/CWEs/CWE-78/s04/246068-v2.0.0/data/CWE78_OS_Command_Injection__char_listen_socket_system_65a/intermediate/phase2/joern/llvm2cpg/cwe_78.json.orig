@@ -1,0 +1,200 @@
+{
+  "binary": "CWE78_OS_Command_Injection__char_listen_socket_system_65a",
+  "query_name": "cwe_78",
+  "cpg_load_ms": 2284,
+  "query_logic_ms": 376,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-78",
+  "checker_description": "Improper Neutralization of Special Elements used in an OS Command (OS Command Injection)",
+  "detection_method": "backward taint walk from command-string/argv-array argument(s) to argv/argc or known input sources",
+  "sinks_searched": "system, popen, execl, execlp, execv, execvp",
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_78/index.html",
+    "https://cwe.mitre.org/data/definitions/78.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-78",
+      "sink_type": "system",
+      "sink_ordinal": 1,
+      "sink_code": "system(tmp)",
+      "sink_id": 30064771674,
+      "sink_address": null,
+      "sink_method_full_name": "system",
+      "in_function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_badSink",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_badSink",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149760,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477303,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 30064771672,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477302,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_badSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477305,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_badSink",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "CWE78_OS_Command_Injection__char_listen_socket_system_65b_badSink"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-78",
+      "sink_type": "system",
+      "sink_ordinal": 1,
+      "sink_code": "system(tmp)",
+      "sink_id": 30064771684,
+      "sink_address": null,
+      "sink_method_full_name": "system",
+      "in_function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_goodG2BSink",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_goodG2BSink",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149761,
+                "label": "PARAM",
+                "code": "arg1",
+                "function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477310,
+                "label": "IDENTIFIER",
+                "code": "arg1",
+                "function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 30064771682,
+                "label": "CALL",
+                "code": "(i8*)arg1",
+                "function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477309,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_goodG2BSink",
+                "is_external": false
+              },
+              {
+                "id": 68719477312,
+                "label": "IDENTIFIER",
+                "code": "tmp",
+                "function": "CWE78_OS_Command_Injection__char_listen_socket_system_65b_goodG2BSink",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "CWE78_OS_Command_Injection__char_listen_socket_system_65b_goodG2BSink"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cwe": "CWE-78",
+      "sink_type": "system",
+      "sink_ordinal": 1,
+      "sink_code": "system(command)",
+      "sink_id": 30064771093,
+      "sink_address": null,
+      "sink_method_full_name": "system",
+      "in_function": "function_1200",
+      "tainted": false,
+      "args": [
+        {
+          "arg_index": 1,
+          "role": "command_arg",
+          "is_tainted": false,
+          "entry_function": "function_1200",
+          "entry_kind": "unknown",
+          "external_entry": null,
+          "is_inter_proc": false,
+          "caller_paths": [
+            [
+              {
+                "id": 111669149704,
+                "label": "PARAM",
+                "code": "command",
+                "function": "function_1200",
+                "is_external": false
+              },
+              {
+                "id": 68719476758,
+                "label": "IDENTIFIER",
+                "code": "command",
+                "function": "function_1200",
+                "is_external": false
+              }
+            ]
+          ],
+          "all_call_chains": [
+            [
+              "function_1200"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 25308.604,
+    "cpg_load_ms": 2284,
+    "query_logic_ms": 376,
+    "docker_jvm_overhead_ms": 22648.604
+  }
+}

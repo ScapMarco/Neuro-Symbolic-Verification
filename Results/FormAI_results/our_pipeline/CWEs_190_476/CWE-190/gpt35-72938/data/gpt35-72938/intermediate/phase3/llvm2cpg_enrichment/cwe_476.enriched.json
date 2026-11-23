@@ -1,0 +1,62 @@
+{
+  "binary": "gpt35-72938",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 1111,
+  "query_logic_ms": 11,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771152,
+      "in_function": "main",
+      "callee_name": "malloc",
+      "assigned_var": "tmp7",
+      "deref_type": "call_arg",
+      "deref_code": "read(tmp4, tmp7, tmp1)",
+      "code": "malloc(tmp6)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(tmp6)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1263",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x12e7"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 11528.753,
+    "cpg_load_ms": 1111,
+    "query_logic_ms": 11,
+    "docker_jvm_overhead_ms": 10406.753
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x10c0",
+    "free@plt": "0x10d0",
+    "__stack_chk_fail@plt": "0x10e0",
+    "close@plt": "0x10f0",
+    "read@plt": "0x1100",
+    "malloc@plt": "0x1110",
+    "pthread_create@plt": "0x1120",
+    "open@plt": "0x1130",
+    "pthread_join@plt": "0x1140",
+    "fstat@plt": "0x1150",
+    "_start": "0x1160",
+    "deregister_tm_clones": "0x1190",
+    "register_tm_clones": "0x11c0",
+    "__do_global_dtors_aux": "0x1200",
+    "frame_dummy": "0x1240",
+    "compression_task": "0x1249",
+    "main": "0x1263",
+    "_fini": "0x16a8"
+  }
+}

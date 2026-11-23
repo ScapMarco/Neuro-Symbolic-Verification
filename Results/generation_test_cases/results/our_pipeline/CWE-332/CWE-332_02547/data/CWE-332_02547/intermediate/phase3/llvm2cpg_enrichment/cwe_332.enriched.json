@@ -1,0 +1,65 @@
+{
+  "binary": "CWE-332_02547",
+  "query_name": "cwe_332",
+  "cpg_load_ms": 1351,
+  "query_logic_ms": 16,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-332",
+  "checker_description": "Insufficient Entropy in PRNG (rand() called without a preceding srand())",
+  "detection_method": "per-function call-id-sort scan: a rand() call is flagged if no srand() call at a lower node id precedes it in the same function; no taint tracking, no CFG traversal",
+  "sinks_searched": "rand, srand",
+  "valid_pairs_reference": [
+    [
+      "srand",
+      "rand"
+    ]
+  ],
+  "sources": [
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_332/index.html",
+    "https://cwe.mitre.org/data/definitions/332.html"
+  ],
+  "findings": [
+    {
+      "finding_type": "rand_without_srand",
+      "in_function": "function_bad",
+      "sink_type": "rand",
+      "sink_code": "rand()",
+      "sink_id": 30064771126,
+      "sink_ordinal": 1,
+      "call_sequence": [
+        "rand"
+      ],
+      "matched_pair": null,
+      "cwe_tags": [
+        "CWE-332"
+      ],
+      "note": "rand() called with no preceding srand() call in this function; PRNG uses a fixed default seed, producing a predictable/repeatable sequence across runs",
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1185"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 17109.168,
+    "cpg_load_ms": 1351,
+    "query_logic_ms": 16,
+    "docker_jvm_overhead_ms": 15742.168
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1050",
+    "srand@plt": "0x1060",
+    "rand@plt": "0x1070",
+    "_start": "0x1080",
+    "deregister_tm_clones": "0x10b0",
+    "register_tm_clones": "0x10e0",
+    "__do_global_dtors_aux": "0x1120",
+    "frame_dummy": "0x1160",
+    "rand_sink": "0x1169",
+    "function_bad": "0x1179",
+    "function_good": "0x119a",
+    "main": "0x11c5",
+    "_fini": "0x11e8"
+  }
+}

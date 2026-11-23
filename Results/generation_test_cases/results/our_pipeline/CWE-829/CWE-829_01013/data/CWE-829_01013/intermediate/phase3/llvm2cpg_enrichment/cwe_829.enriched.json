@@ -1,0 +1,65 @@
+{
+  "binary": "CWE-829_01013",
+  "query_name": "cwe_829",
+  "cpg_load_ms": 1123,
+  "query_logic_ms": 14,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-829",
+  "checker_description": "Inclusion of Functionality from Untrusted Sphere",
+  "detection_method": "Pure symbol presence check against dynamic code inclusion APIs (dlopen, system, popen).",
+  "sinks_searched": "dlopen, system, popen",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/829.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-829",
+      "finding_type": "inclusion_of_untrusted_functionality",
+      "sink_type": "system",
+      "sink_code": "system((i8*)stack_var_-280)",
+      "sink_id": 30064771133,
+      "sink_ordinal": 1,
+      "in_function": "function_bad",
+      "pattern_only": true,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x11e2"
+    },
+    {
+      "cwe": "CWE-829",
+      "finding_type": "inclusion_of_untrusted_functionality",
+      "sink_type": "system",
+      "sink_code": "system((i8*)stack_var_-280)",
+      "sink_id": 30064771156,
+      "sink_ordinal": 1,
+      "in_function": "function_good",
+      "pattern_only": true,
+      "assembly_function_address": "0x11fd",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1256"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 15890.655,
+    "cpg_load_ms": 1123,
+    "query_logic_ms": 14,
+    "docker_jvm_overhead_ms": 14753.655
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1060",
+    "__stack_chk_fail@plt": "0x1070",
+    "system@plt": "0x1080",
+    "snprintf@plt": "0x1090",
+    "_start": "0x10a0",
+    "deregister_tm_clones": "0x10d0",
+    "register_tm_clones": "0x1100",
+    "__do_global_dtors_aux": "0x1140",
+    "frame_dummy": "0x1180",
+    "function_bad": "0x1189",
+    "function_good": "0x11fd",
+    "main": "0x1271",
+    "_fini": "0x12bc"
+  }
+}

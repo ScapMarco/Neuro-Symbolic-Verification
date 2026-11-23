@@ -1,0 +1,75 @@
+{
+  "binary": "CWE-676_01222",
+  "query_name": "cwe_676",
+  "cpg_load_ms": 1395,
+  "query_logic_ms": 23,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-676",
+  "checker_description": "Use of Potentially Dangerous Function",
+  "detection_method": "name-match enumeration, no taint tracking",
+  "functions_searched": "strcpy, strncpy, stpcpy, stpncpy, wcscpy, wcsncpy, wcpcpy, wcpncpy, strcat, strncat, wcscat, wcsncat, sprintf, vsprintf, snprintf, vsnprintf, swprintf, vswprintf, scanf, sscanf, fscanf, vscanf, vsscanf, vfscanf, wscanf, swscanf, gets, memcpy, memmove, memset, memcmp, alloca, _alloca, wmemcpy, wmemmove, wmemset, wmemcmp, strlen, strtok, strtok_r, wcslen, wcstok, realpath, getwd, gethostbyname, gethostbyaddr, wctomb, wcrtomb, wcstombs, wcsrtombs, wcsnrtombs, __strcpy_chk, __strncpy_chk, __strcat_chk, __strncat_chk, __sprintf_chk, __vsprintf_chk, __snprintf_chk, __vsnprintf_chk, __memcpy_chk, __memmove_chk, __memset_chk, __gets_chk",
+  "sources": [
+    "https://github.com/intel/safestringlib/wiki/SDL-List-of-Banned-Functions",
+    "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)",
+    "https://docs.cwe-checker.io/cwe_checker_lib/checkers/cwe_676/index.html",
+    "https://cwe.mitre.org/data/definitions/676.html"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771146,
+      "in_function": "function_bad",
+      "callee_name": "sscanf",
+      "category": "scanf",
+      "note": "Unbounded %s conversion can overflow destination",
+      "code": "sscanf(tmp7, %s, stack_var_-120)",
+      "address": null,
+      "sink_type": "sscanf",
+      "sink_code": "sscanf(tmp7, %s, stack_var_-120)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0xbad",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x1218"
+    },
+    {
+      "cwe": "CWE-676",
+      "call_id": 30064771188,
+      "in_function": "function_good",
+      "callee_name": "sscanf",
+      "category": "scanf",
+      "note": "Unbounded %s conversion can overflow destination",
+      "code": "sscanf(tmp7, %99s, stack_var_-120)",
+      "address": null,
+      "sink_type": "sscanf",
+      "sink_code": "sscanf(tmp7, %99s, stack_var_-120)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1263",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x12d2"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 19502.617,
+    "cpg_load_ms": 1395,
+    "query_logic_ms": 23,
+    "docker_jvm_overhead_ms": 18084.617
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1070",
+    "__stack_chk_fail@plt": "0x1080",
+    "printf@plt": "0x1090",
+    "__isoc99_sscanf@plt": "0x10a0",
+    "strstr@plt": "0x10b0",
+    "_start": "0x10c0",
+    "deregister_tm_clones": "0x10f0",
+    "register_tm_clones": "0x1120",
+    "__do_global_dtors_aux": "0x1160",
+    "frame_dummy": "0x11a0",
+    "function_bad": "0x11a9",
+    "function_good": "0x1263",
+    "main": "0x131d",
+    "_fini": "0x1370"
+  }
+}

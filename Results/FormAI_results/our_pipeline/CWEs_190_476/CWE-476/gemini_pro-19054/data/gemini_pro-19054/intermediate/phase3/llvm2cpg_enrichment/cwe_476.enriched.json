@@ -1,0 +1,73 @@
+{
+  "binary": "gemini_pro-19054",
+  "query_name": "cwe_476",
+  "cpg_load_ms": 1140,
+  "query_logic_ms": 16,
+  "cpg_kind": "llvm2cpg",
+  "checker": "CWE-476",
+  "checker_description": "NULL Pointer Dereference",
+  "detection_method": "linear CFG-forward walk from nullable-return call to first deref/call-arg use, path-insensitive null-check detection",
+  "functions_searched": "malloc, calloc, realloc, getenv, bsearch, setlocale, tmpfile, tmpnam, fopen, freopen, fgets, memchr, strchr, strpbrk, strrchr, strstr, strtok, fgetws, wcschr, wcspbrk, wcsrchr, wcsstr, wcstok, wmemchr",
+  "sources": [
+    "https://cwe.mitre.org/data/definitions/476.html",
+    "https://docs.claude.com"
+  ],
+  "findings": [
+    {
+      "cwe": "CWE-476",
+      "call_id": 30064771152,
+      "in_function": "add_connection",
+      "callee_name": "malloc",
+      "assigned_var": "tmp1",
+      "deref_type": "deref",
+      "deref_code": "*(i32*)tmp1",
+      "code": "malloc(48)",
+      "address": null,
+      "sink_type": "malloc",
+      "sink_code": "malloc(48)",
+      "sink_ordinal": 1,
+      "assembly_function_address": "0x1369",
+      "assembly_reconciled": true,
+      "ir_sink_address": "0x137d"
+    }
+  ],
+  "timing": {
+    "docker_total_ms": 10219.145,
+    "cpg_load_ms": 1140,
+    "query_logic_ms": 16,
+    "docker_jvm_overhead_ms": 9063.145
+  },
+  "assembly_function_addresses": {
+    "_init": "0x1000",
+    ".plt": "0x1020",
+    "__cxa_finalize@plt": "0x1150",
+    "free@plt": "0x1160",
+    "__errno_location@plt": "0x1170",
+    "setsockopt@plt": "0x1180",
+    "fcntl@plt": "0x1190",
+    "__stack_chk_fail@plt": "0x11a0",
+    "htons@plt": "0x11b0",
+    "close@plt": "0x11c0",
+    "epoll_ctl@plt": "0x11d0",
+    "read@plt": "0x11e0",
+    "malloc@plt": "0x11f0",
+    "listen@plt": "0x1200",
+    "realloc@plt": "0x1210",
+    "epoll_wait@plt": "0x1220",
+    "bind@plt": "0x1230",
+    "perror@plt": "0x1240",
+    "accept@plt": "0x1250",
+    "epoll_create1@plt": "0x1260",
+    "socket@plt": "0x1270",
+    "_start": "0x1280",
+    "deregister_tm_clones": "0x12b0",
+    "register_tm_clones": "0x12e0",
+    "__do_global_dtors_aux": "0x1320",
+    "frame_dummy": "0x1360",
+    "add_connection": "0x1369",
+    "remove_connection": "0x141b",
+    "handle_connection": "0x14d6",
+    "main": "0x15d2",
+    "_fini": "0x1894"
+  }
+}
