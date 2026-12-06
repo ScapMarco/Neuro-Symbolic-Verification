@@ -1,4 +1,4 @@
-# GoCE: Graph-Guided Concolic Execution for Verified Vulnerabilities in Binaries
+# GoCE: Graph-Guided Concolic Execution for Vulnerability Detection in Binaries
 
 GoCE is a graph-guided vulnerability analysis pipeline for binary executables. Given a compiled binary as input, GoCE lifts it to intermediate representations, runs static analysis over a code property graph, merges and enriches the resulting findings, and then verifies candidate vulnerabilities through graph-guided concolic execution.
 
